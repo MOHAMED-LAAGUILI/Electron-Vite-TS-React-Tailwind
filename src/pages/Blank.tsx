@@ -1,10 +1,11 @@
 import Layout from "../components/layout/Layout"
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { IconSquareRoundedX } from "@tabler/icons-react";
 import { MultiStepLoader } from "@/components/ui/multi-step-loader";
 import { StickyBanner } from "@/components/ui/sticky-banner";
 import { LinkPreview } from "@/components/ui/link-preview";
+import { Link } from "react-router-dom";
 
 const loadingStates = [
   {
@@ -41,9 +42,9 @@ export default function Blank() {
 <StickyBanner className="bg-gradient-to-b from-blue-500 to-blue-600">
         <p className="mx-0 max-w-[90%] text-white drop-shadow-md">
           Announcing $10M seed funding from project mayhem ventures.{" "}
-          <a href="#" className="transition duration-200 hover:underline">
+          <Link to="#" className="transition duration-200 hover:underline">
             Read announcement
-          </a>
+          </Link>
         </p>
       </StickyBanner>
 

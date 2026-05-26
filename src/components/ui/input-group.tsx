@@ -3,7 +3,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
-import { Input, type InputProps } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 import { Textarea, type TextareaProps } from "@/components/ui/textarea";
 
 const inputGroupAddonVariants = cva(
@@ -93,13 +93,13 @@ export function InputGroupText({
 export function InputGroupInput({
   className,
   ...props
-}: InputProps): React.ReactElement {
-  return <Input className={className} unstyled {...props} />;
+}: React.ComponentProps<"input">): React.ReactElement {
+  return <Input className={className} {...props} />;
 }
 
 export function InputGroupTextarea({
   className,
   ...props
 }: TextareaProps): React.ReactElement {
-  return <Textarea className={className} unstyled {...props} />;
+  return <Textarea className={className} {...props} />;
 }

@@ -54,7 +54,7 @@ export default function Particle() {
           <InputGroupInput
             aria-describedby={`${id}-description`}
             id={id}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
             placeholder="Password"
             type={isVisible ? "text" : "password"}
             value={password}
@@ -63,7 +63,7 @@ export default function Particle() {
             <Button
               aria-label={isVisible ? "Hide password" : "Show password"}
               onClick={() => setIsVisible(!isVisible)}
-              size="icon-xs"
+              size="icon-sm"
               variant="ghost"
             >
               {isVisible ? (

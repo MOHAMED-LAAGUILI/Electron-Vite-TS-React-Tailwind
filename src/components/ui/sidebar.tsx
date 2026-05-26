@@ -2,14 +2,16 @@
 import { cn } from "@/lib/utils";
 import React, { useState, createContext, useContext } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { IconMenu2, IconX } from "@tabler/icons-react";
+import { IconMenu2, IconX, IconChevronDown } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 
-interface Links {
+export interface Links {
   label: string;
   href: string;
-  icon: React.JSX.Element | React.ReactNode;
+  icon?: React.JSX.Element | React.ReactNode;
   onClick?: () => void;
+  hasDropdown?: boolean;
+  sublinks?: Links[];
 }
 
 interface SidebarContextProps {
@@ -194,6 +196,19 @@ export const SidebarLink = ({
       >
         {link.label}
       </motion.span>
+
+      {link.hasDropdown && (
+        <motion.div
+          animate={{
+            rotate: open ? 180 : 0,
+            display: animate ? (open ? "inline-block" : "none") : "inline-block",
+            opacity: animate ? (open ? 1 : 0) : 1,
+          }}
+          className="ml-auto"
+        >
+          <IconChevronDown className="h-4 w-4 text-neutral-700 dark:text-neutral-200" />
+        </motion.div>
+      )}
     </Link>
   );
 };

@@ -17,6 +17,8 @@ import {
 } from "@/components/ui/drawer"
 import Layout from "@/components/layout/Layout"
 import { ImagesBadge } from "@/components/ui/images-badge"
+import DomeGallery from "@/components/DomeGallery"
+import GooeyNav from "@/components/GooeyNav"
 
 const data = [
   {
@@ -165,6 +167,39 @@ export default function About() {
         hoverSpread={50}
       />
     </div>
+
+
+       <div className="w-full h-[80vh] mt-10">
+      <DomeGallery
+  fit={0.2}
+  minRadius={600}
+  maxVerticalRotationDeg={0}
+  segments={40}
+  dragDampening={2}
+  grayscale
+/>
+    </div>
+
+<div  className="relative h-[600px]">
+  <GooeyNav
+    items={[
+  { label: "Home", href: "#" },
+  { label: "About", href: "#" },
+  { label: "Contact", href: "#" },
+]
+}
+    particleCount={15}
+    particleDistances={[90, 10]}
+    particleR={100}
+    initialActiveIndex={0}
+    animationTime={600}
+    timeVariance={300}
+    colors={[1, 2, 3, 1, 2, 3, 1, 4]}
+  />
+</div>
+
+
+
             </Layout>
     
   )

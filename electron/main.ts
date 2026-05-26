@@ -7,6 +7,10 @@ import { registerDarkModeIpcHandlers } from './ipc/dark-mode-ipc'
 import { registerNetworkIpcHandlers } from './ipc/network-ipc'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import updateElectronApp from 'update-electron-app'
+//require('update-electron-app')()
+
+
 
 // Polyfill for __dirname and __filename in ES modules
 const __filename = fileURLToPath(import.meta.url)
@@ -37,6 +41,7 @@ app.on('activate', () => {
 
 
 app.whenReady().then(() => {
+
   createApplicationMenu()
   createWindow()
 })

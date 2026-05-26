@@ -162,7 +162,23 @@
     cursor: pointer;
     }
 }
-@plugin "daisyui";
+/* ===== Global Scrollbar ===== */
+
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b; /* zinc-950 */
+}
+
+
+
+::-webkit-scrollbar-corner {
+  background: #09090b;
+}
+
 ::view-transition-old(root), ::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;

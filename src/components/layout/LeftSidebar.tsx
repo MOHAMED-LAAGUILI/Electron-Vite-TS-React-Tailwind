@@ -9,13 +9,22 @@ import {
   IconFile,
 } from "@tabler/icons-react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "motion/react";
-import { Sidebar, SidebarBody, SidebarLink } from "../ui/sidebar";
+import { motion, AnimatePresence } from "motion/react";
+import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "../ui/sidebar";
+import type { Links } from "../ui/sidebar";
 
 
-export default function LeftSidebar() {
+function SidebarContent() {
   const navigate = useNavigate();
+  const { open } = useSidebar();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isBlankDropdownOpen, setIsBlankDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) {
+      setIsBlankDropdownOpen(false);
+    }
+  }, [open]);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -39,10 +48,10 @@ export default function LeftSidebar() {
     }
   };
 
-  const links = [
+  const links: Links[] = [
     {
-      label: "Dashboard",
-      href: "#",
+      label: "Home",
+      href: "/",
       icon: (
         <IconBrandTabler className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
       ),
@@ -61,12 +70,64 @@ export default function LeftSidebar() {
         <IconChecklist className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
       ),
     },
+
+    {
+      label: "404",
+      href: "/404",
+      icon: (
+        <IconChecklist className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+      ),
+    },
     {
       label: "Blank",
       href: "/blank",
       icon: (
         <IconFile className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
       ),
+      hasDropdown: true,
+      onClick: () => setIsBlankDropdownOpen(!isBlankDropdownOpen),
+      sublinks: [
+        {
+          label: "Blank", href: "/blank",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+        {
+          label: "Blank 2", href: "/blank2",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+        {
+          label: "Blank 3", href: "/blank3",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+        {
+          label: "Blank 4", href: "/blank4",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+        {
+          label: "Blank 5", href: "/blank5",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+        {
+          label: "Blank 6", href: "/blank6",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+        {
+          label: "Blank 7", href: "/blank7",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+        {
+          label: "Blank 8", href: "/blank8",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+        {
+          label: "Blank 9", href: "/blank9",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+        {
+          label: "Blank 10", href: "/blank10",
+          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
+        },
+      ],
     },
     {
       label: "Settings",
@@ -77,7 +138,7 @@ export default function LeftSidebar() {
     },
   ];
 
-  const authLinks = isAuthenticated
+  const authLinks: Links[] = isAuthenticated
     ? [
         {
           label: "Logout",
@@ -101,16 +162,28 @@ export default function LeftSidebar() {
   const allLinks = [...links, ...authLinks];
 
   return (
-      <>
-
-     
-      <Sidebar>
-        <SidebarBody className="justify-between gap-10">
+      <SidebarBody className="justify-between gap-10">
           <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto">
             <Logo />
             <div className="mt-8 flex flex-col gap-2">
               {allLinks.map((link, idx) => (
-                <SidebarLink key={idx} link={link} />
+                <div key={idx}>
+                  <SidebarLink link={link} />
+                  <AnimatePresence>
+                    {link.hasDropdown && isBlankDropdownOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="ml-4 overflow-hidden"
+                      >
+                        {link.sublinks?.map((sublink: Links, subIdx: number) => (
+                          <SidebarLink key={subIdx} link={sublink} />
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               ))}
             </div>
           </div>
@@ -132,16 +205,20 @@ export default function LeftSidebar() {
             />
           </div>
         </SidebarBody>
-      </Sidebar>
-      
-     
-    </>
+  );
+}
+
+export default function LeftSidebar() {
+  return (
+    <Sidebar>
+      <SidebarContent />
+    </Sidebar>
   );
 }
 export const Logo = () => {
   return (
     <a
-      href="#"
+      href="/"
       className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-black"
     >
       <div className="h-5 w-6 shrink-0 rounded-tl-lg rounded-tr-sm rounded-br-lg rounded-bl-sm bg-black dark:bg-white" />
@@ -150,7 +227,7 @@ export const Logo = () => {
         animate={{ opacity: 1 }}
         className="font-medium whitespace-pre text-black dark:text-white"
       >
-        Acet Labs
+        My App
       </motion.span>
     </a>
   );

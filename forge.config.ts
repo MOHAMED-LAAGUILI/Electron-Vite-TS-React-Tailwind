@@ -35,8 +35,8 @@ const config: ForgeConfig = {
       name: '@electron-forge/publisher-github',
       config: {
         repository: {
-          owner: 'your-github-username',
-          name: 'your-repo-name'
+          owner: 'MOHAMED-LAAGUILI',
+          name: 'Electron-Vite-TS-React-Tailwind'
         },
         prerelease: true
       }

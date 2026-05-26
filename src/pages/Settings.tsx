@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react"
 import Layout from "@/components/layout/Layout"
 import {
   Card,
@@ -16,49 +15,9 @@ import {
 import { AppWindowIcon, CodeIcon } from "lucide-react"
 import { VideoText } from "@/components/ui/video-text"
 import { AuroraText } from "@/components/ui/aurora-text"
+import { TiltCard } from "@/components/unlumen-ui/tilt-card"
 
 export default function Settings() {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 15,
-    hours: 10,
-    min: 24,
-    sec: 59
-  })
-
-  useEffect(() => {
-    console.log('Timer started')
-    const timer = setInterval(() => {
-      setTimeLeft(prev => {
-        let { days, hours, min, sec } = prev
-        
-        sec -= 1
-        if (sec < 0) {
-          sec = 59
-          min -= 1
-          if (min < 0) {
-            min = 59
-            hours -= 1
-            if (hours < 0) {
-              hours = 23
-              days -= 1
-              if (days < 0) {
-                clearInterval(timer)
-                return prev
-              }
-            }
-          }
-        }
-        
-        console.log('Time updated:', { days, hours, min, sec })
-        return { days, hours, min, sec }
-      })
-    }, 1000)
-
-    return () => {
-      console.log('Timer cleared')
-      clearInterval(timer)
-    }
-  }, [])
   return (
       <Layout>
 
@@ -134,68 +93,9 @@ Overview</TabsTrigger>
     </Tabs>
     </div>
 
-    <button className="btn btn-primary">One</button>
-<button className="btn btn-secondary">Two</button>
-<button className="btn btn-accent btn-outline">Three</button>
 
 
-
-
-{/* Open the modal using document.getElementById('ID').showModal() method */}
-<button className="btn" onClick={()=>(document.getElementById('my_modal_1') as HTMLDialogElement)?.showModal()}>open modal</button>
-<dialog id="my_modal_1" className="modal">
-  <div className="modal-box">
-    <h3 className="font-bold text-lg">Hello!</h3>
-    <p className="py-4">Press ESC key or click the button below to close</p>
-    <div className="modal-action">
-      <form method="dialog">
-        {/* if there is a button in form, it will close the modal */}
-        <button className="btn">Close</button>
-      </form>
-    </div>
-  </div>
-</dialog>
-
-
-<div className="badge badge-soft badge-primary">Primary</div>
-<div className="badge badge-soft badge-secondary">Secondary</div>
-<div className="badge badge-soft badge-accent">Accent</div>
-<div className="badge badge-soft badge-info">Info</div>
-<div className="badge badge-soft badge-success">Success</div>
-<div className="badge badge-soft badge-warning">Warning</div>
-<div className="badge badge-soft badge-error">Error</div>
-
-
-{/* For TSX uncomment the commented types below */}
-<div className="grid grid-flow-col gap-5 text-center auto-cols-max">
-  <div className="flex flex-col p-2 bg-neutral rounded-box text-neutral-content">
-    <span className="font-mono text-5xl">
-      {timeLeft.days}
-    </span>
-    days
-  </div>
-  <div className="flex flex-col p-2 bg-neutral rounded-box text-neutral-content">
-    <span className="font-mono text-5xl">
-      {timeLeft.hours}
-    </span>
-    hours
-  </div>
-  <div className="flex flex-col p-2 bg-neutral rounded-box text-neutral-content">
-    <span className="font-mono text-5xl">
-      {timeLeft.min}
-    </span>
-    min
-  </div>
-  <div className="flex flex-col p-2 bg-neutral rounded-box text-neutral-content">
-    <span className="font-mono text-5xl">
-      {timeLeft.sec}
-    </span>
-    sec
-  </div>
-</div>
-
-
-    <div className="relative h-[200px] w-full overflow-hidden">
+    <div className="relative h-[200px] w-full ">
       <VideoText src="https://cdn.magicui.design/ocean-small.webm">
         OCEAN
       </VideoText>
@@ -204,6 +104,28 @@ Overview</TabsTrigger>
 <h1 className="text-4xl font-bold tracking-tighter md:text-5xl lg:text-7xl">
       Ship <AuroraText>beautiful</AuroraText>
     </h1>
+
+<div className="grid grid-cols-1 md:grid-cols-1 gap-6 max-w-4xl mx-auto px-4">
+
+<TiltCard
+  title="Starter Kit"
+  description="Everything you need to ship fast."
+  price="Free"
+  badgeLabel="Popular"
+  imageSrc="https://picsum.photos/seed/picsum/200/300"
+  href="/templates/starter"
+/>
+
+<TiltCard
+  title="Starter Kit"
+  description="Everything you need to ship fast."
+  price="Free"
+  badgeLabel="Popular"
+  imageSrc="https://picsum.photos/seed/picsum/200/300"
+  href="/templates/starter"
+/>
+
+  </div>
 
      </Layout>
 

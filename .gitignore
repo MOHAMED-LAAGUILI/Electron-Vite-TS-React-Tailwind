@@ -25,3 +25,8 @@ release
 *.njsproj
 *.sln
 *.sw?
+
+# IDE and tool directories
+.agents
+.github
+.windsurf

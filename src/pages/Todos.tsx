@@ -126,11 +126,11 @@ export default function Todos() {
       <h1 className="text-3xl font-bold mb-6">Todo List</h1>
       
       {loading && (
-        <p className="text-center text-gray-500 dark:text-gray-400 mb-4">Loading todos...</p>
+        <p className="text-center text-muted-foreground mb-4">Loading todos...</p>
       )}
       
       {/* Add Todo Form */}
-      <form onSubmit={handleAddTodo} className="mb-8 bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+      <form onSubmit={handleAddTodo} className="mb-8 bg-card p-6 rounded-lg shadow border border-border">
         <div className="space-y-4">
           <Input
             placeholder="Todo title"
@@ -155,16 +155,16 @@ export default function Todos() {
       {/* Todo List */}
       <div className="space-y-3">
         {loading ? (
-          <p className="text-center text-gray-500 dark:text-gray-400 py-8">Loading...</p>
+          <p className="text-center text-muted-foreground py-8">Loading...</p>
         ) : todos.length === 0 ? (
-          <p className="text-center text-gray-500 dark:text-gray-400 py-8">
+          <p className="text-center text-muted-foreground py-8">
             No todos yet. Add one above!
           </p>
         ) : (
           todos.map((todo) => (
             <div
               key={todo.id}
-              className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow flex items-start gap-4"
+              className="bg-card p-4 rounded-lg shadow border border-border flex items-start gap-4"
             >
               <Checkbox
                 checked={todo.completed}
@@ -206,18 +206,18 @@ export default function Todos() {
                     <h3
                       className={`font-medium ${
                         todo.completed
-                          ? "line-through text-gray-500"
-                          : "text-gray-900 dark:text-gray-100"
+                          ? "line-through text-muted-foreground"
+                          : "text-foreground"
                       }`}
                     >
                       {todo.title}
                     </h3>
                     {todo.description && (
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                      <p className="text-sm text-muted-foreground mt-1">
                         {todo.description}
                       </p>
                     )}
-                    <p className="text-xs text-gray-400 mt-2">
+                    <p className="text-xs text-muted-foreground mt-2">
                       Created: {new Date(todo.createdAt).toLocaleDateString()}
                     </p>
                   </div>
@@ -249,7 +249,7 @@ export default function Todos() {
 
       {/* Stats */}
       {todos.length > 0 && (
-        <div className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+        <div className="mt-6 text-center text-sm text-muted-foreground">
           {todos.filter((t) => t.completed).length} of {todos.length} todos completed
         </div>
       )}
