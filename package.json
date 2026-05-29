@@ -1,7 +1,7 @@
 {
   "name": "my-electron-vite-project",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "An Electron application built with Vite",
   "author": "ML",
   "license": "ISC",
@@ -55,7 +55,7 @@
     "radix-ui": "^1.4.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-is": "^19.2.6",
+    "react-is": "^18.2.0",
     "react-router-dom": "^7.15.1",
     "recharts": "^3.8.1",
     "shadcn": "^4.7.0",
@@ -95,78 +95,32 @@
     "vite-plugin-electron": "^0.28.6",
     "vite-plugin-electron-renderer": "^0.14.5"
   },
-  "build": {
-    "appId": "com.electron.myapp",
-    "artifactName": "${productName}-${version}-${arch}.${ext}",
-    "productName": "My Electron App",
-    "icon": "public/icon.ico",
-    "directories": {
-      "output": "dist"
-    },
-    "npmRebuild": false,
-    "nodeGypRebuild": false,
-    "files": [
-      "dist-electron/**/*",
-      "dist/**/*",
-      "package.json"
-    ],
-    "asarUnpack": [],
-    "includeSubNodeModules": false,
-    "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": ["x64", "ia32"]
-        }
-      ]
-    },
-    "nsis": {
-      "oneClick": true,
-      "installerHeaderIcon": "public/icon.ico",
-      "installerIcon": "public/icon.ico",
-      "uninstallerIcon": "public/icon.ico",
-      "license": "lisence.md",
-      "uninstallDisplayName": "my-app-installer",
-      "allowToChangeInstallationDirectory": true
-    },
-    "mac": {
-      "target": [
-        {
-          "target": "dmg",
-          "arch": ["x64", "arm64"]
-        }
-      ],
-      "category": "public.app-category.productivity"
-    },
-    "linux": {
-      "target": [
-        {
-          "target": "AppImage",
-          "arch": ["x64"]
-        },
-        {
-          "target": "deb",
-          "arch": ["x64"]
-        }
-      ],
-      "category": "Utility"
-    },
-    "publish": {
-      "provider": "github",
-      "owner": "MOHAMED-LAAGUILI",
-      "repo": "Electron-Vite-TS-React-Tailwind"
-    }
-  },
+
   "config": {
     "forge": {
       "packagerConfig": {
         "asar": true,
+        "icon": "public/icon.ico",
+        "name": "My Electron App",
+        "executableName": "my-electron-app",
+        "appBundleId": "com.electron.myapp",
+        "appCategoryType": "public.app-category.productivity",
         "ignore": [
           "\\.agents",
           "\\.github",
           "\\.windsurf",
-          "\\.git"
-        ]
+          "\\.git",
+          "node_modules",
+          "out"
+        ],
+        "darwinDarkModeSupport": true,
+        "win32metadata": {
+          "CompanyName": "ML",
+          "FileDescription": "My Electron App",
+          "ProductName": "My Electron App",
+          "Icon": "public/icon.ico",
+          "OriginalFilename": "MyElectronApp.exe"
+        }
       },
       "makers": [
         {
@@ -174,8 +128,7 @@
           "config": {
             "name": "my-electron-app",
             "authors": "ML",
-            "setupIcon": "public/icon.ico",
-            "icon":"public/icon.ico"
+            "icon": "public/icon.ico"
           }
         },
         {
@@ -186,19 +139,11 @@
         },
         {
           "name": "@electron-forge/maker-deb",
-          "config": {
-            "options": {
-              "icon": "public/icon.ico"
-            }
-          }
+          "config": {}
         },
         {
           "name": "@electron-forge/maker-rpm",
-          "config": {
-            "options": {
-              "icon": "public/icon.ico"
-            }
-          }
+          "config": {}
         }
       ],
       "publishers": [

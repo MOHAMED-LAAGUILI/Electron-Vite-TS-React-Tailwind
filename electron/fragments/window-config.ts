@@ -7,7 +7,7 @@ import { nativeTheme } from 'electron'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export const mainWindowConfig: BrowserWindowConstructorOptions = {
-  icon: path.join(VITE_PUBLIC, 'icon.svg'),
+  icon: path.join(VITE_PUBLIC, 'icon.ico'),
   width: 900,
   height: 700,
   minWidth: 850,
@@ -20,5 +20,6 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
     preload: path.join(__dirname, 'preload.mjs'),
     contextIsolation: true,
     nodeIntegration: false,
+    
   },
 }
