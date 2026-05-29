@@ -1,6 +1,6 @@
 "use client"
 
-import { BookOpen, Download, Type, BarChart, Workflow, Lightbulb, FileText, TrendingUp, ArrowRight, FileTextIcon, Sparkles, Rss } from "lucide-react"
+import { BookOpen, Download, Type, Lightbulb, ArrowRight, FileTextIcon, Sparkles, Rss } from "lucide-react"
 
 import {
   MotionNavigationMenu,
@@ -87,62 +87,7 @@ export default function HeaderMenu() {
               Settings
             </MotionNavigationMenuLink>
           </MotionNavigationMenuItem>
-          <MotionNavigationMenuItem value="products">
-            <MotionNavigationMenuTrigger className="text-xs px-2 py-1 h-7">Products</MotionNavigationMenuTrigger>
-            <MotionNavigationMenuContent
-              highlightClassName={contentHighlightClassName}
-            >
-              <div className="grid w-[500px] grid-cols-[200px_1fr] gap-4">
-                <div className="flex flex-col gap-2 p-2">
-                  <div className="flex items-center gap-2">
-                    <BarChart className="h-4 w-4" />
-                    <span className="text-xs font-medium">Command center</span>
-                  </div>
-                  <span className="text-muted-foreground text-[10px]">
-                    Overview of your analytics and metrics.
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-1">
-                  <MotionNavigationMenuLink href="/analytics">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <TrendingUp className="h-3.5 w-3.5" />
-                        <span className="text-xs font-medium">Analytics</span>
-                      </div>
-                      <ArrowRight className="h-3 w-3" />
-                    </div>
-                  </MotionNavigationMenuLink>
-                  <MotionNavigationMenuLink href="/automation">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Workflow className="h-3.5 w-3.5" />
-                        <span className="text-xs font-medium">Automation</span>
-                      </div>
-                      <ArrowRight className="h-3 w-3" />
-                    </div>
-                  </MotionNavigationMenuLink>
-                  <MotionNavigationMenuLink href="/insights">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Lightbulb className="h-3.5 w-3.5" />
-                        <span className="text-xs font-medium">Insights</span>
-                      </div>
-                      <ArrowRight className="h-3 w-3" />
-                    </div>
-                  </MotionNavigationMenuLink>
-                  <MotionNavigationMenuLink href="/reports">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <FileText className="h-3.5 w-3.5" />
-                        <span className="text-xs font-medium">Reports</span>
-                      </div>
-                      <ArrowRight className="h-3 w-3" />
-                    </div>
-                  </MotionNavigationMenuLink>
-                </div>
-              </div>
-            </MotionNavigationMenuContent>
-          </MotionNavigationMenuItem>
+         
           <MotionNavigationMenuItem value="resources">
             <MotionNavigationMenuTrigger className="text-xs px-2 py-1 h-7">Resources</MotionNavigationMenuTrigger>
             <MotionNavigationMenuContent

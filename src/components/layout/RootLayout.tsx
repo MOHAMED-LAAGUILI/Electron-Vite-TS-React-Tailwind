@@ -5,9 +5,13 @@ interface LayoutProps {
   children: ReactNode
 }
 
+const appName = "My Electron App Title"
+const author = "Your Name"
+const description = "A modern Electron application built with Vite, React, TypeScript, and Tailwind CSS"
+
 export default function RootLayout({ children }: LayoutProps) {
   useEffect(() => {
-    document.title = "document.title"
+    document.title = appName
 
     const setMetaTag = (name: string, content: string) => {
       let meta = document.querySelector(`meta[name="${name}"]`)
@@ -19,10 +23,9 @@ export default function RootLayout({ children }: LayoutProps) {
       meta.setAttribute('content', content)
     }
 
-    setMetaTag('description', 'A modern Electron application built with Vite, React, TypeScript, and Tailwind CSS')
-    setMetaTag('keywords', 'Electron, Vite, React, TypeScript, Tailwind CSS, Desktop App')
-    setMetaTag('author', '')
-    setMetaTag('application-name', 'application-name')
+    setMetaTag('description', description)
+    setMetaTag('author', author)
+    setMetaTag('application-name', appName)
   }, [])
 
   return (

@@ -137,34 +137,29 @@ export const AnimatedThemeToggler = ({
 
   useEffect(() => {
     const updateTheme = async () => {
-      // Check Electron native theme if available
       if (window.darkMode) {
         const isDarkMode = await window.darkMode.get()
         setIsDark(isDarkMode)
-        // Sync DOM with Electron theme
-        if (isDarkMode) {
-          document.documentElement.classList.add("dark")
-        } else {
-          document.documentElement.classList.remove("dark")
-        }
-      } else {
-        // Fallback to DOM-based theme detection
-        setIsDark(document.documentElement.classList.contains("dark"))
+        document.documentElement.classList.toggle("dark", isDarkMode)
       }
     }
 
     updateTheme()
 
-    const observer = new MutationObserver(updateTheme)
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    })
+    // Listen for theme changes from Electron
+    const listener = (_event: Electron.IpcRendererEvent, ...args: unknown[]) => {
+      const isDarkMode = args[0] as boolean
+      setIsDark(isDarkMode)
+      document.documentElement.classList.toggle("dark", isDarkMode)
+    }
+    window.ipcRenderer?.on('dark-mode:changed', listener)
 
-    return () => observer.disconnect()
+    return () => {
+      window.ipcRenderer?.off('dark-mode:changed', listener)
+    }
   }, [])
 
-  const toggleTheme = useCallback(async () => {
+  const toggleTheme = useCallback(() => {
     const button = buttonRef.current
     if (!button) return
 
@@ -188,17 +183,12 @@ export const AnimatedThemeToggler = ({
     )
 
     const applyTheme = async () => {
-      // Use Electron dark mode API if available
       if (window.darkMode) {
-        const newIsDark = await window.darkMode.toggle()
-        setIsDark(newIsDark)
-        if (newIsDark) {
-          document.documentElement.classList.add("dark")
-        } else {
-          document.documentElement.classList.remove("dark")
-        }
+        const newTheme = await window.darkMode.toggle()
+        setIsDark(newTheme)
+        document.documentElement.classList.toggle("dark", newTheme)
       } else {
-        // Fallback to local storage
+        // Fallback for non-Electron environments
         const newTheme = !isDark
         setIsDark(newTheme)
         document.documentElement.classList.toggle("dark")
@@ -207,7 +197,7 @@ export const AnimatedThemeToggler = ({
     }
 
     if (typeof document.startViewTransition !== "function") {
-      await applyTheme()
+      applyTheme()
       return
     }
 

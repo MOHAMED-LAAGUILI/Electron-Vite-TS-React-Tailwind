@@ -1,10 +1,10 @@
 import { ReactNode } from "react"
 import HeaderMenu from "./HeaderMenu"
-import LeftSidebar from "./LeftSidebar"
 import Footer from "./Footer"
 import RootLayout from "@/components/layout/RootLayout";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { cn } from "@/lib/utils";
+import LeftSidebar from "./LeftSidebar";
 
 interface LayoutProps {
   children: ReactNode
@@ -16,7 +16,7 @@ export default function Layout({ children }: LayoutProps) {
       <div className="flex h-screen w-full overflow-hidden bg-background relative">
         <DotPattern
           className={cn(
-            "[mask-image:radial-gradient(300px_circle_at_center,white,transparent)]"
+            "mask-[radial-gradient(300px_circle_at_center,white,transparent)]"
           )}
         />
         <LeftSidebar />

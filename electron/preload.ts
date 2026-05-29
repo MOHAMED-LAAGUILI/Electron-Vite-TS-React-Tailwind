@@ -70,4 +70,9 @@ contextBridge.exposeInMainWorld('updateAPI', {
   },
 })
 
+// Expose system info API
+contextBridge.exposeInMainWorld('systemAPI', {
+  getInfo: () => ipcRenderer.invoke('system:getInfo'),
+})
+
 

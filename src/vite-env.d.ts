@@ -13,4 +13,7 @@ interface Window {
     getCurrentVersion: () => Promise<string>
     onUpdateStatus: (callback: (status: { status: string; info?: Record<string, unknown>; error?: string; progress?: Record<string, unknown> }) => void) => () => void
   }
+  systemAPI?: {
+    getInfo: () => Promise<Record<string, unknown>>
+  }
 }

@@ -7,6 +7,7 @@ import { registerAuthIpcHandlers } from './ipc/auth-ipc'
 import { registerDarkModeIpcHandlers } from './ipc/dark-mode-ipc'
 import { registerNetworkIpcHandlers } from './ipc/network-ipc'
 import { registerUpdateIpcHandlers } from './ipc/update-ipc'
+import { registerSystemIpcHandlers } from './ipc/system-ipc'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import electronStartup from 'electron-squirrel-startup'
@@ -28,6 +29,7 @@ registerAuthIpcHandlers()
 registerDarkModeIpcHandlers()
 registerNetworkIpcHandlers()
 registerUpdateIpcHandlers()
+registerSystemIpcHandlers()
 
 // Setup auto-updater
 setupAutoUpdater()

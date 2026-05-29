@@ -162,22 +162,6 @@
     cursor: pointer;
     }
 }
-/* ===== Global Scrollbar ===== */
-
-::-webkit-scrollbar {
-  width: 5px;
-  height: 20px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(149, 149, 155, 0.514); /* zinc-950 */
-}
-
-
-
-::-webkit-scrollbar-corner {
-  background: #09090b;
-}
 
 ::view-transition-old(root), ::view-transition-new(root) {
     animation: none;

@@ -5,7 +5,7 @@ export function registerUpdateIpcHandlers() {
   // Check for updates
   ipcMain.handle('update:checkForUpdates', async () => {
     try {
-      return await autoUpdater.checkForUpdates()
+      return await autoUpdater.checkForUpdatesAndNotify()
     } catch (error) {
       console.error('Error checking for updates:', error)
       throw error

@@ -7,12 +7,13 @@ import { nativeTheme } from 'electron'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export const mainWindowConfig: BrowserWindowConstructorOptions = {
-  icon: path.join(VITE_PUBLIC, 'icon.ico'),
-  width: 900,
-  height: 700,
+  icon: path.join(VITE_PUBLIC, 'icon.png'),
+  width: 1100,
+  height: 800,
   minWidth: 850,
   minHeight: 650,
   center: true,
+  // autoHideMenuBar: true,
   show: false,
   backgroundColor: nativeTheme.shouldUseDarkColors ? '#000000' : '#ffffff',
   title: 'My Electron App',
@@ -20,6 +21,7 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
     preload: path.join(__dirname, 'preload.mjs'),
     contextIsolation: true,
     nodeIntegration: false,
+    devTools: true,
     
   },
 }

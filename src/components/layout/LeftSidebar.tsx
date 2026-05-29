@@ -12,6 +12,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "../ui/sidebar";
 import type { Links } from "../ui/sidebar";
+import { InfoIcon } from "lucide-react";
 
 
 function SidebarContent() {
@@ -103,30 +104,7 @@ function SidebarContent() {
           label: "Blank 4", href: "/blank4",
           icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
         },
-        {
-          label: "Blank 5", href: "/blank5",
-          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
-        },
-        {
-          label: "Blank 6", href: "/blank6",
-          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
-        },
-        {
-          label: "Blank 7", href: "/blank7",
-          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
-        },
-        {
-          label: "Blank 8", href: "/blank8",
-          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
-        },
-        {
-          label: "Blank 9", href: "/blank9",
-          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
-        },
-        {
-          label: "Blank 10", href: "/blank10",
-          icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />
-        },
+   
       ],
     },
     {
@@ -134,6 +112,13 @@ function SidebarContent() {
       href: "/settings",
       icon: (
         <IconSettings className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
+      ),
+    },
+    {
+      label: "System Info",
+      href: "/system-info",
+      icon: (
+        <InfoIcon className="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-200" />
       ),
     },
   ];
