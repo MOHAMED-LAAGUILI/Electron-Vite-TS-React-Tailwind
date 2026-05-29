@@ -1,20 +1,28 @@
 {
   "name": "my-electron-vite-project",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "An Electron application built with Vite",
-  "author": "",
+  "author": "ML",
+  "license": "ISC",
   "type": "module",
   "main": "dist-electron/main.js",
+  "repository": "https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind",
+  "publish": {
+    "provider": "github",
+    "releaseType": "release"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "start": "electron-forge start",
-    "package": "electron-forge package",
-    "make": "electron-forge make",
-    "publish": "electron-forge publish"
+    "start": "npm run build && electron-forge start",
+    "package": "npm run build && electron-forge package",
+    "make:win": "npm run build && electron-forge make",
+    "make:mac": "npm run build && electron-forge make --platform darwin",
+    "make:linux": "npm run build && electron-forge make --platform linux",
+    "publish": "npm run build && electron-forge publish"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -33,7 +41,9 @@
     "daisyui": "^5.5.20",
     "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
+    "electron-squirrel-startup": "^1.0.1",
     "electron-store": "^11.0.2",
+    "electron-updater": "^6.8.3",
     "framer-motion": "^12.40.0",
     "gl-matrix": "^3.4.4",
     "ldrs": "^1.1.9",
@@ -63,7 +73,11 @@
     "@electron-forge/maker-rpm": "^7.11.2",
     "@electron-forge/maker-squirrel": "^7.11.2",
     "@electron-forge/maker-zip": "^7.11.2",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.11.2",
+    "@electron-forge/plugin-fuses": "^7.11.2",
     "@electron-forge/publisher-github": "^7.11.2",
+    "@electron/fuses": "^1.8.0",
+    "@types/electron-squirrel-startup": "^1.0.2",
     "@types/node": "^25.9.1",
     "@types/react": "^18.2.64",
     "@types/react-dom": "^18.2.21",
@@ -71,7 +85,7 @@
     "@typescript-eslint/parser": "^7.1.1",
     "@vitejs/plugin-react": "^4.2.1",
     "electron": "^30.0.1",
-    "electron-builder": "^24.13.3",
+    "electron-builder": "^26.8.1",
     "electron-rebuild": "^3.2.9",
     "eslint": "^8.57.0",
     "eslint-plugin-react-hooks": "^4.6.0",
@@ -83,21 +97,70 @@
   },
   "build": {
     "appId": "com.electron.myapp",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "productName": "My Electron App",
+    "icon": "public/icon.ico",
+    "directories": {
+      "output": "dist"
+    },
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "files": [
+      "dist-electron/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [],
+    "includeSubNodeModules": false,
     "win": {
       "target": [
-        "nsis"
-      ],
-      "sign": null
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        }
+      ]
     },
     "nsis": {
-      "oneClick": false,
+      "oneClick": true,
+      "installerHeaderIcon": "public/icon.ico",
+      "installerIcon": "public/icon.ico",
+      "uninstallerIcon": "public/icon.ico",
+      "license": "lisence.md",
+      "uninstallDisplayName": "my-app-installer",
       "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        }
+      ],
+      "category": "Utility"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "MOHAMED-LAAGUILI",
+      "repo": "Electron-Vite-TS-React-Tailwind"
     }
   },
   "config": {
     "forge": {
       "packagerConfig": {
-        "asar": false,
+        "asar": true,
         "ignore": [
           "\\.agents",
           "\\.github",
@@ -109,8 +172,10 @@
         {
           "name": "@electron-forge/maker-squirrel",
           "config": {
-            "name": "electron_quick_start",
-            "authors": "Your Name"
+            "name": "my-electron-app",
+            "authors": "ML",
+            "setupIcon": "public/icon.ico",
+            "icon":"public/icon.ico"
           }
         },
         {
@@ -121,11 +186,31 @@
         },
         {
           "name": "@electron-forge/maker-deb",
-          "config": {}
+          "config": {
+            "options": {
+              "icon": "public/icon.ico"
+            }
+          }
         },
         {
           "name": "@electron-forge/maker-rpm",
-          "config": {}
+          "config": {
+            "options": {
+              "icon": "public/icon.ico"
+            }
+          }
+        }
+      ],
+      "publishers": [
+        {
+          "name": "@electron-forge/publisher-github",
+          "config": {
+            "repository": {
+              "owner": "MOHAMED-LAAGUILI",
+              "name": "Electron-Vite-TS-React-Tailwind"
+            },
+            "prerelease": false
+          }
         }
       ]
     }

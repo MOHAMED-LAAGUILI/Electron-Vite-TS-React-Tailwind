@@ -8,7 +8,7 @@ import {
   IconLogout,
   IconFile,
 } from "@tabler/icons-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "../ui/sidebar";
 import type { Links } from "../ui/sidebar";
@@ -165,7 +165,7 @@ function SidebarContent() {
       <SidebarBody className="justify-between gap-10">
           <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto">
             <Logo />
-            <div className="mt-8 flex flex-col gap-2">
+            <div className="mt-5 flex flex-col gap-2">
               {allLinks.map((link, idx) => (
                 <div key={idx}>
                   <SidebarLink link={link} />
@@ -190,7 +190,7 @@ function SidebarContent() {
           <div>
             <SidebarLink
               link={{
-                label: "Manu Arora",
+                label: "User 1",
                 href: "#",
                 icon: (
                   <img
@@ -234,12 +234,12 @@ export const Logo = () => {
 };
 export const LogoIcon = () => {
   return (
-    <a
-      href="#"
+    <Link
+      to="/"
       className="relative z-20 flex items-center space-x-2 py-1 text-sm font-normal text-black"
     >
       <div className="h-5 w-6 shrink-0 rounded-tl-lg rounded-tr-sm rounded-br-lg rounded-bl-sm bg-black dark:bg-white" />
-    </a>
+    </Link>
   );
 };
  

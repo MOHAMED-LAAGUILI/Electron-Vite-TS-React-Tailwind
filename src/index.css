@@ -165,12 +165,12 @@
 /* ===== Global Scrollbar ===== */
 
 ::-webkit-scrollbar {
-  width: 0px;
-  height: 0px;
+  width: 5px;
+  height: 20px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b; /* zinc-950 */
+  background: rgba(149, 149, 155, 0.514); /* zinc-950 */
 }
 
 

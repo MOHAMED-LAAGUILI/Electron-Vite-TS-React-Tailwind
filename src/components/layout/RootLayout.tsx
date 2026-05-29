@@ -7,7 +7,7 @@ interface LayoutProps {
 
 export default function RootLayout({ children }: LayoutProps) {
   useEffect(() => {
-    document.title = "My App"
+    document.title = "document.title"
 
     const setMetaTag = (name: string, content: string) => {
       let meta = document.querySelector(`meta[name="${name}"]`)
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps) {
     setMetaTag('description', 'A modern Electron application built with Vite, React, TypeScript, and Tailwind CSS')
     setMetaTag('keywords', 'Electron, Vite, React, TypeScript, Tailwind CSS, Desktop App')
     setMetaTag('author', '')
-    setMetaTag('application-name', 'My App')
+    setMetaTag('application-name', 'application-name')
   }, [])
 
   return (
