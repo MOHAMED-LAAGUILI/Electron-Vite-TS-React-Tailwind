@@ -41,10 +41,26 @@ const config: ForgeConfig = {
           allowToChangeInstallationDirectory: true,
           createDesktopShortcut: true,
           createStartMenuShortcut: true,
-          shortcutName: 'My Electron App',
+          productName: "My Electron App",
+          shortcutName: '${productName}',
+          artifactName: "${productName}-Setup-${version}-${arch}.${ext}",
+
           installerIcon: path.join(__dirname, 'public', 'icon.ico'),
           uninstallerIcon: path.join(__dirname, 'public', 'icon.ico'),
-          runAfterFinish: true
+          runAfterFinish: true,
+          license: path.join(__dirname, 'LICENSE'),
+          /*
+            codesigning: {
+          certificateFile?: "string";
+          certificatePassword?: "string";
+        },
+        updater: {
+					url: "https://s3-us-west-2.amazonaws.com/my-bucket",
+					updaterCacheDirName: "my-updater",
+          channel: "latest",
+          publisherName: "My Company, Inc."
+				},
+        */
       }
     },
 

@@ -97,7 +97,7 @@ export const DesktopSidebar = ({
         )}
         initial={{ width: "60px" }}
         animate={{
-          width: animate ? (open ? "200px" : "60px") : "200px",
+          width: animate ? (open ? "220px" : "60px") : "220px",
         }}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}

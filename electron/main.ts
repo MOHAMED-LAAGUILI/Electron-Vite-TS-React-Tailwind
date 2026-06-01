@@ -6,15 +6,11 @@ import { registerTodoIpcHandlers } from './ipc/todo-ipc'
 import { registerAuthIpcHandlers } from './ipc/auth-ipc'
 import { registerDarkModeIpcHandlers } from './ipc/dark-mode-ipc'
 import { registerNetworkIpcHandlers } from './ipc/network-ipc'
-import { registerUpdateIpcHandlers } from './ipc/update-ipc'
 import { registerSystemIpcHandlers } from './ipc/system-ipc'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import electronStartup from 'electron-squirrel-startup'
-
-if (electronStartup) {
-  app.quit()
-}
+import { updateElectronApp, UpdateSourceType } from 'update-electron-app'
+import log from 'electron-log';
 
 // Polyfill for __dirname and __filename in ES modules
 const __filename = fileURLToPath(import.meta.url)
@@ -24,11 +20,11 @@ global.__filename = __filename
 global.__dirname = __dirname
 
 // Register IPC handlers
+
 registerTodoIpcHandlers()
 registerAuthIpcHandlers()
 registerDarkModeIpcHandlers()
 registerNetworkIpcHandlers()
-registerUpdateIpcHandlers()
 registerSystemIpcHandlers()
 
 // Setup auto-updater
@@ -57,4 +53,14 @@ app.whenReady().then(() => {
 
   createApplicationMenu()
   createWindow()
+
+  //https://github.com/electron/update-electron-app
+updateElectronApp({
+  updateSource: {
+    type: UpdateSourceType.ElectronPublicUpdateService,
+    repo: 'MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind'
+  },
+  updateInterval: '1 hour',
+  logger: log
+})
 })

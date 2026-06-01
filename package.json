@@ -42,7 +42,7 @@
     "daisyui": "^5.5.20",
     "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
-    "electron-squirrel-startup": "^1.0.1",
+    "electron-log": "^5.4.4",
     "electron-store": "^11.0.2",
     "electron-updater": "^6.8.3",
     "framer-motion": "^12.40.0",
@@ -78,7 +78,6 @@
     "@electron-forge/publisher-github": "^7.11.2",
     "@electron/fuses": "^1.8.0",
     "@felixrieseberg/electron-forge-maker-nsis": "^7.2.0",
-    "@types/electron-squirrel-startup": "^1.0.2",
     "@types/node": "^25.9.1",
     "@types/react": "^18.2.64",
     "@types/react-dom": "^18.2.21",
@@ -86,8 +85,6 @@
     "@typescript-eslint/parser": "^7.1.1",
     "@vitejs/plugin-react": "^4.2.1",
     "electron": "^30.0.1",
-    "electron-builder": "^26.8.1",
-    "electron-rebuild": "^3.2.9",
     "eslint": "^8.57.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
@@ -102,6 +99,7 @@
     "directories": {
       "output": "out/make/nsis/make"
     },
+    "icon": "public/icon.ico",
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
@@ -119,86 +117,9 @@
       "createStartMenuShortcut": true,
       "shortcutName": "My Electron App",
       "installerIcon": "public/icon.ico",
-      "uninstallerIcon": "public/icon.ico"
-    }
-  },
-  "config": {
-    "forge": {
-      "packagerConfig": {
-        "asar": true,
-        "icon": "public/icon.ico",
-        "name": "My Electron App",
-        "executableName": "My Electron App",
-        "appBundleId": "com.electron.myapp",
-        "appCategoryType": "public.app-category.productivity",
-        "ignore": [
-          "\\.agents",
-          "\\.github",
-          "\\.windsurf",
-          "\\.git",
-          "node_modules",
-          "out"
-        ],
-        "darwinDarkModeSupport": true,
-        "win32metadata": {
-          "CompanyName": "ML",
-          "FileDescription": "My Electron App",
-          "ProductName": "My Electron App",
-          "Icon": "public/icon.ico",
-          "OriginalFilename": "MyElectronApp.exe"
-        }
-      },
-      "makers": [
-        {
-          "name": "@felixrieseberg/electron-forge-maker-nsis",
-          "platforms": [
-            "win32"
-          ],
-          "config": {
-            "oneClick": false,
-            "perMachine": false,
-            "allowToChangeInstallationDirectory": true,
-            "createDesktopShortcut": true,
-            "createStartMenuShortcut": true,
-            "shortcutName": "My Electron App",
-            "setupIcon": "./public/icon.ico",
-            "installerIcon": "./public/icon.ico",
-            "uninstallerIcon": "./public/icon.ico"
-          }
-        },
-        {
-          "name": "@electron-forge/maker-zip",
-          "platforms": [
-            "darwin"
-          ]
-        },
-        {
-          "name": "@electron-forge/maker-deb",
-          "platforms": [
-            "linux"
-          ],
-          "config": {}
-        },
-        {
-          "name": "@electron-forge/maker-rpm",
-          "platforms": [
-            "linux"
-          ],
-          "config": {}
-        }
-      ],
-      "publishers": [
-        {
-          "name": "@electron-forge/publisher-github",
-          "config": {
-            "repository": {
-              "owner": "MOHAMED-LAAGUILI",
-              "name": "Electron-Vite-TS-React-Tailwind"
-            },
-            "prerelease": false
-          }
-        }
-      ]
+      "uninstallerIcon": "public/icon.ico",
+      "license": "LICENSE",
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}"
     }
   }
 }

@@ -57,18 +57,7 @@ contextBridge.exposeInMainWorld('netStatus', {
   },
 })
 
-// Expose update API
-contextBridge.exposeInMainWorld('updateAPI', {
-  checkForUpdates: () => ipcRenderer.invoke('update:checkForUpdates'),
-  downloadUpdate: () => ipcRenderer.invoke('update:downloadUpdate'),
-  installAndRestart: () => ipcRenderer.invoke('update:installAndRestart'),
-  getCurrentVersion: () => ipcRenderer.invoke('update:getCurrentVersion'),
-  onUpdateStatus: (callback: (status: { status: string; info?: Record<string, unknown>; error?: string; progress?: Record<string, unknown> }) => void) => {
-    const listener = (_event: Electron.IpcRendererEvent, data: { status: string; info?: Record<string, unknown>; error?: string; progress?: Record<string, unknown> }) => callback(data)
-    ipcRenderer.on('update-status', listener)
-    return () => ipcRenderer.removeListener('update-status', listener)
-  },
-})
+
 
 // Expose system info API
 contextBridge.exposeInMainWorld('systemAPI', {

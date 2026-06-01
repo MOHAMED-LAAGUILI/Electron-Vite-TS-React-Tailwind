@@ -13,7 +13,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "../ui/sidebar";
 import type { Links } from "../ui/sidebar";
 import { InfoIcon } from "lucide-react";
-
+import userLogo from "/images/ml.png"
 
 function SidebarContent() {
   const navigate = useNavigate();
@@ -175,11 +175,11 @@ function SidebarContent() {
           <div>
             <SidebarLink
               link={{
-                label: "User 1",
+                label: "ADMIN",
                 href: "#",
                 icon: (
                   <img
-                    src="https://assets.aceternity.com/manu.png"
+                    src={userLogo}
                     className="h-7 w-7 shrink-0 rounded-full"
                     width={50}
                     height={50}
