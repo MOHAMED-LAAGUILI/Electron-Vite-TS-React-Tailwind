@@ -19,7 +19,8 @@
     "preview": "vite preview",
     "start": "npm run build && electron-forge start",
     "package": "npm run build && electron-forge package",
-    "make:win": "npm run build && electron-forge make",
+    "make": "npm run build && electron-forge make",
+    "make:win": "npm run build && electron-forge make --platform win32",
     "make:mac": "npm run build && electron-forge make --platform darwin",
     "make:linux": "npm run build && electron-forge make --platform linux",
     "publish": "npm run build && electron-forge publish"
@@ -71,12 +72,12 @@
     "@electron-forge/cli": "^7.11.2",
     "@electron-forge/maker-deb": "^7.11.2",
     "@electron-forge/maker-rpm": "^7.11.2",
-    "@electron-forge/maker-squirrel": "^7.11.2",
     "@electron-forge/maker-zip": "^7.11.2",
     "@electron-forge/plugin-auto-unpack-natives": "^7.11.2",
     "@electron-forge/plugin-fuses": "^7.11.2",
     "@electron-forge/publisher-github": "^7.11.2",
     "@electron/fuses": "^1.8.0",
+    "@felixrieseberg/electron-forge-maker-nsis": "^7.2.0",
     "@types/electron-squirrel-startup": "^1.0.2",
     "@types/node": "^25.9.1",
     "@types/react": "^18.2.64",
@@ -101,7 +102,7 @@
         "asar": true,
         "icon": "public/icon.ico",
         "name": "My Electron App",
-        "executableName": "my-electron-app",
+        "executableName": "my-electron-vite-project",
         "appBundleId": "com.electron.myapp",
         "appCategoryType": "public.app-category.productivity",
         "ignore": [
@@ -123,11 +124,16 @@
       },
       "makers": [
         {
-          "name": "@electron-forge/maker-squirrel",
+          "name": "@felixrieseberg/electron-forge-maker-nsis",
+          "platforms": [
+            "win32"
+          ],
           "config": {
-            "name": "my-electron-app",
-            "authors": "ML",
-            "icon": "public/icon.ico"
+            "oneClick": false,
+            "perMachine": false,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true,
+            "createStartMenuShortcut": true
           }
         },
         {
@@ -138,10 +144,16 @@
         },
         {
           "name": "@electron-forge/maker-deb",
+          "platforms": [
+            "linux"
+          ],
           "config": {}
         },
         {
           "name": "@electron-forge/maker-rpm",
+          "platforms": [
+            "linux"
+          ],
           "config": {}
         }
       ],

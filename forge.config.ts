@@ -6,7 +6,7 @@ const config: ForgeConfig = {
     osxSign: {},
     icon: 'public/icon.ico',
     name: 'My Electron App',
-    executableName: 'my-electron-app',
+    executableName: 'my-electron-vite-project',
     appBundleId: 'com.electron.myapp',
     appCategoryType: 'public.app-category.productivity',
     ignore: [
@@ -26,15 +26,32 @@ const config: ForgeConfig = {
     }
   },
   makers: [
+    /*
+     for normal installer
     {
       name: '@electron-forge/maker-squirrel',
       platforms: ['win32'],
       config: {
-        name: 'my-electron-app',
+        name: 'my-electron-vite-project',
         authors: 'ML',
         icon: 'public/icon.ico'
       }
     },
+    */
+    {
+      // for msi installer
+
+      name: '@felixrieseberg/electron-forge-maker-nsis',
+      platforms: ['win32'],
+      config: {
+        oneClick: false,
+        perMachine: false,
+        allowToChangeInstallationDirectory: true,
+        createDesktopShortcut: true,
+        createStartMenuShortcut: true
+      }
+    },
+
     {
       name: '@electron-forge/maker-zip',
       platforms: ['darwin'],

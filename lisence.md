@@ -1,2 +1,0 @@
-# Lincense
-test test
