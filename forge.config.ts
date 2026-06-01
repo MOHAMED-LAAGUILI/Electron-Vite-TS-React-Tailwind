@@ -1,12 +1,17 @@
 import type { ForgeConfig } from '@electron-forge/shared-types';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const config: ForgeConfig = {
   packagerConfig: {
     asar: true,
     osxSign: {},
-    icon: 'public/icon.ico',
+    icon: path.join(__dirname, 'public', 'icon.ico'),
     name: 'My Electron App',
-    executableName: 'my-electron-vite-project',
+    executableName: 'My Electron App',
     appBundleId: 'com.electron.myapp',
     appCategoryType: 'public.app-category.productivity',
     ignore: [
@@ -22,33 +27,24 @@ const config: ForgeConfig = {
       CompanyName: 'ML',
       FileDescription: 'My Electron App',
       ProductName: 'My Electron App',
-      OriginalFilename: 'MyElectronApp.exe'
+      OriginalFilename: 'My Electron App.exe'
     }
   },
   makers: [
-    /*
-     for normal installer
-    {
-      name: '@electron-forge/maker-squirrel',
-      platforms: ['win32'],
-      config: {
-        name: 'my-electron-vite-project',
-        authors: 'ML',
-        icon: 'public/icon.ico'
-      }
-    },
-    */
-    {
-      // for msi installer
 
+    {
       name: '@felixrieseberg/electron-forge-maker-nsis',
       platforms: ['win32'],
       config: {
-        oneClick: false,
-        perMachine: false,
-        allowToChangeInstallationDirectory: true,
-        createDesktopShortcut: true,
-        createStartMenuShortcut: true
+          oneClick: false,
+          perMachine: false,
+          allowToChangeInstallationDirectory: true,
+          createDesktopShortcut: true,
+          createStartMenuShortcut: true,
+          shortcutName: 'My Electron App',
+          installerIcon: path.join(__dirname, 'public', 'icon.ico'),
+          uninstallerIcon: path.join(__dirname, 'public', 'icon.ico'),
+          runAfterFinish: true
       }
     },
 

@@ -48,7 +48,7 @@ export const electronMenuTemplate: MenuItemConstructorOptions[] = [
       {
         label: 'About',
         click: () => {
-          shell.openExternal('https://github.com/yourusername/my-electron-vite-project')
+          shell.openExternal('https://github.com/yourusername/My Electron App')
         },
       },
       { type: 'separator' },
