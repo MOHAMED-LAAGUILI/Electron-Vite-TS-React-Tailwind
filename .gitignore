@@ -30,3 +30,4 @@ release
 .agents
 .github
 .windsurf
+.env

@@ -26,4 +26,18 @@ export default defineConfig({
       "react-dom/server.edge": "react-dom/server",
     },
   },
+  build: {
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'radix-vendor': ['@radix-ui/react-slot', '@radix-ui/react-label', '@radix-ui/react-hover-card'],
+          'motion-vendor': ['motion', 'framer-motion'],
+          'ui-vendor': ['class-variance-authority', 'clsx', 'tailwind-merge'],
+          'dnd-vendor': ['@dnd-kit/core', '@dnd-kit/utilities']
+        }
+      }
+    }
+  }
 })

@@ -1,6 +1,10 @@
 import type { ForgeConfig } from '@electron-forge/shared-types';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { config as dotenvConfig } from 'dotenv';
+
+// Load environment variables from .env file
+dotenvConfig();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,43 +45,88 @@ const config: ForgeConfig = {
           allowToChangeInstallationDirectory: true,
           createDesktopShortcut: true,
           createStartMenuShortcut: true,
-          productName: "My Electron App",
-          shortcutName: '${productName}',
-          artifactName: "${productName}-Setup-${version}-${arch}.${ext}",
-
+          shortcutName: 'My Electron App',
           installerIcon: path.join(__dirname, 'public', 'icon.ico'),
           uninstallerIcon: path.join(__dirname, 'public', 'icon.ico'),
           runAfterFinish: true,
-          license: path.join(__dirname, 'LICENSE'),
-          /*
-            codesigning: {
-          certificateFile?: "string";
-          certificatePassword?: "string";
-        },
-        updater: {
-					url: "https://s3-us-west-2.amazonaws.com/my-bucket",
-					updaterCacheDirName: "my-updater",
-          channel: "latest",
-          publisherName: "My Company, Inc."
-				},
-        */
+          license: path.join(__dirname, 'LICENSE')
       }
     },
 
     {
       name: '@electron-forge/maker-zip',
       platforms: ['darwin'],
-      config: {}
+      config: {
+        icon: path.join(__dirname, 'public', 'icon.icns'),
+        name: 'My Electron App',
+        packageName: 'my-electron-app',
+        background: path.join(__dirname, 'public', 'background.png'),
+        extendInfo: {
+          NSDocumentsFolderUsageDescription: 'My Electron App uses your documents folder to save your files.',
+          NSDownloadsFolderUsageDescription: 'My Electron App uses your downloads folder to save downloaded files.',
+          NSCameraUsageDescription: 'My Electron App uses your camera for video calls.',
+          NSMicrophoneUsageDescription: 'My Electron App uses your microphone for audio calls.',
+          NSLocationUsageDescription: 'My Electron App uses your location for location-based features.'
+        }
+      }
+    },
+    {
+      name: '@electron-forge/maker-dmg',
+      platforms: ['darwin'],
+      config: {
+        format: 'ULFO',
+        background: path.join(__dirname, 'public', 'background.png'),
+        icon: path.join(__dirname, 'public', 'icon.icns'),
+        iconSize: 160,
+        contents: [
+          {
+            x: 180,
+            y: 170
+          },
+          {
+            x: 480,
+            y: 170,
+            type: 'link',
+            path: '/Applications'
+          }
+        ],
+        window: {
+          width: 680,
+          height: 480
+        }
+      }
     },
     {
       name: '@electron-forge/maker-deb',
       platforms: ['linux'],
-      config: {}
+      config: {
+        options: {
+          maintainer: 'ML',
+          homepage: 'https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind',
+          icon: path.join(__dirname, 'public', 'icon.png'),
+          categories: [
+            'Utility',
+            'Development'
+          ],
+          description: 'My Electron App - An Electron application built with Vite'
+        }
+      }
     },
+   
     {
-      name: '@electron-forge/maker-rpm',
+      name: '@forkprince/electron-forge-maker-appimage',
       platforms: ['linux'],
-      config: {}
+      config: {
+        options: {
+          homepage: 'https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind',
+          icon: path.join(__dirname, 'public', 'icon.png'),
+          categories: [
+            'Utility',
+            'Development'
+          ],
+          description: 'My Electron App - An Electron application built with Vite'
+        }
+      }
     },
   ],
    publishers: [
@@ -86,7 +135,10 @@ const config: ForgeConfig = {
       config: {
         repository: {
           owner: 'MOHAMED-LAAGUILI',
-          name: 'Electron-Vite-TS-React-Tailwind'
+          name: 'Electron-Vite-TS-React-Tailwind',
+          GithubOptions:{
+            token: process.env.GITHUB_TOKEN
+          }
         },
         prerelease: true
       }

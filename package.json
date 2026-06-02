@@ -1,9 +1,10 @@
 {
   "name": "my-electron-app",
   "private": true,
-  "version": "2.0.0",
-  "description": "An Electron application built with Vite",
+  "version": "1.0.0",
   "author": "ML",
+  "description": "An Electron application built with Vite",
+  "productName": "My Electron App",
   "license": "ISC",
   "type": "module",
   "main": "dist-electron/main.js",
@@ -18,7 +19,7 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "start": "npm run build && electron-forge start",
-    "package": "npm run build && electron-forge package",
+    "package": "npm run build && electron-forge package --platform darwin",
     "make": "npm run build && electron-forge make",
     "make:win": "npm run build && electron-forge make --platform win32",
     "make:mac": "npm run build && electron-forge make --platform darwin",
@@ -40,6 +41,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "daisyui": "^5.5.20",
+    "dotenv": "^17.4.2",
     "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
     "electron-log": "^5.4.4",
@@ -71,6 +73,7 @@
   "devDependencies": {
     "@electron-forge/cli": "^7.11.2",
     "@electron-forge/maker-deb": "^7.11.2",
+    "@electron-forge/maker-dmg": "^7.11.2",
     "@electron-forge/maker-rpm": "^7.11.2",
     "@electron-forge/maker-zip": "^7.11.2",
     "@electron-forge/plugin-auto-unpack-natives": "^7.11.2",
@@ -78,6 +81,7 @@
     "@electron-forge/publisher-github": "^7.11.2",
     "@electron/fuses": "^1.8.0",
     "@felixrieseberg/electron-forge-maker-nsis": "^7.2.0",
+    "@forkprince/electron-forge-maker-appimage": "^1.0.2",
     "@types/node": "^25.9.1",
     "@types/react": "^18.2.64",
     "@types/react-dom": "^18.2.21",
@@ -108,6 +112,60 @@
     "win": {
       "target": "nsis",
       "icon": "public/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "public/icon.icns",
+      "category": "public.app-category.productivity",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 180,
+          "y": 170
+        },
+        {
+          "x": 480,
+          "y": 170,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 680,
+        "height": 480
+      },
+      "background": "public/background.png",
+      "icon": "public/icon.icns",
+      "iconSize": 160,
+      "format": "ULFO"
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "rpm"
+      ],
+      "icon": "public/icon.png",
+      "category": "Utility",
+      "maintainer": "ML",
+      "vendor": "ML",
+      "synopsis": "My Electron App - An Electron application built with Vite"
+    },
+    "deb": {
+      "depends": [],
+      "packageCategory": "utils",
+      "priority": "optional"
+    },
+    "rpm": {
+      "fpm": [
+        "--rpm-dist",
+        "fc39"
+      ]
     },
     "nsis": {
       "oneClick": false,

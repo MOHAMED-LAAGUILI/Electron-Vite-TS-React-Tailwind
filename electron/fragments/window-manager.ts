@@ -27,7 +27,7 @@ export function getMainWindow(): BrowserWindow | null {
 }
 
 export function closeMainWindow() {
-  if (win) {
+  if (win && !win.isDestroyed()) {
     win.close()
     win = null
   }
