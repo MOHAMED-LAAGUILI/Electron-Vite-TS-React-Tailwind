@@ -58,7 +58,7 @@ app.whenReady().then(() => {
 updateElectronApp({
   updateSource: {
     type: UpdateSourceType.ElectronPublicUpdateService,
-    repo: 'MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind'
+    repo: `${process.env.OWNER}/${process.env.REPO}`
   },
   updateInterval: '1 hour',
   logger: log

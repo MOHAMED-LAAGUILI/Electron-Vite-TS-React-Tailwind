@@ -1,7 +1,7 @@
 {
   "name": "my-electron-app",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "ML",
   "description": "An Electron application built with Vite",
   "productName": "My Electron App",
@@ -99,7 +99,7 @@
   },
   "build": {
     "appId": "com.electron.myapp",
-    "productName": "My Electron App",
+    "productName": "Electron Vite App",
     "directories": {
       "output": "out/make/nsis/make"
     },
@@ -154,7 +154,7 @@
       "category": "Utility",
       "maintainer": "ML",
       "vendor": "ML",
-      "synopsis": "My Electron App - An Electron application built with Vite"
+      "synopsis": "${productName} - An Electron application built with Vite"
     },
     "deb": {
       "depends": [],
@@ -173,7 +173,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "My Electron App",
+      "shortcutName": "${productName}",
       "installerIcon": "public/icon.ico",
       "uninstallerIcon": "public/icon.ico",
       "license": "LICENSE",

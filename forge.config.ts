@@ -14,8 +14,8 @@ const config: ForgeConfig = {
     asar: true,
     osxSign: {},
     icon: path.join(__dirname, 'public', 'icon.ico'),
-    name: 'My Electron App',
-    executableName: 'My Electron App',
+    name: `${process.env.APP_NAME}`,
+    executableName: `${process.env.APP_NAME}`,
     appBundleId: 'com.electron.myapp',
     appCategoryType: 'public.app-category.productivity',
     ignore: [
@@ -28,10 +28,10 @@ const config: ForgeConfig = {
     ],
     darwinDarkModeSupport: true,
     win32metadata: {
-      CompanyName: 'ML',
-      FileDescription: 'My Electron App',
-      ProductName: 'My Electron App',
-      OriginalFilename: 'My Electron App.exe'
+      CompanyName: `${process.env.APP_NAME}`,
+      FileDescription: `${process.env.APP_NAME}`,
+      ProductName: `${process.env.APP_NAME}`,
+      OriginalFilename: `${process.env.APP_NAME}.exe`
     }
   },
   makers: [
@@ -45,7 +45,7 @@ const config: ForgeConfig = {
           allowToChangeInstallationDirectory: true,
           createDesktopShortcut: true,
           createStartMenuShortcut: true,
-          shortcutName: 'My Electron App',
+          shortcutName: `${process.env.APP_NAME}`,
           installerIcon: path.join(__dirname, 'public', 'icon.ico'),
           uninstallerIcon: path.join(__dirname, 'public', 'icon.ico'),
           runAfterFinish: true,
@@ -58,8 +58,8 @@ const config: ForgeConfig = {
       platforms: ['darwin'],
       config: {
         icon: path.join(__dirname, 'public', 'icon.icns'),
-        name: 'My Electron App',
-        packageName: 'my-electron-app',
+        name: `${process.env.APP_NAME}`,
+        packageName: `${process.env.APP_NAME}`,
         background: path.join(__dirname, 'public', 'background.png'),
         extendInfo: {
           NSDocumentsFolderUsageDescription: 'My Electron App uses your documents folder to save your files.',
@@ -102,7 +102,7 @@ const config: ForgeConfig = {
       config: {
         options: {
           maintainer: 'ML',
-          homepage: 'https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind',
+          homepage: `https://github.com/${process.env.OWNER}/${process.env.REPO}`,
           icon: path.join(__dirname, 'public', 'icon.png'),
           categories: [
             'Utility',
@@ -118,7 +118,7 @@ const config: ForgeConfig = {
       platforms: ['linux'],
       config: {
         options: {
-          homepage: 'https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind',
+          homepage: `https://github.com/${process.env.OWNER}/${process.env.REPO}`,
           icon: path.join(__dirname, 'public', 'icon.png'),
           categories: [
             'Utility',
@@ -134,8 +134,8 @@ const config: ForgeConfig = {
       name: '@electron-forge/publisher-github',
       config: {
         repository: {
-          owner: 'MOHAMED-LAAGUILI',
-          name: 'Electron-Vite-TS-React-Tailwind',
+          owner: process.env.OWNER,
+          name: process.env.REPO,
           GithubOptions:{
             token: process.env.GITHUB_TOKEN
           }
