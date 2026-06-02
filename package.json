@@ -99,81 +99,16 @@
   },
   "build": {
     "appId": "com.electron.myapp",
-    "productName": "My Electron App",
-    "directories": {
-      "output": "out/make/nsis/make"
-    },
+    "productName": "Electron Vite App",
     "icon": "public/icon.ico",
-    "files": [
-      "dist/**/*",
-      "dist-electron/**/*",
-      "package.json"
-    ],
-    "win": {
-      "target": "nsis",
-      "icon": "public/icon.ico"
-    },
-    "mac": {
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "icon": "public/icon.icns",
-      "category": "public.app-category.productivity",
-      "hardenedRuntime": true,
-      "gatekeeperAssess": false
-    },
-    "dmg": {
-      "contents": [
-        {
-          "x": 180,
-          "y": 170
-        },
-        {
-          "x": 480,
-          "y": 170,
-          "type": "link",
-          "path": "/Applications"
-        }
-      ],
-      "window": {
-        "width": 680,
-        "height": 480
-      },
-      "background": "public/background.png",
-      "icon": "public/icon.icns",
-      "iconSize": 160,
-      "format": "ULFO"
-    },
-    "linux": {
-      "target": [
-        "deb",
-        "rpm"
-      ],
-      "icon": "public/icon.png",
-      "category": "Utility",
-      "maintainer": "ML",
-      "vendor": "ML",
-      "synopsis": "My Electron App - An Electron application built with Vite"
-    },
-    "deb": {
-      "depends": [],
-      "packageCategory": "utils",
-      "priority": "optional"
-    },
-    "rpm": {
-      "fpm": [
-        "--rpm-dist",
-        "fc39"
-      ]
-    },
+  
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "My Electron App",
+      "shortcutName": "${productName}",
       "installerIcon": "public/icon.ico",
       "uninstallerIcon": "public/icon.ico",
       "license": "LICENSE",

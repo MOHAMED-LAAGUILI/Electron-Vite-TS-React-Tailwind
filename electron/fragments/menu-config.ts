@@ -1,4 +1,4 @@
-import { type MenuItemConstructorOptions, shell, BrowserWindow } from 'electron'
+import { type MenuItemConstructorOptions, shell } from 'electron'
 
 export const electronMenuTemplate: MenuItemConstructorOptions[] = [
   {
@@ -56,13 +56,16 @@ export const electronMenuTemplate: MenuItemConstructorOptions[] = [
        {
         label: 'Github',
         click: () => {
+          /*
           const githubWindow = new BrowserWindow({
             width: 1200,
             height: 800,
             center: true,
             title: 'GitHub',
           })
-          githubWindow.loadURL('https://github.com')
+           githubWindow.loadURL('https://github.com')
+           */
+          shell.openExternal('https://github.com')
         },
       },
     ],

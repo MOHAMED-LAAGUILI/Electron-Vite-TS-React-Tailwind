@@ -11,6 +11,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { updateElectronApp, UpdateSourceType } from 'update-electron-app'
 import log from 'electron-log';
+import { config as dotenvConfig } from "dotenv";
+
+dotenvConfig({
+  path: path.resolve(process.cwd(), ".env"),
+});
 
 // Polyfill for __dirname and __filename in ES modules
 const __filename = fileURLToPath(import.meta.url)
@@ -54,11 +59,10 @@ app.whenReady().then(() => {
   createApplicationMenu()
   createWindow()
 
-  //https://github.com/electron/update-electron-app
-updateElectronApp({
+  updateElectronApp({
   updateSource: {
     type: UpdateSourceType.ElectronPublicUpdateService,
-    repo: 'MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind'
+    repo: `${process.env.GITHUB_OWNER}/${process.env.GITHUB_REPO}`
   },
   updateInterval: '1 hour',
   logger: log

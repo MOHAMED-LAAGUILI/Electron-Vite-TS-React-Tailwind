@@ -16,7 +16,7 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
   // autoHideMenuBar: true,
   show: false,
   backgroundColor: nativeTheme.shouldUseDarkColors ? '#000000' : '#ffffff',
-  title: 'My Electron App',
+  title: `${process.env.APP_NAME}`,
   webPreferences: {
     preload: path.join(__dirname, 'preload.mjs'),
     contextIsolation: true,
@@ -25,3 +25,5 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
     
   },
 }
+
+
