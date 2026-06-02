@@ -1,7 +1,7 @@
 {
   "name": "my-electron-app",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "ML",
   "description": "An Electron application built with Vite",
   "productName": "My Electron App",
