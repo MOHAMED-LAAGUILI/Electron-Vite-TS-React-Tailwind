@@ -1,7 +1,6 @@
 import { app, BrowserWindow } from 'electron'
 import { createWindow, closeMainWindow } from './fragments/window-manager'
 import { createApplicationMenu } from './fragments/menu-manager'
-import { setupAutoUpdater } from './fragments/updater-manager'
 import { registerTodoIpcHandlers } from './ipc/todo-ipc'
 import { registerAuthIpcHandlers } from './ipc/auth-ipc'
 import { registerDarkModeIpcHandlers } from './ipc/dark-mode-ipc'
@@ -32,8 +31,6 @@ registerDarkModeIpcHandlers()
 registerNetworkIpcHandlers()
 registerSystemIpcHandlers()
 
-// Setup auto-updater
-setupAutoUpdater()
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
@@ -59,6 +56,7 @@ app.whenReady().then(() => {
   createApplicationMenu()
   createWindow()
 
+  
   updateElectronApp({
   updateSource: {
     type: UpdateSourceType.ElectronPublicUpdateService,
