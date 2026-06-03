@@ -40,7 +40,7 @@ export default function Home() {
           />
         </motion.div>
         <p className="text-center text-base text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-          Experience the power of modern UI components that bring your ideas to life.
+          Experience the power of modern UI components that bring your ideas to life. new
         </p>
       </div>
 
