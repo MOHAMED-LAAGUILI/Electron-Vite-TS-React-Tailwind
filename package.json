@@ -1,7 +1,7 @@
 {
   "name": "my-electron-app",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.0",
   "author": "ML",
   "description": "An Electron application built with Vite",
   "productName": "My Electron App",
@@ -54,6 +54,7 @@
     "motion": "^12.40.0",
     "nanoid": "^5.1.11",
     "next-themes": "^0.4.6",
+    "popmotion": "^11.0.5",
     "qss": "^3.0.0",
     "radix-ui": "^1.4.3",
     "react": "^18.2.0",
@@ -100,73 +101,7 @@
   "build": {
     "appId": "com.electron.myapp",
     "productName": "Electron Vite App",
-    "directories": {
-      "output": "out/make/nsis/make"
-    },
     "icon": "public/icon.ico",
-    "files": [
-      "dist/**/*",
-      "dist-electron/**/*",
-      "package.json"
-    ],
-    "win": {
-      "target": "nsis",
-      "icon": "public/icon.ico"
-    },
-    "mac": {
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "icon": "public/icon.icns",
-      "category": "public.app-category.productivity",
-      "hardenedRuntime": true,
-      "gatekeeperAssess": false
-    },
-    "dmg": {
-      "contents": [
-        {
-          "x": 180,
-          "y": 170
-        },
-        {
-          "x": 480,
-          "y": 170,
-          "type": "link",
-          "path": "/Applications"
-        }
-      ],
-      "window": {
-        "width": 680,
-        "height": 480
-      },
-      "background": "public/background.png",
-      "icon": "public/icon.icns",
-      "iconSize": 160,
-      "format": "ULFO"
-    },
-    "linux": {
-      "target": [
-        "deb",
-        "rpm"
-      ],
-      "icon": "public/icon.png",
-      "category": "Utility",
-      "maintainer": "ML",
-      "vendor": "ML",
-      "synopsis": "${productName} - An Electron application built with Vite"
-    },
-    "deb": {
-      "depends": [],
-      "packageCategory": "utils",
-      "priority": "optional"
-    },
-    "rpm": {
-      "fpm": [
-        "--rpm-dist",
-        "fc39"
-      ]
-    },
     "nsis": {
       "oneClick": false,
       "perMachine": false,

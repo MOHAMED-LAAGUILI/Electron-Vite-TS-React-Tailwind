@@ -1,10 +1,12 @@
 import type { ForgeConfig } from '@electron-forge/shared-types';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { config as dotenvConfig } from 'dotenv';
+import { config as dotenvConfig } from "dotenv";
 
-// Load environment variables from .env file
-dotenvConfig();
+dotenvConfig({
+  path: path.resolve(process.cwd(), ".env"),
+});
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,14 +30,13 @@ const config: ForgeConfig = {
     ],
     darwinDarkModeSupport: true,
     win32metadata: {
-      CompanyName: `${process.env.APP_NAME}`,
-      FileDescription: `${process.env.APP_NAME}`,
+      CompanyName: `${process.env.GITHUB_OWNER}`,
+      FileDescription: `${process.env.APP_NAME} - ${process.env.APP_DESCRIPTION}`,
       ProductName: `${process.env.APP_NAME}`,
       OriginalFilename: `${process.env.APP_NAME}.exe`
     }
   },
   makers: [
-
     {
       name: '@felixrieseberg/electron-forge-maker-nsis',
       platforms: ['win32'],
@@ -49,7 +50,8 @@ const config: ForgeConfig = {
           installerIcon: path.join(__dirname, 'public', 'icon.ico'),
           uninstallerIcon: path.join(__dirname, 'public', 'icon.ico'),
           runAfterFinish: true,
-          license: path.join(__dirname, 'LICENSE')
+          license: path.join(__dirname, 'LICENSE'),
+          artifactName: `${process.env.APP_NAME}-Setup-${process.env.APP_VERSION}.exe`
       }
     },
 
@@ -59,14 +61,14 @@ const config: ForgeConfig = {
       config: {
         icon: path.join(__dirname, 'public', 'icon.icns'),
         name: `${process.env.APP_NAME}`,
-        packageName: `${process.env.APP_NAME}`,
+        packageName: 'my-electron-app',
         background: path.join(__dirname, 'public', 'background.png'),
         extendInfo: {
-          NSDocumentsFolderUsageDescription: 'My Electron App uses your documents folder to save your files.',
-          NSDownloadsFolderUsageDescription: 'My Electron App uses your downloads folder to save downloaded files.',
-          NSCameraUsageDescription: 'My Electron App uses your camera for video calls.',
-          NSMicrophoneUsageDescription: 'My Electron App uses your microphone for audio calls.',
-          NSLocationUsageDescription: 'My Electron App uses your location for location-based features.'
+          NSDocumentsFolderUsageDescription: `${process.env.APP_NAME} uses your documents folder to save your files.`,
+          NSDownloadsFolderUsageDescription: `${process.env.APP_NAME} uses your downloads folder to save downloaded files.`,
+          NSCameraUsageDescription: `${process.env.APP_NAME} uses your camera for video calls.`,
+          NSMicrophoneUsageDescription: `${process.env.APP_NAME} uses your microphone for audio calls.`,
+          NSLocationUsageDescription: `${process.env.APP_NAME} uses your location for location-based features.`
         }
       }
     },
@@ -102,13 +104,13 @@ const config: ForgeConfig = {
       config: {
         options: {
           maintainer: 'ML',
-          homepage: `https://github.com/${process.env.OWNER}/${process.env.REPO}`,
+          homepage: `https://github.com/${process.env.GITHUB_OWNER}/${process.env.GITHUB_REPO}`,
           icon: path.join(__dirname, 'public', 'icon.png'),
           categories: [
             'Utility',
             'Development'
           ],
-          description: 'My Electron App - An Electron application built with Vite'
+          description: `${process.env.APP_NAME} - ${process.env.APP_DESCRIPTION}`
         }
       }
     },
@@ -118,13 +120,13 @@ const config: ForgeConfig = {
       platforms: ['linux'],
       config: {
         options: {
-          homepage: `https://github.com/${process.env.OWNER}/${process.env.REPO}`,
+          homepage: `https://github.com/${process.env.GITHUB_OWNER}/${process.env.GITHUB_REPO}`,
           icon: path.join(__dirname, 'public', 'icon.png'),
           categories: [
             'Utility',
             'Development'
           ],
-          description: 'My Electron App - An Electron application built with Vite'
+          description: `${process.env.APP_NAME} - ${process.env.APP_DESCRIPTION}`
         }
       }
     },
@@ -134,8 +136,8 @@ const config: ForgeConfig = {
       name: '@electron-forge/publisher-github',
       config: {
         repository: {
-          owner: process.env.OWNER,
-          name: process.env.REPO,
+          owner: `${process.env.GITHUB_OWNER}`,
+          name: `${process.env.GITHUB_REPO}`,
           GithubOptions:{
             token: process.env.GITHUB_TOKEN
           }

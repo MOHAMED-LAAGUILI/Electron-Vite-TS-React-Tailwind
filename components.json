@@ -27,6 +27,8 @@
     "@coss": "https://coss.com/ui/r/{name}.json",
     "@magicui": "https://magicui.design/r/{name}",
     "@unlumen-ui": "https://ui.unlumen.com/r/{name}.json",
-    "@abui": "https://abui.io/r/{name}.json"
+    "@abui": "https://abui.io/r/{name}.json",
+    "@kokonutui": "https://kokonutui.com/r/{name}.json",
+    "@smoothui": "https://smoothui.dev/r/{name}.json"
   }
 }
