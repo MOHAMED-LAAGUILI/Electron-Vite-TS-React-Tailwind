@@ -8,22 +8,27 @@
   "license": "ISC",
   "type": "module",
   "main": "dist-electron/main.js",
-  "repository": "https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind"
+  },
   "publish": {
     "provider": "github",
     "releaseType": "release"
   },
   "scripts": {
-    "dev": "vite",
+    "start": "vite",
     "build": "vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview",
-    "start": "npm run build && electron-forge start",
-    "package": "npm run build && electron-forge package --platform darwin",
-    "make": "npm run build && electron-forge make",
+    "test": "npm run build && electron-forge start",
+    "package:win": "npm run build && electron-forge package --platform win32",
+    "package:mac": "npm run build && electron-forge package --platform darwin",
+    "package:linux": "npm run build && electron-forge package --platform linux",
+    "package:all": "npm run build && electron-forge package",
     "make:win": "npm run build && electron-forge make --platform win32",
     "make:mac": "npm run build && electron-forge make --platform darwin",
     "make:linux": "npm run build && electron-forge make --platform linux",
+    "make:all": "npm run make:win && npm run make:linux && npm run make:mac",
     "publish": "npm run build && electron-forge publish"
   },
   "dependencies": {
@@ -46,6 +51,7 @@
     "drizzle-orm": "^0.45.2",
     "electron-log": "^5.4.4",
     "electron-store": "^11.0.2",
+    "electron-update-notification": "^0.1.0",
     "electron-updater": "^6.8.3",
     "framer-motion": "^12.40.0",
     "gl-matrix": "^3.4.4",

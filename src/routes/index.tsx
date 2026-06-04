@@ -8,6 +8,9 @@ import Blank from "../pages/Blank"
 import Blank2 from "../pages/Blank2"
 import Blank3 from "../pages/Blank3"
 import Blank4 from "../pages/Blank4"
+import { useEffect, useState } from "react"
+import Spinner from "@/components/layout/Spinner"
+import { Navigate } from "react-router-dom"
 
 
 export interface RouteConfig {
@@ -26,5 +29,40 @@ export const protectedRoutes: RouteConfig[] = [
   { path: "/blank2", component: Blank2 },
   { path: "/blank3", component: Blank3 },
   { path: "/blank4", component: Blank4 },
-
 ]
+
+
+export const ProtectedRoute = ({
+  children,
+}: {
+  children: React.ReactNode
+}) => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const authenticated = await window.authAPI.isAuthenticated()
+        setIsAuthenticated(authenticated)
+      } catch (error) {
+        console.error('Auth check failed:', error)
+        setIsAuthenticated(false)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    checkAuth()
+  }, [])
+
+ if (loading) {
+    return <Spinner/>
+  }
+  
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />
+  }
+  
+  return <>{children}</>
+}

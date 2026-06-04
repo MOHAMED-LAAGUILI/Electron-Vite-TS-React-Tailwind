@@ -58,77 +58,23 @@ const config: ForgeConfig = {
     {
       name: '@electron-forge/maker-zip',
       platforms: ['darwin'],
-      config: {
-        icon: path.join(__dirname, 'public', 'icon.icns'),
-        name: `${process.env.APP_NAME}`,
-        packageName: 'my-electron-app',
-        background: path.join(__dirname, 'public', 'background.png'),
-        extendInfo: {
-          NSDocumentsFolderUsageDescription: `${process.env.APP_NAME} uses your documents folder to save your files.`,
-          NSDownloadsFolderUsageDescription: `${process.env.APP_NAME} uses your downloads folder to save downloaded files.`,
-          NSCameraUsageDescription: `${process.env.APP_NAME} uses your camera for video calls.`,
-          NSMicrophoneUsageDescription: `${process.env.APP_NAME} uses your microphone for audio calls.`,
-          NSLocationUsageDescription: `${process.env.APP_NAME} uses your location for location-based features.`
-        }
-      }
+      config: {}
     },
     {
       name: '@electron-forge/maker-dmg',
       platforms: ['darwin'],
-      config: {
-        format: 'ULFO',
-        background: path.join(__dirname, 'public', 'background.png'),
-        icon: path.join(__dirname, 'public', 'icon.icns'),
-        iconSize: 160,
-        contents: [
-          {
-            x: 180,
-            y: 170
-          },
-          {
-            x: 480,
-            y: 170,
-            type: 'link',
-            path: '/Applications'
-          }
-        ],
-        window: {
-          width: 680,
-          height: 480
-        }
-      }
+      config: {}
     },
     {
       name: '@electron-forge/maker-deb',
       platforms: ['linux'],
-      config: {
-        options: {
-          maintainer: 'ML',
-          homepage: `https://github.com/${process.env.GITHUB_OWNER}/${process.env.GITHUB_REPO}`,
-          icon: path.join(__dirname, 'public', 'icon.png'),
-          categories: [
-            'Utility',
-            'Development'
-          ],
-          description: `${process.env.APP_NAME} - ${process.env.APP_DESCRIPTION}`
-        }
-      }
+      config: {}
     },
    
     {
       name: '@forkprince/electron-forge-maker-appimage',
       platforms: ['linux'],
-      config: {
-        options: {
-          homepage: `https://github.com/${process.env.GITHUB_OWNER}/${process.env.GITHUB_REPO}`,
-          icon: path.join(__dirname, 'public', 'icon.png'),
-          categories: [
-            'Utility',
-            'Development'
-          ],
-          description: `${process.env.APP_NAME} - ${process.env.APP_DESCRIPTION}`
-        }
-      }
+      config: {}
     },
   ],
    publishers: [
@@ -142,8 +88,10 @@ const config: ForgeConfig = {
             token: process.env.GITHUB_TOKEN
           }
         },
-        prerelease: true
-      }
+      prerelease: false,
+      release: true,
+      draft: false      
+    }
     }
   ]
 };
