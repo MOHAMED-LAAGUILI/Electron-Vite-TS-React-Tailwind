@@ -29,12 +29,16 @@ export default function Blank2() {
   return (
     <Layout>
          <div className="w-full p-4 bg-background border rounded-lg">
-      <Availability 
-        value={data} 
-        onValueChange={setData}
-        startTime={6}
-        endTime={22}
-      />
+     <Availability
+  value={data}
+  onValueChange={setData}
+  days={[1, 2, 3, 4, 5]}
+  startTime={8}
+  endTime={18}
+  useAmPm
+  defaultLabel="Available"
+  slotVariant="success"
+/>
     </div>
 
     </Layout>

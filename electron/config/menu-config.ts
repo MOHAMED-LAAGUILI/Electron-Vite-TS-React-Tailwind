@@ -117,35 +117,21 @@ export const electronMenuTemplate: MenuItemConstructorOptions[] = [
     label: 'Help',
     submenu: [
       {
-        label: 'GitHub 1',
+        label: 'Developer Portfolio',
         click: () => {
-                    /*
-          const githubWindow = new BrowserWindow({
-            width: 1200,
-            height: 800,
-            center: true,
-            title: 'GitHub',
-          })
-           githubWindow.loadURL('https://github.com')
-           */
           shell.openExternal(
             'https://github.com/yourusername/your-repository',
           )
         },
       },
-            { type: 'separator' },
-{
-        label: 'GitHub 2',
+      { type: 'separator' },
+      {
+        label: 'Developer LinkedIn',
         click: () => {
-          const githubWindow = new BrowserWindow({
-            width: 1200,
-            height: 800,
-            center: true,
-            title: 'GitHub',
-          })
-           githubWindow.loadURL('https://github.com')
-        
-          
+          shell.openExternal(
+            'https://github.com/yourusername/your-repository',
+          )
+
         },
       },
     ],

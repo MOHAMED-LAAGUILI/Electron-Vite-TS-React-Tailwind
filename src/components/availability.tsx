@@ -1,129 +1,123 @@
 import * as React from "react"
-import { Clock, Settings, X } from "lucide-react"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
 import {
   DndContext,
-  DragOverlay,
-  useSensor,
-  useSensors,
   PointerSensor,
   useDraggable,
   useDroppable,
-  DragStartEvent,
-  DragEndEvent,
-  DragMoveEvent,
-  DragOverEvent,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+  type DragMoveEvent,
+  type DragOverEvent,
+  type DragStartEvent,
 } from "@dnd-kit/core"
-import tunnel from "tunnel-rat"
+import { CSS } from "@dnd-kit/utilities"
+import { Clock, Settings, X } from "lucide-react"
 import { nanoid } from "nanoid"
 
-// --- Types ---
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 export interface TimeSpan {
   active?: boolean
   id: string
-  week_day: number // 0-6 - Sunday-Saturday
-  start_time: string // "HH:mm"
-  end_time: string // "HH:mm"
+  week_day: number
+  start_time: string
+  end_time: string
+  label?: string
 }
 
-interface AvailabilityProps {
+export interface AvailabilityProps {
   value?: TimeSpan[]
   onValueChange?: (value: TimeSpan[]) => void
-  disabled?: TimeSpan[] // Disabled regions where no events can exist
-  days?: number[] // 0-6
-  showAllDays?: boolean // If true, renders all 7 days, but disables interactions on days not in 'days' array
-  timeIncrements?: number // minutes, default 30
-  startTime?: number // hour 0-23, default 7
-  endTime?: number // hour 0-23, default 23
+  disabled?: TimeSpan[]
+  days?: number[]
+  showAllDays?: boolean
+  timeIncrements?: number
+  startTime?: number
+  endTime?: number
   useAmPm?: boolean
-  mergeAdjacent?: boolean // default true - merge spans that touch end-to-end
-  slotClassName?: string // className for time slot items (default: "bg-muted")
+  mergeAdjacent?: boolean
+  slotClassName?: string
+  slotVariant?: "default" | "success" | "destructive"
+  defaultLabel?: string
   className?: string
 }
 
-// --- Utils ---
+const DAYS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+]
 
-const timeToMinutes = (time: string) => {
-  const [h, m] = time.split(":").map(Number)
-  return h * 60 + m
+function timeToMinutes(time: string) {
+  const [hours, minutes] = time.split(":").map(Number)
+  return hours * 60 + minutes
 }
 
-const minutesToTime = (minutes: number) => {
-  const h = Math.floor(minutes / 60)
-  const m = minutes % 60
-  return `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}`
+function minutesToTime(minutes: number) {
+  const hours = Math.floor(minutes / 60)
+  const remainingMinutes = minutes % 60
+  return `${hours.toString().padStart(2, "0")}:${remainingMinutes
+    .toString()
+    .padStart(2, "0")}`
 }
 
-const formatDisplayTime = (time: string, useAmPm: boolean) => {
+function formatDisplayTime(time: string, useAmPm: boolean) {
   if (!useAmPm) return time
-  const [h, m] = time.split(":").map(Number)
-  const ampm = h >= 12 ? "PM" : "AM"
-  const h12 = h % 12 || 12
-  return `${h12}:${m.toString().padStart(2, "0")} ${ampm}`
+
+  const [hours, minutes] = time.split(":").map(Number)
+  const period = hours >= 12 ? "PM" : "AM"
+  const displayHours = hours % 12 || 12
+
+  return `${displayHours}:${minutes.toString().padStart(2, "0")} ${period}`
 }
 
-// Helper to generate a simple unique ID (not crypto secure but sufficient for UI)
-const generateId = () => nanoid()
-
-const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-
-/**
- * Merges adjacent (contiguous) time spans on the same day.
- * Adjacent means one span's end_time equals another's start_time.
- * The merged span keeps the id of the earliest span.
- */
-const mergeAdjacentSpans = (spans: TimeSpan[]): TimeSpan[] => {
+function mergeAdjacentSpans(spans: TimeSpan[]): TimeSpan[] {
   if (spans.length === 0) return spans
 
-  // Group by day
   const byDay = new Map<number, TimeSpan[]>()
-  spans.forEach(span => {
-    const daySpans = byDay.get(span.week_day) || []
+
+  spans.forEach((span) => {
+    const daySpans = byDay.get(span.week_day) ?? []
     daySpans.push(span)
     byDay.set(span.week_day, daySpans)
   })
 
   const merged: TimeSpan[] = []
 
-  // Process each day
-  byDay.forEach(daySpans => {
-    // Sort by start time
-    const sorted = [...daySpans].sort((a, b) => timeToMinutes(a.start_time) - timeToMinutes(b.start_time))
+  byDay.forEach((daySpans) => {
+    const sorted = [...daySpans].sort(
+      (left, right) =>
+        timeToMinutes(left.start_time) - timeToMinutes(right.start_time)
+    )
 
     let current = sorted[0]
 
-    for (let i = 1; i < sorted.length; i++) {
-      const next = sorted[i]
+    for (let index = 1; index < sorted.length; index += 1) {
+      const next = sorted[index]
 
-      // Check if current and next are adjacent (touching)
       if (current.end_time === next.start_time) {
-        // Merge: extend current to include next
         current = {
           ...current,
           end_time: next.end_time,
-          // Keep the earliest span's id (current is already earlier due to sorting)
         }
       } else {
-        // Not adjacent, push current and move to next
         merged.push(current)
         current = next
       }
     }
 
-    // Push the last span
     merged.push(current)
   })
 
   return merged
 }
 
-// --- Hooks ---
-
-/**
- * Hook to handle creation dragging logic on a day column.
- */
 function useCalendarCreation({
   containerRef,
   timeIncrements,
@@ -132,7 +126,7 @@ function useCalendarCreation({
   events,
   disabledEvents = [],
   onCreate,
-  colIndex,
+  dayIndex,
   isDayDisabled = false,
 }: {
   containerRef: React.RefObject<HTMLDivElement | null>
@@ -142,7 +136,7 @@ function useCalendarCreation({
   events: TimeSpan[]
   disabledEvents?: TimeSpan[]
   onCreate: (dayIndex: number, start: number, end: number) => void
-  colIndex: number
+  dayIndex: number
   isDayDisabled?: boolean
 }) {
   const [isCreating, setIsCreating] = React.useState(false)
@@ -152,91 +146,95 @@ function useCalendarCreation({
   const totalMinutes = (endTime - startTime) * 60
   const startOffset = startTime * 60
 
-  // Combine events and disabled regions for constraints
-  // Sort all items by start time to determine safe zones
   const sortedConstraints = React.useMemo(() => {
-    return [...events, ...disabledEvents].sort((a, b) => timeToMinutes(a.start_time) - timeToMinutes(b.start_time))
-  }, [events, disabledEvents])
+    return [...events, ...disabledEvents].sort(
+      (left, right) =>
+        timeToMinutes(left.start_time) - timeToMinutes(right.start_time)
+    )
+  }, [disabledEvents, events])
 
-  const getMinutesFromY = (y: number) => {
+  function getMinutesFromY(y: number) {
     if (!containerRef.current) return 0
+
     const rect = containerRef.current.getBoundingClientRect()
     const relativeY = y - rect.top
     const percentage = Math.max(0, Math.min(1, relativeY / rect.height))
     const minutes = percentage * totalMinutes + startOffset
+
     return Math.round(minutes / timeIncrements) * timeIncrements
   }
 
-  const handlePointerDown = (e: React.PointerEvent) => {
-    if (isDayDisabled) return // No interaction if day is fully disabled
-    if (e.target !== e.currentTarget) return // Only trigger on empty space
-    // Prevent default drag behavior and text selection, but allow touch scrolling if not handled
-    e.preventDefault()
+  function handlePointerDown(event: React.PointerEvent) {
+    if (isDayDisabled) return
+    if (event.target !== event.currentTarget) return
 
-    // Capture pointer to track movement even if it leaves the element
-    containerRef.current?.setPointerCapture(e.pointerId)
+    event.preventDefault()
+    containerRef.current?.setPointerCapture(event.pointerId)
 
-    const startMins = getMinutesFromY(e.clientY)
-
-    // Check strict overlap at start point (cannot start creation inside an event or disabled region)
-    const isOverlapping = sortedConstraints.some(ev => {
-      const s = timeToMinutes(ev.start_time)
-      const e = timeToMinutes(ev.end_time)
-      return startMins >= s && startMins < e
+    const startMinutes = getMinutesFromY(event.clientY)
+    const isOverlapping = sortedConstraints.some((constraint) => {
+      const constraintStart = timeToMinutes(constraint.start_time)
+      const constraintEnd = timeToMinutes(constraint.end_time)
+      return startMinutes >= constraintStart && startMinutes < constraintEnd
     })
+
     if (isOverlapping) return
 
-    // Find constraints
-    const prevEvent = sortedConstraints.filter(ev => timeToMinutes(ev.end_time) <= startMins).pop()
-    const nextEvent = sortedConstraints.find(ev => timeToMinutes(ev.start_time) >= startMins)
+    const previousEvent = sortedConstraints
+      .filter(
+        (constraint) => timeToMinutes(constraint.end_time) <= startMinutes
+      )
+      .pop()
+    const nextEvent = sortedConstraints.find(
+      (constraint) => timeToMinutes(constraint.start_time) >= startMinutes
+    )
 
-    const minStartMins = prevEvent ? timeToMinutes(prevEvent.end_time) : startOffset
-    const maxEndMins = nextEvent ? timeToMinutes(nextEvent.start_time) : endTime * 60
+    const minStartMinutes = previousEvent
+      ? timeToMinutes(previousEvent.end_time)
+      : startOffset
+    const maxEndMinutes = nextEvent
+      ? timeToMinutes(nextEvent.start_time)
+      : endTime * 60
 
-    setCreationStart(startMins)
-    setCurrentMouseY(startMins)
+    setCreationStart(startMinutes)
+    setCurrentMouseY(startMinutes)
     setIsCreating(true)
 
-    const handlePointerMove = (ev: PointerEvent) => {
-      const currentMins = getMinutesFromY(ev.clientY)
-      // Clamp to constraints
-      const clampedMins = Math.max(minStartMins, Math.min(currentMins, maxEndMins))
-      setCurrentMouseY(clampedMins)
+    function handlePointerMove(pointerEvent: PointerEvent) {
+      const currentMinutes = getMinutesFromY(pointerEvent.clientY)
+      const clampedMinutes = Math.max(
+        minStartMinutes,
+        Math.min(currentMinutes, maxEndMinutes)
+      )
+
+      setCurrentMouseY(clampedMinutes)
     }
 
-    const handlePointerUp = (ev: PointerEvent) => {
-      const currentMins = getMinutesFromY(ev.clientY)
+    function handlePointerUp(pointerEvent: PointerEvent) {
+      const currentMinutes = getMinutesFromY(pointerEvent.clientY)
 
-      let finalStart = Math.min(startMins, currentMins)
-      let finalEnd = Math.max(startMins, currentMins)
+      let finalStart = Math.min(startMinutes, currentMinutes)
+      let finalEnd = Math.max(startMinutes, currentMinutes)
 
-      // Clamp to constraints
-      finalStart = Math.max(minStartMins, finalStart)
-      finalEnd = Math.min(maxEndMins, finalEnd)
+      finalStart = Math.max(minStartMinutes, finalStart)
+      finalEnd = Math.min(maxEndMinutes, finalEnd)
 
-      // Ensure minimum size
       if (finalEnd - finalStart < timeIncrements) {
-        finalEnd = Math.min(finalStart + timeIncrements, maxEndMins)
+        finalEnd = Math.min(finalStart + timeIncrements, maxEndMinutes)
       }
 
-      // Click-to-create logic (if essentially no drag occurred, try to make a 1-hour slot)
       if (finalEnd - finalStart <= timeIncrements) {
-        const oneHourEnd = finalStart + 60
-        finalEnd = Math.min(oneHourEnd, maxEndMins)
+        finalEnd = Math.min(finalStart + 60, maxEndMinutes)
       }
 
       if (finalEnd > finalStart) {
-        onCreate(colIndex, finalStart, finalEnd)
+        onCreate(dayIndex, finalStart, finalEnd)
       }
 
       setIsCreating(false)
       setCreationStart(null)
       setCurrentMouseY(null)
-
-      // Release pointer capture
-      containerRef.current?.releasePointerCapture(ev.pointerId)
-
-      // Cleanup listeners (though using setPointerCapture implicitly handles some of this, explicit cleanup is safe)
+      containerRef.current?.releasePointerCapture(pointerEvent.pointerId)
       window.removeEventListener("pointermove", handlePointerMove)
       window.removeEventListener("pointerup", handlePointerUp)
     }
@@ -256,11 +254,7 @@ function useCalendarCreation({
   }
 }
 
-// --- Components ---
-
-// Context to share dragging state across components
 const AvailabilityDragContext = React.createContext<{
-  dragPreviewTunnel: ReturnType<typeof tunnel>
   activeId: string | null
   activeSpan: TimeSpan | null
   overDayIndex: number | null
@@ -281,124 +275,141 @@ export function Availability({
   useAmPm = false,
   mergeAdjacent = true,
   slotClassName = "bg-muted",
+  slotVariant = "default",
+  defaultLabel = "Available slot",
   className,
 }: AvailabilityProps) {
   const [internalValue, setInternalValue] = React.useState<TimeSpan[]>(value)
-
-  // Drag state
-  const dragPreviewTunnel = React.useMemo(() => tunnel(), [])
   const [activeId, setActiveId] = React.useState<string | null>(null)
   const [overDayIndex, setOverDayIndex] = React.useState<number | null>(null)
   const [deltaY, setDeltaY] = React.useState(0)
   const [isDropValid, setIsDropValid] = React.useState(true)
-
   const mainContainerRef = React.useRef<HTMLDivElement>(null)
 
-  // Determine which days to render
   const renderedDays = React.useMemo(() => {
-    if (showAllDays) {
-      return [0, 1, 2, 3, 4, 5, 6]
-    }
-    return days
+    return showAllDays ? [0, 1, 2, 3, 4, 5, 6] : days
   }, [days, showAllDays])
 
   React.useEffect(() => {
     setInternalValue(value)
   }, [value])
 
-  const updateValue = (newValue: TimeSpan[], shouldMerge = false) => {
-    const finalValue = shouldMerge && mergeAdjacent ? mergeAdjacentSpans(newValue) : newValue
+  function updateValue(newValue: TimeSpan[], shouldMerge = false) {
+    const finalValue =
+      shouldMerge && mergeAdjacent ? mergeAdjacentSpans(newValue) : newValue
     setInternalValue(finalValue)
     onValueChange?.(finalValue)
   }
 
-  const handleResize = (id: string, newStart: string, newEnd: string, isComplete = false) => {
-    const newValue = internalValue.map(span => {
-      if (span.id === id) {
-        return { ...span, start_time: newStart, end_time: newEnd }
-      }
-      return span
-    })
-    updateValue(newValue, isComplete)
-  }
-
-  const handleCreate = (dayIndex: number, startMinutes: number, endMinutes: number) => {
-    const newSpan: TimeSpan = {
-      id: generateId(),
-      week_day: dayIndex, // Directly use the dayIndex (0-6)
-      start_time: minutesToTime(startMinutes),
-      end_time: minutesToTime(endMinutes),
-      active: true,
-    }
-    updateValue([...internalValue, newSpan], true)
-  }
-
-  const handleDelete = (id: string) => {
+  function handleResize(
+    id: string,
+    newStart: string,
+    newEnd: string,
+    isComplete = false
+  ) {
     updateValue(
-      internalValue.filter(s => s.id !== id),
-      true,
+      internalValue.map((span) => {
+        if (span.id === id) {
+          return { ...span, start_time: newStart, end_time: newEnd }
+        }
+        return span
+      }),
+      isComplete
     )
   }
 
-  const handleMove = (id: string, newStart: string, newEnd: string, newDayIndex: number) => {
-    const newValue = internalValue.map(span => {
-      if (span.id === id) {
-        return { ...span, start_time: newStart, end_time: newEnd, week_day: newDayIndex }
-      }
-      return span
-    })
-    updateValue(newValue, true)
+  function handleCreate(
+    dayIndex: number,
+    startMinutes: number,
+    endMinutes: number
+  ) {
+    const newSpan: TimeSpan = {
+      id: nanoid(),
+      week_day: dayIndex,
+      start_time: minutesToTime(startMinutes),
+      end_time: minutesToTime(endMinutes),
+      active: true,
+      label: defaultLabel,
+    }
+
+    updateValue([...internalValue, newSpan], true)
   }
 
-  // Validation helper
-  const validatePlacement = (
+  function handleDelete(id: string) {
+    updateValue(
+      internalValue.filter((span) => span.id !== id),
+      true
+    )
+  }
+
+  function handleMove(
+    id: string,
+    newStart: string,
+    newEnd: string,
+    newDayIndex: number
+  ) {
+    updateValue(
+      internalValue.map((span) => {
+        if (span.id === id) {
+          return {
+            ...span,
+            start_time: newStart,
+            end_time: newEnd,
+            week_day: newDayIndex,
+          }
+        }
+        return span
+      }),
+      true
+    )
+  }
+
+  function validatePlacement(
     span: TimeSpan,
     targetDayIndex: number,
     deltaY: number,
-    containerHeight: number,
-  ): { isValid: boolean; newStart: number; duration: number } => {
+    containerHeight: number
+  ): { isValid: boolean; newStart: number; duration: number } {
     const totalMinutes = (endTime - startTime) * 60
     const pixelsPerMinute = containerHeight / totalMinutes
     const deltaMinutesRaw = deltaY / pixelsPerMinute
-    const deltaMinutes = Math.round(deltaMinutesRaw / timeIncrements) * timeIncrements
-
+    const deltaMinutes =
+      Math.round(deltaMinutesRaw / timeIncrements) * timeIncrements
     const originalStart = timeToMinutes(span.start_time)
     const duration = timeToMinutes(span.end_time) - originalStart
-
     const newStart = originalStart + deltaMinutes
     const newEnd = newStart + duration
+    const dayStartMinutes = startTime * 60
+    const dayEndMinutes = endTime * 60
 
-    // Check bounds
-    const dayStartMins = startTime * 60
-    const dayEndMins = endTime * 60
-
-    if (newStart < dayStartMins || newEnd > dayEndMins) {
+    if (newStart < dayStartMinutes || newEnd > dayEndMinutes) {
       return { isValid: false, newStart, duration }
     }
 
-    // Check if day is active (in allowed days list)
     if (!days.includes(targetDayIndex)) {
       return { isValid: false, newStart, duration }
     }
 
-    // Check collisions with active events
-    const dayEvents = internalValue.filter(e => e.week_day === targetDayIndex && e.id !== span.id)
-    const hasEventOverlap = dayEvents.some(e => {
-      const eStart = timeToMinutes(e.start_time)
-      const eEnd = timeToMinutes(e.end_time)
-      return newStart < eEnd && newEnd > eStart
+    const dayEvents = internalValue.filter(
+      (event) => event.week_day === targetDayIndex && event.id !== span.id
+    )
+    const hasEventOverlap = dayEvents.some((event) => {
+      const eventStart = timeToMinutes(event.start_time)
+      const eventEnd = timeToMinutes(event.end_time)
+      return newStart < eventEnd && newEnd > eventStart
     })
 
     if (hasEventOverlap) {
       return { isValid: false, newStart, duration }
     }
 
-    // Check collisions with disabled regions
-    const dayDisabled = disabled.filter(e => e.week_day === targetDayIndex)
-    const hasDisabledOverlap = dayDisabled.some(e => {
-      const eStart = timeToMinutes(e.start_time)
-      const eEnd = timeToMinutes(e.end_time)
-      return newStart < eEnd && newEnd > eStart
+    const dayDisabled = disabled.filter(
+      (event) => event.week_day === targetDayIndex
+    )
+    const hasDisabledOverlap = dayDisabled.some((event) => {
+      const eventStart = timeToMinutes(event.start_time)
+      const eventEnd = timeToMinutes(event.end_time)
+      return newStart < eventEnd && newEnd > eventStart
     })
 
     if (hasDisabledOverlap) {
@@ -408,96 +419,120 @@ export function Availability({
     return { isValid: true, newStart, duration }
   }
 
-  // DnD Handlers
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
         distance: 8,
       },
-    }),
+    })
   )
 
-  const handleDragStart = (event: DragStartEvent) => {
+  function checkValidity(
+    activeSpanId: string,
+    overId: string | number | undefined,
+    currentDeltaY: number
+  ) {
+    if (!mainContainerRef.current || !overId) {
+      setIsDropValid(false)
+      return
+    }
+
+    const span = internalValue.find((item) => item.id === activeSpanId)
+    if (!span) return
+
+    const targetDayIndex = Number.parseInt(
+      overId.toString().replace("day-", ""),
+      10
+    )
+
+    if (Number.isNaN(targetDayIndex)) {
+      setIsDropValid(false)
+      return
+    }
+
+    const result = validatePlacement(
+      span,
+      targetDayIndex,
+      currentDeltaY,
+      mainContainerRef.current.clientHeight
+    )
+
+    setIsDropValid(result.isValid)
+  }
+
+  function handleDragStart(event: DragStartEvent) {
     setActiveId(event.active.id as string)
     setDeltaY(0)
     setOverDayIndex(null)
     setIsDropValid(true)
   }
 
-  const handleDragMove = (event: DragMoveEvent) => {
+  function handleDragMove(event: DragMoveEvent) {
     setDeltaY(event.delta.y)
     checkValidity(event.active.id as string, event.over?.id, event.delta.y)
   }
 
-  const handleDragOver = (event: DragOverEvent) => {
+  function handleDragOver(event: DragOverEvent) {
     if (event.over) {
-      const dayIndex = parseInt(event.over.id.toString().replace("day-", ""), 10)
-      if (!isNaN(dayIndex)) {
-        setOverDayIndex(dayIndex)
-      }
+      const nextDayIndex = Number.parseInt(
+        event.over.id.toString().replace("day-", ""),
+        10
+      )
+
+      setOverDayIndex(Number.isNaN(nextDayIndex) ? null : nextDayIndex)
     } else {
       setOverDayIndex(null)
     }
+
     checkValidity(event.active.id as string, event.over?.id, event.delta.y)
   }
 
-  const checkValidity = (activeId: string, overId: string | number | undefined, currentDeltaY: number) => {
-    if (!mainContainerRef.current || !overId) {
-      setIsDropValid(false)
-      return
-    }
-
-    const span = internalValue.find(s => s.id === activeId)
-    if (!span) return
-
-    const targetDayIndex = parseInt(overId.toString().replace("day-", ""), 10)
-    if (isNaN(targetDayIndex)) {
-      setIsDropValid(false)
-      return
-    }
-
-    const result = validatePlacement(span, targetDayIndex, currentDeltaY, mainContainerRef.current.clientHeight)
-    setIsDropValid(result.isValid)
-  }
-
-  const handleDragCancel = () => {
+  function handleDragCancel() {
     setActiveId(null)
     setOverDayIndex(null)
     setDeltaY(0)
     setIsDropValid(true)
   }
 
-  const handleDragEnd = (event: DragEndEvent) => {
+  function handleDragEnd(event: DragEndEvent) {
     const { active, delta, over } = event
+
     setActiveId(null)
     setOverDayIndex(null)
     setDeltaY(0)
     setIsDropValid(true)
 
-    const span = internalValue.find(s => s.id === active.id)
+    const span = internalValue.find((item) => item.id === active.id)
     if (!span || !mainContainerRef.current || !over) return
 
-    const targetDayIndex = parseInt(over.id.toString().replace("day-", ""), 10)
-    if (isNaN(targetDayIndex)) return
+    const targetDayIndex = Number.parseInt(
+      over.id.toString().replace("day-", ""),
+      10
+    )
 
-    // Final validation before commit
+    if (Number.isNaN(targetDayIndex)) return
+
     const { isValid, newStart, duration } = validatePlacement(
       span,
       targetDayIndex,
       delta.y,
-      mainContainerRef.current.clientHeight,
+      mainContainerRef.current.clientHeight
     )
 
-    if (!isValid) {
-      // Invalid drop, do nothing (snaps back)
-      return
-    }
+    if (!isValid) return
 
-    const newEndVal = newStart + duration
-    handleMove(span.id, minutesToTime(newStart), minutesToTime(newEndVal), targetDayIndex)
+    handleMove(
+      span.id,
+      minutesToTime(newStart),
+      minutesToTime(newStart + duration),
+      targetDayIndex
+    )
   }
 
-  const activeSpan = React.useMemo(() => internalValue.find(s => s.id === activeId) || null, [activeId, internalValue])
+  const activeSpan = React.useMemo(
+    () => internalValue.find((span) => span.id === activeId) ?? null,
+    [activeId, internalValue]
+  )
 
   return (
     <DndContext
@@ -510,7 +545,6 @@ export function Availability({
     >
       <AvailabilityDragContext.Provider
         value={{
-          dragPreviewTunnel,
           activeId,
           activeSpan,
           overDayIndex,
@@ -522,22 +556,22 @@ export function Availability({
         <div
           suppressHydrationWarning
           className={cn(
-            "flex h-[600px] w-full flex-col overflow-hidden rounded-md border bg-background select-none touch-none",
-            className,
+            "flex h-[600px] w-full touch-none flex-col overflow-hidden rounded-md border bg-background select-none",
+            className
           )}
         >
-          {/* Header */}
           <div className="flex w-full border-b bg-muted/40">
-            <div className="w-16 flex-shrink-0 border-e p-2 text-xs font-medium text-muted-foreground" />
+            <div className="w-16 shrink-0 border-e p-2 text-xs font-medium text-muted-foreground" />
             <div className="flex flex-1">
-              {renderedDays.map(dayIndex => {
+              {renderedDays.map((dayIndex) => {
                 const isActive = days.includes(dayIndex)
+
                 return (
                   <div
                     key={dayIndex}
                     className={cn(
                       "flex-1 border-e px-2 py-3 text-center text-sm font-medium last:border-e-0",
-                      !isActive && "bg-muted/30 text-muted-foreground",
+                      !isActive && "bg-muted/30 text-muted-foreground"
                     )}
                   >
                     {DAYS[dayIndex]}
@@ -547,68 +581,65 @@ export function Availability({
             </div>
           </div>
 
-          {/* Body */}
-          <div className="flex flex-1 overflow-y-auto relative" ref={mainContainerRef}>
-            {/* Time Labels */}
-            <div className="w-16 flex-shrink-0 border-e bg-muted/10 flex flex-col">
-              {Array.from({ length: endTime - startTime }).map((_, i) => {
-                const hour = startTime + i
+          <div
+            className="relative flex flex-1 overflow-y-auto"
+            ref={mainContainerRef}
+          >
+            <div className="flex w-16 shrink-0 flex-col border-e bg-muted/10">
+              {Array.from({ length: endTime - startTime }).map((_, index) => {
+                const hour = startTime + index
+
                 return (
                   <div
                     key={hour}
-                    className="flex-1 border-b border-dashed border-muted-foreground/20 relative flex items-center justify-start ps-3"
+                    className="relative flex flex-1 items-center justify-start border-b border-dashed border-muted-foreground/20 ps-3"
                   >
-                    <span className="text-xs text-muted-foreground">{formatDisplayTime(`${hour}:00`, useAmPm)}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {formatDisplayTime(`${hour}:00`, useAmPm)}
+                    </span>
                   </div>
                 )
               })}
             </div>
 
-            {/* Days Grid */}
-            <div className="flex flex-1 relative">
-              <div className="absolute inset-0 pointer-events-none flex flex-col">
-                {Array.from({ length: endTime - startTime }).map((_, i) => (
+            <div className="relative flex flex-1">
+              <div className="pointer-events-none absolute inset-0 flex flex-col">
+                {Array.from({ length: endTime - startTime }).map((_, index) => (
                   <div
-                    key={i}
-                    className="flex-1 border-b border-dashed border-foreground/10 dark:border-muted/60 w-full relative"
+                    key={index}
+                    className="relative w-full flex-1 border-b border-dashed border-foreground/10 dark:border-muted/60"
                   />
                 ))}
               </div>
 
-              {renderedDays.map((dayIndex, i) => {
-                // Check if this day is in the active list
+              {renderedDays.map((dayIndex) => {
                 const isActive = days.includes(dayIndex)
 
                 return (
                   <DayColumn
                     key={dayIndex}
                     dayIndex={dayIndex}
-                    colIndex={i}
                     startTime={startTime}
                     endTime={endTime}
                     timeIncrements={timeIncrements}
-                    events={internalValue.filter(e => e.week_day === dayIndex)}
-                    disabledEvents={disabled.filter(e => e.week_day === dayIndex)}
+                    events={internalValue.filter(
+                      (event) => event.week_day === dayIndex
+                    )}
+                    disabledEvents={disabled.filter(
+                      (event) => event.week_day === dayIndex
+                    )}
                     onCreate={handleCreate}
                     onResize={handleResize}
                     onDelete={handleDelete}
                     useAmPm={useAmPm}
                     isDayDisabled={!isActive}
                     slotClassName={slotClassName}
+                    slotVariant={slotVariant}
                   />
                 )
               })}
             </div>
           </div>
-
-          {/* Drag Overlay */}
-          <DragOverlay>
-            {activeSpan && (
-              <div className="w-full h-full cursor-grabbing relative opacity-80">
-                <dragPreviewTunnel.Out />
-              </div>
-            )}
-          </DragOverlay>
         </div>
       </AvailabilityDragContext.Provider>
     </DndContext>
@@ -617,23 +648,27 @@ export function Availability({
 
 interface DayColumnProps {
   dayIndex: number
-  colIndex: number
   startTime: number
   endTime: number
   timeIncrements: number
   events: TimeSpan[]
   disabledEvents?: TimeSpan[]
   onCreate: (dayIndex: number, start: number, end: number) => void
-  onResize: (id: string, start: string, end: string, isComplete?: boolean) => void
+  onResize: (
+    id: string,
+    start: string,
+    end: string,
+    isComplete?: boolean
+  ) => void
   onDelete: (id: string) => void
   useAmPm: boolean
   isDayDisabled?: boolean
   slotClassName?: string
+  slotVariant?: "default" | "success" | "destructive"
 }
 
 function DayColumn({
   dayIndex,
-  colIndex,
   startTime,
   endTime,
   timeIncrements,
@@ -645,140 +680,145 @@ function DayColumn({
   useAmPm,
   isDayDisabled = false,
   slotClassName = "bg-muted",
+  slotVariant = "default",
 }: DayColumnProps) {
   const containerRef = React.useRef<HTMLDivElement>(null)
-
+  const [containerHeight, setContainerHeight] = React.useState(0)
   const context = React.useContext(AvailabilityDragContext)
-
-  // Make the column a droppable zone for day detection
-  // Only droppable if not disabled
   const { setNodeRef } = useDroppable({
     id: `day-${dayIndex}`,
     disabled: isDayDisabled,
   })
 
-  const mergedRef = (node: HTMLDivElement | null) => {
+  function mergedRef(node: HTMLDivElement | null) {
+    containerRef.current = node
+    setContainerHeight(node?.clientHeight ?? 0)
     setNodeRef(node)
   }
 
-  const { isCreating, creationStart, currentMouseY, totalMinutes, startOffset, sortedConstraints, handlePointerDown } =
-    useCalendarCreation({
-      containerRef,
-      timeIncrements,
-      startTime,
-      endTime,
-      events,
-      disabledEvents,
-      onCreate,
-      colIndex,
-      isDayDisabled,
-    })
+  const {
+    isCreating,
+    creationStart,
+    currentMouseY,
+    totalMinutes,
+    startOffset,
+    sortedConstraints,
+    handlePointerDown,
+  } = useCalendarCreation({
+    containerRef,
+    timeIncrements,
+    startTime,
+    endTime,
+    events,
+    disabledEvents,
+    onCreate,
+    dayIndex,
+    isDayDisabled,
+  })
 
-  // Calculate ghost position
-  const showGhost = context?.activeId && context.overDayIndex === dayIndex && containerRef.current && !isDayDisabled
+  const showGhost =
+    context?.activeId &&
+    context.overDayIndex === dayIndex &&
+    containerHeight > 0 &&
+    !isDayDisabled
 
   const ghostStyle = React.useMemo(() => {
-    if (!showGhost || !context?.activeSpan || !containerRef.current) return null
+    if (!showGhost || !context?.activeSpan || containerHeight <= 0) return null
 
     const span = context.activeSpan
-    const containerHeight = containerRef.current.clientHeight
     const pixelsPerMinute = containerHeight / totalMinutes
-
     const deltaMinutesRaw = context.deltaY / pixelsPerMinute
-    const deltaMinutes = Math.round(deltaMinutesRaw / timeIncrements) * timeIncrements
-
+    const deltaMinutes =
+      Math.round(deltaMinutesRaw / timeIncrements) * timeIncrements
     const originalStart = timeToMinutes(span.start_time)
     const duration = timeToMinutes(span.end_time) - originalStart
-
-    // Calculate proposed start
     const newStart = originalStart + deltaMinutes
-
-    // Determine visual feedback based on validity
-    // If we are here, context.isDropValid has already determined if this position is valid
-    // We just need to render the ghost at the proposed position (not clamped, so user sees why it fails)
 
     return {
       top: `${((newStart - startOffset) / totalMinutes) * 100}%`,
       height: `${(duration / totalMinutes) * 100}%`,
     }
   }, [
-    context?.activeId,
-    context?.deltaY,
     context?.activeSpan,
-    context?.overDayIndex,
+    context?.deltaY,
+    containerHeight,
+    showGhost,
+    startOffset,
     timeIncrements,
     totalMinutes,
-    startOffset,
-    showGhost,
   ])
 
   return (
     <div
       ref={mergedRef}
       className={cn(
-        "flex-1 relative border-e last:border-e-0 min-w-[100px] touch-none",
+        "relative min-w-[100px] flex-1 touch-none border-e last:border-e-0",
         isDayDisabled && "bg-muted/30",
-        context?.activeId && "z-10", // Ensure z-index when dragging
+        context?.activeId && "z-10"
       )}
       onPointerDown={handlePointerDown}
     >
-      {/* Full Day Disabled Overlay */}
-      {isDayDisabled && (
+      {isDayDisabled ? (
         <div
-          className="absolute inset-0 bg-muted/10 pointer-events-none z-20"
+          className="pointer-events-none absolute inset-0 z-20 bg-muted/10"
           style={{
-            backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(128,128,128,0.15) 5px, rgba(128,128,128,0.15) 10px)`,
+            backgroundImage:
+              "repeating-linear-gradient(45deg, transparent, transparent 5px, rgb(128 128 128 / 15%) 5px, rgb(128 128 128 / 15%) 10px)",
           }}
         />
-      )}
+      ) : null}
 
-      {/* Disabled Regions */}
-      {disabledEvents.map((disabled, i) => {
-        const startMins = timeToMinutes(disabled.start_time)
-        const endMins = timeToMinutes(disabled.end_time)
-        const duration = endMins - startMins
+      {disabledEvents.map((disabledEvent) => {
+        const startMinutes = timeToMinutes(disabledEvent.start_time)
+        const endMinutes = timeToMinutes(disabledEvent.end_time)
+        const duration = endMinutes - startMinutes
 
         return (
           <div
-            key={`disabled-${i}`}
-            className="absolute start-0 end-0 bg-muted/40 bg-stripes-muted pointer-events-none z-0"
+            key={disabledEvent.id}
+            className="pointer-events-none absolute end-0 start-0 z-0 bg-muted/40"
             style={{
-              top: `${((startMins - startOffset) / totalMinutes) * 100}%`,
+              top: `${((startMinutes - startOffset) / totalMinutes) * 100}%`,
               height: `${(duration / totalMinutes) * 100}%`,
-              // Striped pattern using CSS gradient
-              backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(128,128,128,0.15) 5px, rgba(128,128,128,0.15) 10px)`,
+              backgroundImage:
+                "repeating-linear-gradient(45deg, transparent, transparent 5px, rgb(128 128 128 / 15%) 5px, rgb(128 128 128 / 15%) 10px)",
             }}
           />
         )
       })}
 
-      {/* Ghost Element */}
-      {ghostStyle && (
+      {ghostStyle ? (
         <div
           className={cn(
-            "absolute start-1 end-1 rounded-md border z-0 pointer-events-none transition-all duration-100 ease-out",
-            context?.isDropValid ? "bg-foreground/20 border-foreground/30" : "bg-destructive/20 border-destructive/50",
+            "pointer-events-none absolute end-1 start-1 z-0 rounded-md border transition-all duration-100 ease-out",
+            context?.isDropValid
+              ? "border-foreground/30 bg-foreground/20"
+              : "border-destructive/50 bg-destructive/20"
           )}
           style={ghostStyle}
         />
-      )}
+      ) : null}
 
       {events.map((event) => {
-        // Calculate neighbors considering BOTH events and disabled regions for resizing constraints
-        // sortedConstraints contains both. We just need to find neighbors relative to THIS event in that list.
-
-        // We need a clean list of constraints excluding the event itself
-        const otherConstraints = sortedConstraints.filter(e => e.id !== event.id)
-
+        const otherConstraints = sortedConstraints.filter(
+          (constraint) => constraint.id !== event.id
+        )
         const eventStart = timeToMinutes(event.start_time)
         const eventEnd = timeToMinutes(event.end_time)
-
-        const prevItem = otherConstraints.filter(e => timeToMinutes(e.end_time) <= eventStart).pop()
-        const nextItem = otherConstraints.find(e => timeToMinutes(e.start_time) >= eventEnd)
-
-        const minStart = prevItem ? timeToMinutes(prevItem.end_time) : startOffset
-        const maxEnd = nextItem ? timeToMinutes(nextItem.start_time) : endTime * 60
-
+        const previousItem = otherConstraints
+          .filter(
+            (constraint) => timeToMinutes(constraint.end_time) <= eventStart
+          )
+          .pop()
+        const nextItem = otherConstraints.find(
+          (constraint) => timeToMinutes(constraint.start_time) >= eventEnd
+        )
+        const minStart = previousItem
+          ? timeToMinutes(previousItem.end_time)
+          : startOffset
+        const maxEnd = nextItem
+          ? timeToMinutes(nextItem.start_time)
+          : endTime * 60
         const isDragging = context?.activeId === event.id
 
         return (
@@ -795,21 +835,28 @@ function DayColumn({
             timeIncrements={timeIncrements}
             containerRef={containerRef}
             isDragging={isDragging}
-            isLocked={isDayDisabled} // Pass lock state if day is disabled
+            isLocked={isDayDisabled}
             slotClassName={slotClassName}
+            slotVariant={slotVariant}
           />
         )
       })}
 
-      {isCreating && creationStart !== null && currentMouseY !== null && (
+      {isCreating && creationStart !== null && currentMouseY !== null ? (
         <div
-          className="absolute start-0 end-0 mx-1 rounded bg-primary/30 border border-primary z-20 pointer-events-none"
+          className="pointer-events-none absolute end-0 start-0 z-20 mx-1 rounded border border-primary bg-primary/30"
           style={{
-            top: `${((Math.min(creationStart, currentMouseY) - startOffset) / totalMinutes) * 100}%`,
-            height: `${(Math.abs(currentMouseY - creationStart) / totalMinutes) * 100}%`,
+            top: `${
+              ((Math.min(creationStart, currentMouseY) - startOffset) /
+                totalMinutes) *
+              100
+            }%`,
+            height: `${
+              (Math.abs(currentMouseY - creationStart) / totalMinutes) * 100
+            }%`,
           }}
         />
-      )}
+      ) : null}
     </div>
   )
 }
@@ -820,7 +867,12 @@ interface DraggableTimeSpanProps {
   endTime: number
   minStart: number
   maxEnd: number
-  onResize: (id: string, start: string, end: string, isComplete?: boolean) => void
+  onResize: (
+    id: string,
+    start: string,
+    end: string,
+    isComplete?: boolean
+  ) => void
   onDelete: (id: string) => void
   useAmPm: boolean
   timeIncrements: number
@@ -828,6 +880,7 @@ interface DraggableTimeSpanProps {
   isDragging?: boolean
   isLocked?: boolean
   slotClassName?: string
+  slotVariant?: "default" | "success" | "destructive"
 }
 
 function DraggableTimeSpan({
@@ -844,12 +897,12 @@ function DraggableTimeSpan({
   isDragging,
   isLocked = false,
   slotClassName = "bg-muted",
+  slotVariant = "default",
 }: DraggableTimeSpanProps) {
-  const context = React.useContext(AvailabilityDragContext)
-  const { attributes, listeners, setNodeRef } = useDraggable({
+  const { attributes, listeners, setNodeRef, transform } = useDraggable({
     id: span.id,
     data: span,
-    disabled: isLocked, // Disable drag if locked
+    disabled: isLocked,
   })
 
   const startMinutes = timeToMinutes(span.start_time)
@@ -857,38 +910,40 @@ function DraggableTimeSpan({
   const totalMinutes = (endTime - startTime) * 60
   const startOffset = startTime * 60
   const durationMinutes = endMinutes - startMinutes
-
-  // Apply transform if dragging
   const style: React.CSSProperties = {
     top: `${((startMinutes - startOffset) / totalMinutes) * 100}%`,
     height: `${(durationMinutes / totalMinutes) * 100}%`,
-    // We hide the original element when dragging, but we render the tunnel content
-    opacity: isDragging ? 0 : isLocked ? 0.6 : 1, // Fade if locked
+    transform:
+      isDragging && transform ? CSS.Translate.toString(transform) : undefined,
+    zIndex: isDragging ? 40 : 1,
+    opacity: isLocked ? 0.6 : 1,
+    cursor: isDragging ? "grabbing" : undefined,
   }
 
-  const handleResizeStart = (e: React.PointerEvent, edge: "top" | "bottom") => {
+  function handleResizeStart(
+    event: React.PointerEvent,
+    edge: "top" | "bottom"
+  ) {
     if (isLocked) return
-    e.stopPropagation()
-    e.preventDefault()
 
-    // Capture pointer for resize drag
-    const target = e.target as HTMLElement
-    target.setPointerCapture(e.pointerId)
+    event.stopPropagation()
+    event.preventDefault()
 
-    const initialY = e.clientY
+    const target = event.target as HTMLElement
+    target.setPointerCapture(event.pointerId)
+
+    const initialY = event.clientY
     const initialStart = startMinutes
     const initialEnd = endMinutes
 
-    // Re-calculate local constraints for resize (using passed props or logic)
-    // We can trust the parent passed correct minStart/maxEnd for neighbors
-
-    const handlePointerMove = (ev: PointerEvent) => {
+    function handlePointerMove(pointerEvent: PointerEvent) {
       if (!containerRef.current) return
 
       const containerHeight = containerRef.current.clientHeight
       const pixelsPerMinute = containerHeight / totalMinutes
-      const deltaY = ev.clientY - initialY
-      const deltaMinutes = Math.round(deltaY / pixelsPerMinute / timeIncrements) * timeIncrements
+      const deltaY = pointerEvent.clientY - initialY
+      const deltaMinutes =
+        Math.round(deltaY / pixelsPerMinute / timeIncrements) * timeIncrements
 
       if (deltaMinutes === 0) return
 
@@ -897,28 +952,30 @@ function DraggableTimeSpan({
 
       if (edge === "top") {
         newStart += deltaMinutes
-        // For resize we still want clamping to neighbors
         if (newStart < minStart) newStart = minStart
-        if (newStart >= newEnd - timeIncrements) newStart = newEnd - timeIncrements
+        if (newStart >= newEnd - timeIncrements) {
+          newStart = newEnd - timeIncrements
+        }
       } else {
         newEnd += deltaMinutes
         if (newEnd > maxEnd) newEnd = maxEnd
-        if (newEnd <= newStart + timeIncrements) newEnd = newStart + timeIncrements
+        if (newEnd <= newStart + timeIncrements) {
+          newEnd = newStart + timeIncrements
+        }
       }
 
-      // During drag: don't merge (isComplete = false)
       onResize(span.id, minutesToTime(newStart), minutesToTime(newEnd), false)
     }
 
-    const handlePointerUp = (ev: PointerEvent) => {
-      target.releasePointerCapture(ev.pointerId)
+    function handlePointerUp(pointerEvent: PointerEvent) {
+      target.releasePointerCapture(pointerEvent.pointerId)
 
-      // Final commit with clamping logic repeated
       if (containerRef.current) {
         const containerHeight = containerRef.current.clientHeight
         const pixelsPerMinute = containerHeight / totalMinutes
-        const deltaY = ev.clientY - initialY
-        const deltaMinutes = Math.round(deltaY / pixelsPerMinute / timeIncrements) * timeIncrements
+        const deltaY = pointerEvent.clientY - initialY
+        const deltaMinutes =
+          Math.round(deltaY / pixelsPerMinute / timeIncrements) * timeIncrements
 
         let newStart = initialStart
         let newEnd = initialEnd
@@ -926,11 +983,15 @@ function DraggableTimeSpan({
         if (edge === "top") {
           newStart += deltaMinutes
           if (newStart < minStart) newStart = minStart
-          if (newStart >= newEnd - timeIncrements) newStart = newEnd - timeIncrements
+          if (newStart >= newEnd - timeIncrements) {
+            newStart = newEnd - timeIncrements
+          }
         } else {
           newEnd += deltaMinutes
           if (newEnd > maxEnd) newEnd = maxEnd
-          if (newEnd <= newStart + timeIncrements) newEnd = newStart + timeIncrements
+          if (newEnd <= newStart + timeIncrements) {
+            newEnd = newStart + timeIncrements
+          }
         }
 
         onResize(span.id, minutesToTime(newStart), minutesToTime(newEnd), true)
@@ -945,24 +1006,37 @@ function DraggableTimeSpan({
   }
 
   const canResize = !isLocked
+  const slotVariantClassName =
+    slotVariant === "success"
+      ? "border-emerald-400/60 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
+      : slotVariant === "destructive"
+        ? "border-red-300! bg-red-50! text-red-600! dark:border-red-800/80! dark:bg-red-950/30! dark:text-red-300!"
+        : ""
 
-  const content = (
-    <>
-      {/* Resize Handle Top - Increased hit area */}
-      {canResize && (
-        <div
-          className="absolute top-0 start-0 end-0 h-4 -mt-2 cursor-row-resize z-10"
-          onPointerDown={e => handleResizeStart(e, "top")}
-        />
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={cn(
+        "group absolute end-1 start-1 touch-none overflow-hidden rounded border p-3 text-xs shadow-sm",
+        slotClassName,
+        slotVariantClassName,
+        isDragging && "shadow-lg",
+        isLocked && "cursor-default border-dashed bg-muted/50 opacity-60"
       )}
-      {/* Visual Top Handle */}
-      <div className="absolute top-0 start-1 end-1 h-1 bg-transparent group-hover:bg-foreground/20 rounded-t-sm" />
+    >
+      {canResize ? (
+        <div
+          className="absolute top-0 end-0 start-0 z-10 -mt-2 h-4 cursor-row-resize"
+          onPointerDown={(event) => handleResizeStart(event, "top")}
+        />
+      ) : null}
+      <div className="absolute top-0 end-1 start-1 h-1 rounded-t-sm bg-transparent group-hover:bg-foreground/20" />
 
-      {/* Drag Handle Area (middle) - Use dnd-kit listeners here */}
       <div
         className={cn(
           "absolute inset-0 top-2 bottom-2 z-0",
-          canResize ? "cursor-grab active:cursor-grabbing" : "cursor-default",
+          canResize ? "cursor-grab active:cursor-grabbing" : "cursor-default"
         )}
         {...listeners}
         {...attributes}
@@ -975,55 +1049,14 @@ function DraggableTimeSpan({
         onDelete={canResize ? () => onDelete(span.id) : undefined}
       />
 
-      {/* Resize Handle Bottom - Increased hit area */}
-      {canResize && (
+      {canResize ? (
         <div
-          className="absolute bottom-0 start-0 end-0 h-4 -mb-2 cursor-row-resize z-10"
-          onPointerDown={e => handleResizeStart(e, "bottom")}
+          className="absolute end-0 bottom-0 start-0 z-10 -mb-2 h-4 cursor-row-resize"
+          onPointerDown={(event) => handleResizeStart(event, "bottom")}
         />
-      )}
-      {/* Visual Bottom Handle */}
-      <div className="absolute bottom-0 start-1 end-1 h-1 bg-transparent group-hover:bg-foreground/20 rounded-b-sm" />
-    </>
-  )
-
-  return (
-    <>
-      <div
-        ref={setNodeRef}
-        style={style}
-        className={cn(
-          "absolute start-1 end-1 rounded border p-3 shadow-sm text-xs group overflow-hidden touch-none",
-          slotClassName,
-          isDragging && "opacity-0", // Hide original while dragging
-          isLocked && "border-dashed opacity-60 cursor-default bg-muted/50",
-        )}
-      >
-        {content}
-      </div>
-
-      {/* Tunnel visual content to overlay if dragging */}
-      {isDragging && context && (
-        <context.dragPreviewTunnel.In>
-          <div
-            className={cn(
-              "absolute start-0 end-0 rounded-md border p-3 shadow-lg text-xs overflow-hidden h-full w-full",
-              context.isDropValid ? "border-foreground/50 bg-foreground/10" : "border-destructive/50 bg-destructive/20",
-            )}
-          >
-            {/* Render content without interactive handlers for the preview */}
-            <div className="absolute top-0 start-1 end-1 h-1 bg-transparent group-hover:bg-foreground/20 rounded-t-sm" />
-            <TimeSpanCard
-              span={span}
-              useAmPm={useAmPm}
-              duration={durationMinutes / 60}
-              // No delete button in preview
-            />
-            <div className="absolute bottom-0 start-1 end-1 h-1 bg-transparent group-hover:bg-foreground/20 rounded-b-sm" />
-          </div>
-        </context.dragPreviewTunnel.In>
-      )}
-    </>
+      ) : null}
+      <div className="absolute end-1 bottom-0 start-1 h-1 rounded-b-sm bg-transparent group-hover:bg-foreground/20" />
+    </div>
   )
 }
 
@@ -1038,36 +1071,49 @@ function TimeSpanCard({
   duration?: number
   onDelete?: () => void
 }) {
-  const calculatedDuration = duration || (timeToMinutes(span.end_time) - timeToMinutes(span.start_time)) / 60
+  const calculatedDuration =
+    duration ??
+    (timeToMinutes(span.end_time) - timeToMinutes(span.start_time)) / 60
 
   return (
-    <div className="h-full flex flex-col relative items-between text-foreground timespan-inner-area pointer-events-none">
+    <div className="timespan-inner-area pointer-events-none relative flex h-full flex-col justify-between text-inherit">
       <div className="flex flex-col gap-0.5 text-inherit">
-        <p className="font-semibold leading-none">{formatDisplayTime(span.start_time, useAmPm)}</p>
+        <p className="truncate text-[10px] font-medium opacity-75">
+          {span.label ?? "Available slot"}
+        </p>
+        <p className="leading-none font-semibold">
+          {formatDisplayTime(span.start_time, useAmPm)}
+        </p>
         <div className="flex items-center gap-0.5">
-          <Clock className="h-2 w-2" />{" "}
-          <p className="text-[10px] opacity-80">{calculatedDuration.toFixed(1).replace(".0", "")}h</p>
+          <Clock className="size-2" />
+          <p className="text-[10px] opacity-80">
+            {calculatedDuration.toFixed(1).replace(".0", "")}h
+          </p>
         </div>
       </div>
-      {onDelete && (
+
+      {onDelete ? (
         <Button
           variant="ghost"
           size="icon"
-          className="h-5 w-5 hover:bg-foreground/5 dark:hover:bg-foreground/10 -mt-1 -me-1 absolute top-0 end-0 z-20 pointer-events-auto"
-          onPointerDown={e => {
-            e.stopPropagation() // Prevent drag/resize from card
+          className="pointer-events-auto absolute top-0 end-0 z-20 -mt-1 -me-1 size-5 hover:bg-foreground/5 dark:hover:bg-foreground/10"
+          onPointerDown={(event) => {
+            event.stopPropagation()
           }}
-          onClick={e => {
-            e.stopPropagation()
+          onClick={(event) => {
+            event.stopPropagation()
             onDelete()
           }}
         >
-          <X className="h-3 w-3" />
+          <X className="size-3" />
         </Button>
-      )}
-      <div className="flex flex-col gap-1 mt-auto text-inherit">
-        {!onDelete && <Settings className="h-3 w-3 opacity-50" />}
-        <p className="font-semibold leading-none !text-inherit">{formatDisplayTime(span.end_time, useAmPm)}</p>
+      ) : null}
+
+      <div className="mt-auto flex flex-col gap-1 text-inherit">
+        {!onDelete ? <Settings className="size-3 opacity-50" /> : null}
+        <p className="leading-none font-semibold text-inherit!">
+          {formatDisplayTime(span.end_time, useAmPm)}
+        </p>
       </div>
     </div>
   )
