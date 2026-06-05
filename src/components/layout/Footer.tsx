@@ -16,7 +16,7 @@ export default function Footer() {
   return (
     <footer className="border-t bg-muted/40 p-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">© 2025 My Company. All rights reserved.</p>
+        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} My Company. All rights reserved.</p>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <div className={`h-2 w-2 rounded-full ${isOnline ? 'bg-green-500' : 'bg-red-500'}`} />

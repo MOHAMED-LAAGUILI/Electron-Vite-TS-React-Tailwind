@@ -13,7 +13,9 @@ import { motion, AnimatePresence } from "motion/react";
 import { Sidebar, SidebarBody, SidebarLink, useSidebar } from "../ui/sidebar";
 import type { Links } from "../ui/sidebar";
 import { InfoIcon } from "lucide-react";
-import userLogo from "/images/ml.png"
+//import userLogo from "/images/ml.png"
+import AgentAvatar from "../smoothui/agent-avatar";
+import { APP_INFO } from "global/app-info";
 
 function SidebarContent() {
   const navigate = useNavigate();
@@ -176,15 +178,9 @@ function SidebarContent() {
             <SidebarLink
               link={{
                 label: "ADMIN",
-                href: "#",
+                href: "/profile",
                 icon: (
-                  <img
-                    src={userLogo}
-                    className="h-7 w-7 shrink-0 rounded-full"
-                    width={50}
-                    height={50}
-                    alt="Avatar"
-                  />
+                  <AgentAvatar seed="Lucas" size={30} />
                 ),
               }}
             />
@@ -195,7 +191,7 @@ function SidebarContent() {
 
 export default function LeftSidebar() {
   return (
-    <Sidebar>
+    <Sidebar >
       <SidebarContent />
     </Sidebar>
   );
@@ -212,7 +208,7 @@ export const Logo = () => {
         animate={{ opacity: 1 }}
         className="font-medium whitespace-pre text-black dark:text-white"
       >
-        My App
+        {APP_INFO.appName}
       </motion.span>
     </a>
   );

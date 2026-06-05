@@ -1,4 +1,3 @@
-import { Ring2 } from 'ldrs/react'
 import Loader from '../kokonutui/loader'
 
 export default function Spinner() {

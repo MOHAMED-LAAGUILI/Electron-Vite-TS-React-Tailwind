@@ -6,11 +6,19 @@ export const electronMenuTemplate: MenuItemConstructorOptions[] = [
   {
     label: 'File',
     submenu: [
-      {
+     {
         label: 'Reload',
-        accelerator: 'CmdOrCtrl+R',
+        accelerator: 'F5',
         click: () => BrowserWindow.getFocusedWindow()?.reload(),
       },
+
+      {
+        label: 'Force Reload',
+        accelerator: 'Ctrl+F5',
+        click: () =>
+          BrowserWindow.getFocusedWindow()?.webContents.reloadIgnoringCache(),
+      },
+
       { type: 'separator' },
       {
         label: 'Quit',
@@ -41,20 +49,7 @@ export const electronMenuTemplate: MenuItemConstructorOptions[] = [
   {
     label: 'View',
     submenu: [
-      {
-        label: 'Reload',
-        accelerator: 'F5',
-        click: () => BrowserWindow.getFocusedWindow()?.reload(),
-      },
-
-      {
-        label: 'Force Reload',
-        accelerator: 'Ctrl+F5',
-        click: () =>
-          BrowserWindow.getFocusedWindow()?.webContents.reloadIgnoringCache(),
-      },
-
-      { type: 'separator' },
+      
 
       {
         label: 'Toggle DevTools',
@@ -76,7 +71,8 @@ export const electronMenuTemplate: MenuItemConstructorOptions[] = [
           wc.setZoomFactor(Math.min(zoom + 0.1, 3))
         },
       },
-
+ { role: 'minimize' },
+      { role: 'close' },
       {
         label: 'Zoom Out',
         accelerator: 'CmdOrCtrl+-',
@@ -105,13 +101,7 @@ export const electronMenuTemplate: MenuItemConstructorOptions[] = [
     ],
   },
 
-  {
-    label: 'Window',
-    submenu: [
-      { role: 'minimize' },
-      { role: 'close' },
-    ],
-  },
+ 
 
   {
     label: 'Help',
