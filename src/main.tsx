@@ -8,6 +8,7 @@ import App from './App.tsx'
 import { NetworkProvider } from './lib/network-context.tsx'
 import Spinner from './components/layout/Spinner.tsx'
 
+
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
       <HashRouter>

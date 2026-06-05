@@ -9,12 +9,6 @@ import { registerNetworkIpcHandlers } from './ipc/network-ipc'
 import { registerSystemIpcHandlers } from './ipc/system-ipc'
 import { fileURLToPath } from 'node:url'
 import { setupAutoUpdater } from './config/update-manager'
-import { config as dotenvConfig } from "dotenv";
-
-dotenvConfig({
-  path: path.resolve(process.cwd(), ".env"),
-});
-
 
 
 // Polyfill for __dirname and __filename in ES modules
@@ -53,7 +47,7 @@ process.on('uncaughtException', function(err){
 
 
 app.whenReady().then(() => {
-  
+
   createApplicationMenu()
   createWindow()
   setupAutoUpdater()

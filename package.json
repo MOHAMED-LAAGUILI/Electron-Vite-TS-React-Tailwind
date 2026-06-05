@@ -1,20 +1,18 @@
 {
-  "name": "my-electron-app",
+  "name": "vite-electron-app",
+  "appName": "App Global Name",
   "private": true,
   "version": "1.1.0",
-  "author": "ML",
+  "author": "MOHAMED-LAAGUILI",
   "description": "An Electron application built with Vite",
-  "productName": "My Electron App",
   "license": "ISC",
   "type": "module",
   "main": "dist-electron/main.js",
   "repository": {
+    "owner": "MOHAMED-LAAGUILI",
+    "repo":"Electron-Vite-TS-React-Tailwind", 
     "type": "git",
     "url": "https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind"
-  },
-  "publish": {
-    "provider": "github",
-    "releaseType": "release"
   },
   "scripts": {
     "start": "vite",
@@ -106,19 +104,86 @@
   },
   "build": {
     "appId": "com.electron.myapp",
-    "productName": "Electron Vite App",
+    "productName": "App Global Name",
+    "directories": {
+      "output": "release",
+      "buildResources": "public"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "compression": "maximum",
     "icon": "public/icon.ico",
+    "extraMetadata": {
+      "main": "dist-electron/main.js"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "public/icon.ico",
+      "artifactName": "${productName}-Windows-${version}-${arch}.${ext}",
+      "verifyUpdateCodeSignature": false
+    },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
       "shortcutName": "${productName}",
       "installerIcon": "public/icon.ico",
+      "installerHeaderIcon": "public/icon.ico",
       "uninstallerIcon": "public/icon.ico",
       "license": "LICENSE",
       "artifactName": "${productName}-Setup-${version}-${arch}.${ext}"
-    }
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "${productName}-macOS-${version}-${arch}.${ext}",
+      "category": "public.app-category.productivity"
+    },
+    "dmg": {
+      "writeUpdateInfo": true
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "category": "Utility",
+      "artifactName": "${productName}-Linux-${version}-${arch}.${ext}"
+    },
+    "appImage": {
+      "artifactName": "${productName}-${version}.${ext}"
+    },
+    "deb": {
+      "priority": "optional"
+    },
+    "rpm": {},
+    "electronUpdaterCompatibility": ">=2.16",
+    "generateUpdatesFilesForAllChannels": true
   }
 }

@@ -1,6 +1,7 @@
 import log from 'electron-log'
 import { updateElectronApp, UpdateSourceType } from 'update-electron-app'
 import { setUpdateNotification } from 'electron-update-notification'
+import { APP_INFO } from '../../global/app-info'
 
 export function setupAutoUpdater() {
   switch (process.platform) {
@@ -9,7 +10,7 @@ export function setupAutoUpdater() {
       updateElectronApp({
         updateSource: {
           type: UpdateSourceType.ElectronPublicUpdateService,
-          repo: `${process.env.GITHUB_OWNER}/${process.env.GITHUB_REPO}`
+          repo: `${APP_INFO.github.owner}/${APP_INFO.github.repo}`
         },
         updateInterval: '1 hour',
         logger: log
@@ -17,8 +18,9 @@ export function setupAutoUpdater() {
       break
     default:
       setUpdateNotification({
-        repository: `${process.env.GITHUB_OWNER}/${process.env.GITHUB_REPO}`,
-        token: process.env.GITHUB_TOKEN || ''
+        repository: `${APP_INFO.github.owner}/${APP_INFO.github.repo}`,
+        token: `${APP_INFO.github.token}`|| ''
       })
   }
 }
+
