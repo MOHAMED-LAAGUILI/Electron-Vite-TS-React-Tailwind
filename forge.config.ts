@@ -25,7 +25,7 @@ const config: ForgeConfig = {
     appVersion: APP_INFO.appVersion,
     buildVersion: APP_INFO.appVersion,
 
-    appBundleId: "com.electron.myapp",
+    appBundleId: APP_INFO.appName,
     appCategoryType: "public.app-category.productivity",
 
     darwinDarkModeSupport: true,

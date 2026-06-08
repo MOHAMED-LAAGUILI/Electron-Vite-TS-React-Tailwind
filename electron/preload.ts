@@ -64,4 +64,12 @@ contextBridge.exposeInMainWorld('systemAPI', {
   getInfo: () => ipcRenderer.invoke('system:getInfo'),
 })
 
+// Expose screenshot API
+contextBridge.exposeInMainWorld('screenshotAPI', {
+  capture: () => ipcRenderer.invoke('screenshot:capture'),
+})
+
+
+
+
 

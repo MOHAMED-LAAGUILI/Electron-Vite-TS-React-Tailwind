@@ -20,11 +20,14 @@ export function createWindow() {
   } else {
     win.loadFile(RENDERER_DIST + '/index.html')
   }
+
 }
 
 export function getMainWindow(): BrowserWindow | null {
   return win
 }
+
+
 
 export function closeMainWindow() {
   if (win && !win.isDestroyed()) {

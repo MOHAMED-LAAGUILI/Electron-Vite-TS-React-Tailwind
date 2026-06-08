@@ -29,18 +29,29 @@ interface Window {
     send(channel: string, ...args: unknown[]): void
     invoke(channel: string, ...args: unknown[]): Promise<unknown>
   }
-      todoAPI: {
-        getAll: () => Promise<Todo[]>
-        add: (todo: Todo) => Promise<Todo>
-        update: (id: string, updates: Partial<Todo>) => Promise<Todo[]>
-        delete: (id: string) => Promise<Todo[]>
-        toggle: (id: string) => Promise<Todo[]>
-      }
-      authAPI: {
-        getUser: () => Promise<{ id?: string; email?: string; name?: string } | null>
-        login: (user: { id?: string; email?: string; name?: string }) => Promise<{ id?: string; email?: string; name?: string }>
-        logout: () => Promise<null>
-        isAuthenticated: () => Promise<boolean>
-      }
+
+  todoAPI: {
+    getAll: () => Promise<Todo[]>
+    add: (todo: Todo) => Promise<Todo>
+    update: (id: string, updates: Partial<Todo>) => Promise<Todo[]>
+    delete: (id: string) => Promise<Todo[]>
+    toggle: (id: string) => Promise<Todo[]>
+  }
+
+  authAPI: {
+    getUser: () => Promise<{ id?: string; email?: string; name?: string } | null>
+    login: (user: { id?: string; email?: string; name?: string }) => Promise<{ id?: string; email?: string; name?: string }>
+    logout: () => Promise<null>
+    isAuthenticated: () => Promise<boolean>
+  }
+
+  screenshotAPI: {
+    capture: () => Promise<{
+      thumbnailDataUrl: string
+      sourceName: string
+      capturedAt: number
+    }>
+  }
 }
+
 

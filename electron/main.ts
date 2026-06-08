@@ -9,6 +9,9 @@ import { registerNetworkIpcHandlers } from './ipc/network-ipc'
 import { registerSystemIpcHandlers } from './ipc/system-ipc'
 import { fileURLToPath } from 'node:url'
 import { setupAutoUpdater } from './config/update-manager'
+import { showNotification } from './config/notification'
+import { APP_INFO } from '../global/app-info'
+
 
 
 // Polyfill for __dirname and __filename in ES modules
@@ -32,7 +35,9 @@ app.on('window-all-closed', () => {
     app.quit()
     closeMainWindow()
   }
+
 })
+
 
 
 app.on('activate', () => {
@@ -46,10 +51,13 @@ process.on('uncaughtException', function(err){
 })
 
 
+app.setAppUserModelId(APP_INFO.appName)
+
 app.whenReady().then(() => {
 
   createApplicationMenu()
   createWindow()
   setupAutoUpdater()
+  showNotification('App is ready and running!')
 
 })

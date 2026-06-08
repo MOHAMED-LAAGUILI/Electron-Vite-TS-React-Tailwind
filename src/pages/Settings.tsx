@@ -17,6 +17,7 @@ import { VideoText } from "@/components/ui/video-text"
 import { AuroraText } from "@/components/ui/aurora-text"
 import { TiltCard } from "@/components/unlumen-ui/tilt-card"
 
+
 export default function Settings() {
   return (
       <Layout>
@@ -24,7 +25,9 @@ export default function Settings() {
     <div className="p-8">
       <h1 className="text-3xl font-bold mb-4">Settings</h1>
       <p className="text-muted-foreground">This is the settings page of your Electron application.</p>
+      
     
+
 
         <Tabs defaultValue="overview" className="w-[400px]">
       <TabsList>

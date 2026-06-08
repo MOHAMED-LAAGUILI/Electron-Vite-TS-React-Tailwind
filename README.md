@@ -1,2 +1,2 @@
-https://ui.corr.sh/components/status-page
-https://ui.corr.sh/components/timeline
+
+https://www.npmjs.com/package/react-desktop-notification?activeTab=readme

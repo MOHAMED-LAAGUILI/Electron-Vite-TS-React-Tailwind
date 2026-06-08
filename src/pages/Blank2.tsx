@@ -2,6 +2,7 @@ import { Availability, TimeSpan } from "@/components/availability"
 import Layout from "../components/layout/Layout"
 import { useState } from "react"
 import { StatusPage, type StatusPageIncident, type StatusPageService } from "@/components/status-page"
+import { Timeline, TimelineGrid, TimelineHeader, TimelineProvider, TimelineRow, TimelineRowData, TimelineSlot, TimelineSlotContent, TimelineSlotData, TimelineSlotLabel } from "@/components/timeline"
 
 const servicesSeed: StatusPageService[] = [
   {
@@ -101,7 +102,24 @@ const incidentsSeed: StatusPageIncident[] = [
   },
 ]
 
+const rows: TimelineRowData[] = [
+  { id: "studio-a", label: "Studio A" },
+  { id: "studio-b", label: "Studio B" },
+]
+ 
+const initialSlots: TimelineSlotData[] = [
+  {
+    id: "design-review",
+    rowId: "studio-a",
+    startTime: "09:00",
+    duration: 90,
+    title: "Design review",
+  },
+]
+ 
+
 export default function Blank2() {
+    const [slots, setSlots] = useState(initialSlots)
   const [data, setData] = useState<TimeSpan[]>([
     {
       id: "1",
@@ -139,6 +157,56 @@ export default function Blank2() {
           defaultLabel="Available"
           slotVariant="success"
         />
+<br />
+<br />
+
+ <TimelineProvider
+      config={{ startHour: 8, endHour: 18, snapIntervalMinutes: 15 }}
+      onSlotPositionChange={(slotId, newTime, newRowId) => {
+        setSlots((current) =>
+          current.map((slot) =>
+            slot.id === slotId
+              ? { ...slot, startTime: newTime, rowId: newRowId }
+              : slot
+          )
+        )
+        return true
+      }}
+      onSlotResize={(slotId, newTime, newDuration) => {
+        setSlots((current) =>
+          current.map((slot) =>
+            slot.id === slotId
+              ? { ...slot, startTime: newTime, duration: newDuration }
+              : slot
+          )
+        )
+        return true
+      }}
+      onSlotClick={(slotId) => {
+        console.log("Open details", slotId)
+      }}
+    >
+      <Timeline slots={slots} rows={rows}>
+        <TimelineGrid>
+          <TimelineHeader columnLabel="Room" />
+          {rows.map((row) => (
+            <TimelineRow key={row.id} row={row} slots={slots}>
+              {(slot) => (
+                <TimelineSlot slot={slot}>
+                  <div className="px-3 py-2">
+                    <TimelineSlotLabel>{String(slot.title)}</TimelineSlotLabel>
+                    <TimelineSlotContent>{slot.startTime}</TimelineSlotContent>
+                  </div>
+                </TimelineSlot>
+              )}
+            </TimelineRow>
+          ))}
+        </TimelineGrid>
+      </Timeline>
+    </TimelineProvider>
+
+<br />
+<br />
 
         <StatusPage
           title="Infrastructure status"

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNetworkStatus } from "@/lib/network-context"
+import { APP_INFO } from "global/app-info"
 
 export default function Footer() {
   const [currentTime, setCurrentTime] = useState(new Date())
@@ -14,9 +15,9 @@ export default function Footer() {
   }, [])
 
   return (
-    <footer className="border-t bg-muted/40 p-4">
+    <footer className="border-t bg-muted/40 p-3">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} My Company. All rights reserved.</p>
+        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} - {APP_INFO.appName} - {APP_INFO.appVersion}</p>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <div className={`h-2 w-2 rounded-full ${isOnline ? 'bg-green-500' : 'bg-red-500'}`} />

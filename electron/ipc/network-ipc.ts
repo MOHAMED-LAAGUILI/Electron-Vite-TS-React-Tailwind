@@ -1,4 +1,5 @@
 import { app, BrowserWindow, ipcMain, net } from 'electron'
+import { showNotification } from '../config/notification'
 
 export function registerNetworkIpcHandlers() {
   ipcMain.handle('net:isOnline', () => {
@@ -22,6 +23,7 @@ export function registerNetworkIpcHandlers() {
     if (currentStatus !== previousOnlineStatus) {
       previousOnlineStatus = currentStatus
       sendNetworkStatus(currentStatus)
+      showNotification(`Network status changed: ${currentStatus ? 'Online' : 'Offline'}`)
     }
   }, 2000)
 
