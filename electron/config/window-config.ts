@@ -17,6 +17,9 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
   // autoHideMenuBar: true,
   show: false,
   backgroundColor: nativeTheme.shouldUseDarkColors ? '#000000' : '#ffffff',
+  //transparent: true,
+  alwaysOnTop: true,
+  // skipTaskbar: true,
   title: `${APP_INFO.appName}`,
   webPreferences: {
     preload: path.join(__dirname, 'preload.mjs'),

@@ -9,6 +9,7 @@ export function createWindow() {
 
   win.once('ready-to-show', () => {
     win?.show()
+  
   })
 
   win.webContents.on('did-finish-load', () => {
@@ -20,6 +21,7 @@ export function createWindow() {
   } else {
     win.loadFile(RENDERER_DIST + '/index.html')
   }
+
 
 }
 
@@ -35,3 +37,6 @@ export function closeMainWindow() {
     win = null
   }
 }
+
+
+

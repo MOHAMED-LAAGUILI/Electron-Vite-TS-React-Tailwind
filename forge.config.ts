@@ -45,7 +45,7 @@ const config: ForgeConfig = {
 
     win32metadata: {
       CompanyName: APP_INFO.github.owner,
-      FileDescription: `${APP_INFO.appName} - ${APP_INFO.description}`,
+      FileDescription: `${APP_INFO.appName} - ${APP_INFO.version} - ${APP_INFO.description}`,
       ProductName: APP_INFO.appName,
       OriginalFilename: `${APP_INFO.appName}.exe`,
     },

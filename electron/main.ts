@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { setupAutoUpdater } from './config/update-manager'
 import { showNotification } from './config/notification'
 import { APP_INFO } from '../global/app-info'
-
+import { TrayShortcut } from './config/tray-shortcut'
 
 
 // Polyfill for __dirname and __filename in ES modules
@@ -58,6 +58,8 @@ app.whenReady().then(() => {
   createApplicationMenu()
   createWindow()
   setupAutoUpdater()
-  showNotification('App is ready and running!')
+  TrayShortcut()
+  
 
+  showNotification('App is ready and running!')
 })

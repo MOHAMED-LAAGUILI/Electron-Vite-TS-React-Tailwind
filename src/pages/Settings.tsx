@@ -17,6 +17,13 @@ import { VideoText } from "@/components/ui/video-text"
 import { AuroraText } from "@/components/ui/aurora-text"
 import { TiltCard } from "@/components/unlumen-ui/tilt-card"
 
+// @ts-ignore
+import Notifier from "react-desktop-notification"
+import { Button } from "@/components/ui/button"
+
+export const gotNewNotification = () =>{
+  Notifier.focus("Title", `Here is context`, "www.google.com","/icon.png");
+}
 
 export default function Settings() {
   return (
@@ -27,7 +34,7 @@ export default function Settings() {
       <p className="text-muted-foreground">This is the settings page of your Electron application.</p>
       
     
-
+      <Button onClick={gotNewNotification} className="mt-4">Show Notification</Button>
 
         <Tabs defaultValue="overview" className="w-[400px]">
       <TabsList>
