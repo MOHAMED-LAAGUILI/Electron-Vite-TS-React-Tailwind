@@ -1,129 +1,116 @@
-
-
-import { BrowserWindow, MenuItemConstructorOptions, shell } from 'electron'
+import { BrowserWindow, MenuItemConstructorOptions, shell } from "electron";
 
 export const electronMenuTemplate: MenuItemConstructorOptions[] = [
-  {
-    label: 'File',
-    submenu: [
-     {
-        label: 'Reload',
-        accelerator: 'F5',
-        click: () => BrowserWindow.getFocusedWindow()?.reload(),
-      },
+   {
+      label: "File",
+      submenu: [
+         {
+            accelerator: "F5",
+            click: () => BrowserWindow.getFocusedWindow()?.reload(),
+            label: "Reload",
+         },
 
-      {
-        label: 'Force Reload',
-        accelerator: 'Ctrl+F5',
-        click: () =>
-          BrowserWindow.getFocusedWindow()?.webContents.reloadIgnoringCache(),
-      },
+         {
+            accelerator: "Ctrl+F5",
+            click: () => BrowserWindow.getFocusedWindow()?.webContents.reloadIgnoringCache(),
+            label: "Force Reload",
+         },
 
-      { type: 'separator' },
-      {
-        label: 'Quit',
-        accelerator: 'CmdOrCtrl+Q',
-        role: 'quit',
-      },
-    ],
-  },
+         { type: "separator" },
+         {
+            accelerator: "CmdOrCtrl+Q",
+            label: "Quit",
+            role: "quit",
+         },
+      ],
+   },
 
-  {
-    label: 'Edit',
-    submenu: [
-      { role: 'undo', accelerator: 'CmdOrCtrl+Z' },
-      { role: 'redo', accelerator: 'CmdOrCtrl+Y' },
+   {
+      label: "Edit",
+      submenu: [
+         { accelerator: "CmdOrCtrl+Z", role: "undo" },
+         { accelerator: "CmdOrCtrl+Y", role: "redo" },
 
-      { type: 'separator' },
+         { type: "separator" },
 
-      { role: 'cut', accelerator: 'CmdOrCtrl+X' },
-      { role: 'copy', accelerator: 'CmdOrCtrl+C' },
-      { role: 'paste', accelerator: 'CmdOrCtrl+V' },
+         { accelerator: "CmdOrCtrl+X", role: "cut" },
+         { accelerator: "CmdOrCtrl+C", role: "copy" },
+         { accelerator: "CmdOrCtrl+V", role: "paste" },
 
-      { type: 'separator' },
+         { type: "separator" },
 
-      { role: 'selectAll', accelerator: 'CmdOrCtrl+A' },
-    ],
-  },
+         { accelerator: "CmdOrCtrl+A", role: "selectAll" },
+      ],
+   },
 
-  {
-    label: 'View',
-    submenu: [
-      
+   {
+      label: "View",
+      submenu: [
+         {
+            accelerator: "F12",
+            click: () => BrowserWindow.getFocusedWindow()?.webContents.toggleDevTools(),
+            label: "Toggle DevTools",
+         },
 
-      {
-        label: 'Toggle DevTools',
-        accelerator: 'F12',
-        click: () =>
-          BrowserWindow.getFocusedWindow()?.webContents.toggleDevTools(),
-      },
+         { type: "separator" },
 
-      { type: 'separator' },
+         {
+            accelerator: "CmdOrCtrl+=",
+            click: () => {
+               const wc = BrowserWindow.getFocusedWindow()?.webContents;
+               if (!wc) return;
 
-      {
-        label: 'Zoom In',
-        accelerator: 'CmdOrCtrl+=',
-        click: () => {
-          const wc = BrowserWindow.getFocusedWindow()?.webContents
-          if (!wc) return
+               const zoom = wc.getZoomFactor();
+               wc.setZoomFactor(Math.min(zoom + 0.1, 3));
+            },
+            label: "Zoom In",
+         },
+         { role: "minimize" },
+         { role: "close" },
+         {
+            accelerator: "CmdOrCtrl+-",
+            click: () => {
+               const wc = BrowserWindow.getFocusedWindow()?.webContents;
+               if (!wc) return;
 
-          const zoom = wc.getZoomFactor()
-          wc.setZoomFactor(Math.min(zoom + 0.1, 3))
-        },
-      },
- { role: 'minimize' },
-      { role: 'close' },
-      {
-        label: 'Zoom Out',
-        accelerator: 'CmdOrCtrl+-',
-        click: () => {
-          const wc = BrowserWindow.getFocusedWindow()?.webContents
-          if (!wc) return
+               const zoom = wc.getZoomFactor();
+               wc.setZoomFactor(Math.max(zoom - 0.1, 0.25));
+            },
+            label: "Zoom Out",
+         },
 
-          const zoom = wc.getZoomFactor()
-          wc.setZoomFactor(Math.max(zoom - 0.1, 0.25))
-        },
-      },
+         {
+            accelerator: "CmdOrCtrl+0",
+            click: () => {
+               BrowserWindow.getFocusedWindow()?.webContents.setZoomFactor(1);
+            },
+            label: "Reset Zoom",
+         },
 
-      {
-        label: 'Reset Zoom',
-        accelerator: 'CmdOrCtrl+0',
-        click: () => {
-          BrowserWindow.getFocusedWindow()?.webContents.setZoomFactor(1)
-        },
-      },
+         { type: "separator" },
 
-      { type: 'separator' },
+         {
+            role: "togglefullscreen",
+         },
+      ],
+   },
 
-      {
-        role: 'togglefullscreen',
-      },
-    ],
-  },
-
- 
-
-  {
-    label: 'Help',
-    submenu: [
-      {
-        label: 'Developer Portfolio',
-        click: () => {
-          shell.openExternal(
-            'https://github.com/yourusername/your-repository',
-          )
-        },
-      },
-      { type: 'separator' },
-      {
-        label: 'Developer LinkedIn',
-        click: () => {
-          shell.openExternal(
-            'https://github.com/yourusername/your-repository',
-          )
-
-        },
-      },
-    ],
-  },
-]
+   {
+      label: "Help",
+      submenu: [
+         {
+            click: () => {
+               shell.openExternal("https://github.com/yourusername/your-repository");
+            },
+            label: "Developer Portfolio",
+         },
+         { type: "separator" },
+         {
+            click: () => {
+               shell.openExternal("https://github.com/yourusername/your-repository");
+            },
+            label: "Developer LinkedIn",
+         },
+      ],
+   },
+];

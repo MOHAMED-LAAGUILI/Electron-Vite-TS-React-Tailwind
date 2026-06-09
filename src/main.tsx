@@ -5,25 +5,25 @@ import React, { Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter } from "react-router-dom";
 import App from "./App.tsx";
-import { NetworkProvider } from "./lib/network-context.tsx";
 import Spinner from "./components/layout/Spinner.tsx";
 import { TooltipProvider } from "./components/ui/tooltip.tsx";
+import { NetworkProvider } from "./lib/network-context.tsx";
 
 createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <HashRouter>
-      <NetworkProvider>
-        <Suspense fallback={<Spinner />}>
-          <TooltipProvider>
-            <App />
-          </TooltipProvider>
-        </Suspense>
-      </NetworkProvider>
-    </HashRouter>
-  </React.StrictMode>,
+   <React.StrictMode>
+      <HashRouter>
+         <NetworkProvider>
+            <Suspense fallback={<Spinner />}>
+               <TooltipProvider>
+                  <App />
+               </TooltipProvider>
+            </Suspense>
+         </NetworkProvider>
+      </HashRouter>
+   </React.StrictMode>
 );
 
 // Use contextBridge
 window.ipcRenderer.on("main-process-message", (_event, message) => {
-  console.log(message);
+   console.log(message);
 });

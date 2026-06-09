@@ -1,25 +1,41 @@
-import { app, Notification } from "electron"
-import { VITE_PUBLIC } from "./env-config"
-import path from "node:path"
-import { APP_INFO } from '../../global/app-info'
+import path from "node:path";
+import { app, Notification } from "electron";
+import { APP_INFO } from "../../global/app-info";
+import { VITE_PUBLIC } from "./env-config";
+import { getMainWindow } from "./window-manager";
 
 export function showNotification(body?: string) {
+   const notification = new Notification({
+      body: body,
+      icon: path.join(VITE_PUBLIC, "icon.png"),
+      silent: true,
+      title: APP_INFO.appName,
+      urgency: "critical",
 
-  const notification = new Notification({
-    title: APP_INFO.appName,
-    body: body,
-    icon: path.join(VITE_PUBLIC, 'icon.png') 
-  })
+      /*
+    subtitle: 'Notification from Electron App',
+    closeButtonText: 'Close',
+    timeoutType: 'default',
+    //hasReply: true,
+     actions: [ 
+      {
+        type: 'button',
+        text: 'Open Dashboard'
+      }
+    ]
+      */
+   });
 
-  notification.show()
+   notification.show();
 
-  const count = app.getBadgeCount() || 0
-    app.setBadgeCount(count + 1)
+   const count = app.getBadgeCount() || 0;
+   app.setBadgeCount(count + 1);
 
-    app.on('browser-window-focus', () => {
-      app.setBadgeCount(0)
-    }
-    )
+   app.on("browser-window-focus", () => {
+      app.setBadgeCount(0);
+   });
 
-    
+   notification.on("click", () => {
+      getMainWindow()?.show();
+   });
 }

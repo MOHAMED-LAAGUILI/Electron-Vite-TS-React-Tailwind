@@ -1,16 +1,15 @@
-import { ReactNode } from "react"
-import { Toaster } from "sonner"
+import { ReactNode } from "react";
+import { Toaster } from "sonner";
 
 interface LayoutProps {
-  children: ReactNode
+   children: ReactNode;
 }
 
 export default function RootLayout({ children }: LayoutProps) {
-
-  return (
-    <>
-      <Toaster/>
-      {children}
-    </>
-  )
+   return (
+      <>
+         <Toaster />
+         {children}
+      </>
+   );
 }

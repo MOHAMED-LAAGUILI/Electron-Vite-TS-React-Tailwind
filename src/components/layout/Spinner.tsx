@@ -1,9 +1,9 @@
-import Loader from '../kokonutui/loader'
+import Loader from "../kokonutui/loader";
 
 export default function Spinner() {
-  return (
+   return (
       <div className="flex flex-col items-center justify-center h-screen bg-background">
-            <Loader/>
-          </div>
-  )
+         <Loader />
+      </div>
+   );
 }
