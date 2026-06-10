@@ -11,6 +11,7 @@ import Profile from "../pages/Profile";
 import Settings from "../pages/Settings";
 import SystemInfo from "../pages/SystemInfo";
 import Todos from "../pages/Todos";
+import Blank5 from "../pages/Blank5";
 
 export interface RouteConfig {
    path: string;
@@ -28,6 +29,7 @@ export const protectedRoutes: RouteConfig[] = [
    { component: Blank2, path: "/blank2" },
    { component: Blank3, path: "/blank3" },
    { component: Blank4, path: "/blank4" },
+   { component: Blank5, path: "/blank5" },
 ];
 
 export const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {

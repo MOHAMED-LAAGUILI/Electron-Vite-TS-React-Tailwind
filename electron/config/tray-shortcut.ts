@@ -4,7 +4,7 @@ import { APP_INFO } from "../../global/app-info";
 import { VITE_PUBLIC } from "./env-config";
 import { getMainWindow } from "./window-manager";
 
-export function TrayShortcut() {
+export function createTrayShortcut() {
    const tray = new Tray(path.join(VITE_PUBLIC, "tray-setting.png"));
 
    const contextMenu = Menu.buildFromTemplate([

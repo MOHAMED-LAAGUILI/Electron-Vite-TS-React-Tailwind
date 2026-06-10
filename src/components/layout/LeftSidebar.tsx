@@ -92,6 +92,11 @@ function SidebarContent() {
                icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />,
                label: "Blank 4",
             },
+            {
+               href: "/blank5",
+               icon: <IconFile className="h-4 w-4 shrink-0 text-neutral-700 dark:text-neutral-200" />,
+               label: "Blank 5",
+            },
          ],
       },
       {

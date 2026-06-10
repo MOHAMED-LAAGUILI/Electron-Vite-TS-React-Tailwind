@@ -54,31 +54,67 @@ const config: ForgeConfig = {
   },
 
   makers: [
-    {
-      name: "@felixrieseberg/electron-forge-maker-nsis",
-      platforms: ["win32"],
-      config: {
-        oneClick: false,
-        perMachine: false,
-        allowElevation: true,
-        allowToChangeInstallationDirectory: true,
+   {
+  name: "@felixrieseberg/electron-forge-maker-nsis",
+  platforms: ["win32"],
+  config: {
+    oneClick: false,
 
-        createDesktopShortcut: true,
-        createStartMenuShortcut: true,
+    perMachine: false,
 
-        shortcutName: APP_INFO.appName,
+    allowElevation: true,
 
-        runAfterFinish: true,
+    allowToChangeInstallationDirectory: true,
 
-        installerIcon: path.join(__dirname, "public", "icon.ico"),
-        uninstallerIcon: path.join(__dirname, "public", "icon.ico"),
+    createDesktopShortcut: true,
 
-        license: path.join(__dirname, "LICENSE"),
+    createStartMenuShortcut: true,
 
-        artifactName:
-          "${name}-Setup-${version}-${arch}.${ext}",
-      },
-    },
+    shortcutName: APP_INFO.appName,
+
+    runAfterFinish: true,
+
+    menuCategory: APP_INFO.appName,
+
+    installerIcon: path.join(
+      __dirname,
+      "public",
+      "icon.ico",
+    ),
+
+    installerHeaderIcon: path.join(
+      __dirname,
+      "public",
+      "icon.ico",
+    ),
+
+    uninstallerIcon: path.join(
+      __dirname,
+      "public",
+      "icon.ico",
+    ),
+
+    license: path.join(
+      __dirname,
+      "LICENSE",
+    ),
+
+    artifactName:
+      "${name}-Setup-${version}-${arch}.${ext}",
+
+    include: path.join(
+      __dirname,
+      "build",
+      "installer.nsh",
+    ),
+
+    script: path.join(
+      __dirname,
+      "build",
+      "uninstall.nsh",
+    ),
+  },
+},
 
     {
       name: "@electron-forge/maker-zip",

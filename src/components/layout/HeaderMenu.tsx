@@ -172,7 +172,7 @@ export default function HeaderMenu() {
                >
                   <MotionNavigationMenuTrigger className="text-xs px-2 py-1 h-7">Components</MotionNavigationMenuTrigger>
                   <MotionNavigationMenuContent highlightClassName={contentHighlightClassName}>
-                     <div className="grid w-[400px] grid-cols-2 gap-1 md:w-[500px] lg:w-[600px]">
+                     <div className="grid w-[400px] grid-cols-2 gap-1 md:w-125 lg:w-[600px]">
                         {components.map(component => (
                            <MotionNavigationMenuLink
                               key={component.title}

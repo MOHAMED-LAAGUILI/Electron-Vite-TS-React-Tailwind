@@ -2,7 +2,7 @@
   "name": "vite-electron-app",
   "appName": "App Global Name",
   "private": true,
-  "version": "1.4.0",
+  "version": "1.3.0",
   "author": "MOHAMED-LAAGUILI",
   "description": "An Electron application built with Vite",
   "license": "ISC",
@@ -15,13 +15,12 @@
     "url": "https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind"
   },
   "scripts": {
-    "start": "vite",
-    "dev": "bun start",
+    "dev": "vite",
     "build": "vite build",
     "format": "bunx --bun @biomejs/biome format --write .",
     "lint": "bunx --bun @biomejs/biome lint --write .",
     "check": "bunx --bun @biomejs/biome check --write .",
-    "test": "npm run build && electron-forge start",
+    "start": "npm run build && electron-forge start",
     "package": "npm run build && electron-forge package",
     "package:win": "npm run build && electron-forge package --platform win32",
     "package:mac": "npm run build && electron-forge package --platform darwin",
@@ -150,18 +149,30 @@
     "nsis": {
       "oneClick": false,
       "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
       "allowElevation": true,
-      "createDesktopShortcut": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": [
+        "fr_FR",
+        "en_US"
+      ],
+      "language": "1033",
+      "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
+      "shortcutName": "${productName}",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false,
-      "shortcutName": "${productName}",
+      "displayLanguageSelector": false,
+      "menuCategory": true,
       "installerIcon": "public/icon.ico",
       "installerHeaderIcon": "public/icon.ico",
       "uninstallerIcon": "public/icon.ico",
       "license": "LICENSE",
-      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}"
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}",
+      "packElevateHelper": true,
+      "differentialPackage": true,
+      "warningsAsErrors": false,
+      "multiLanguageInstaller": true,
+      "unicode": true
     },
     "mac": {
       "target": [
