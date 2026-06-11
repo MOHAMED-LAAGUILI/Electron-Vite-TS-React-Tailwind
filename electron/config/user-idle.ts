@@ -16,7 +16,6 @@ setInterval(() => {
       getMainWindow()?.webContents.send("user-idle");
       getMainWindow()?.show();
       getMainWindow()?.focus();
-
    }
 
    if (idleSeconds < 60 && isIdle) {

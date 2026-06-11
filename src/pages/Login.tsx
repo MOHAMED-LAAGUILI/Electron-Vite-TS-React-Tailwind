@@ -25,7 +25,7 @@ export default function Login() {
 
    return (
       <div className="flex min-h-screen items-center justify-center  p-4 dark:from-neutral-950 dark:to-neutral-900 relative">
-         <DotPattern className={cn("[mask-image:radial-gradient(400px_circle_at_center,white,transparent)]")} />
+         <DotPattern className={cn("mask-[radial-gradient(400px_circle_at_center,white,transparent)]")} />
          <div className="w-full max-w-md relative z-10">
             <LoginForm onSubmit={handleSubmit} />
          </div>

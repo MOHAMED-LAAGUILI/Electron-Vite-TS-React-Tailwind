@@ -7,7 +7,7 @@ import { getMainWindow } from "./window-manager";
 export function showNotification(body?: string) {
    const notification = new Notification({
       body: body,
-      icon: path.join(VITE_PUBLIC, "icon.png"),
+      icon: path.join(VITE_PUBLIC, "icons/icon.png"),
       silent: true,
       title: APP_INFO.appName,
       urgency: "critical",

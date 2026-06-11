@@ -3,11 +3,36 @@ import { app, Menu, nativeTheme, Tray } from "electron";
 import { APP_INFO } from "../../global/app-info";
 import { VITE_PUBLIC } from "./env-config";
 import { getMainWindow } from "./window-manager";
+import i18n from "./localization";
+import { settingsStore } from "../store/settingsStore";
 
 export function createTrayShortcut() {
-   const tray = new Tray(path.join(VITE_PUBLIC, "tray-setting.png"));
+   const tray = new Tray(path.join(VITE_PUBLIC, "icons/icon.png"));
 
    const contextMenu = Menu.buildFromTemplate([
+      {
+         label: i18n.t("menu.language"),
+         submenu: [
+            {
+               label: i18n.t("menu.languageOptions.english"),
+               type: "radio",
+               checked: i18n.language === "en",
+               click: () => {
+                  settingsStore.setLanguage("en");
+                  i18n.changeLanguage("en");
+               },
+            },
+            {
+               label: i18n.t("menu.languageOptions.spanish"),
+               type: "radio",
+               checked: i18n.language === "es",
+               click: () => {
+                  settingsStore.setLanguage("es");
+                  i18n.changeLanguage("es");
+               },
+            },
+         ],
+      },
       {
          click: () => {
             getMainWindow()?.show();

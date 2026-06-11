@@ -63,3 +63,11 @@ contextBridge.exposeInMainWorld("netStatus", {
 contextBridge.exposeInMainWorld("systemAPI", {
    getInfo: () => ipcRenderer.invoke("system:getInfo"),
 });
+
+// Expose 18n API
+contextBridge.exposeInMainWorld("translationAPI", {
+   onLanguageChanged: (callback: (lng: string) => void) => ipcRenderer.on("menu-language-changed", (_event, lng) => callback(lng)),
+   changeLanguage: (lng: string) => ipcRenderer.send("app-language-changed", lng),
+   getLanguage:() => ipcRenderer.invoke('settings:get-language')
+});
+

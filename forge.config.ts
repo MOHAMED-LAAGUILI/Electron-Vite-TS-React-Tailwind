@@ -32,7 +32,7 @@ const config: ForgeConfig = {
 
     darwinDarkModeSupport: true,
 
-    icon: path.join(__dirname, "public", "icon"),
+    icon: path.join(__dirname, "public", "icons/icon"),
 
     osxSign: {},
 

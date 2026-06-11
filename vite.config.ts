@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 import electron from "vite-plugin-electron/simple";
 
 export default defineConfig({
+  // Ensure esbuild target supports top-level await (ES2022+)
+ 
   plugins: [
     react(),
 
@@ -14,10 +16,22 @@ export default defineConfig({
     electron({
       main: {
         entry: "electron/main.ts",
+        vite: {
+          build: {
+            target: 'es2022',
+          },
+          esbuild: { target: 'es2022' },
+        },
       },
 
       preload: {
         input: path.join(__dirname, "electron/preload.ts"),
+        vite: {
+          build: {
+            target: 'es2022',
+          },
+          esbuild: { target: 'es2022' },
+        },
       },
 
       renderer: {},
@@ -32,8 +46,16 @@ export default defineConfig({
       "react-dom/server.edge": "react-dom/server",
     },
   },
-
+ esbuild: {
+    target: 'es2022',
+  },
+  optimizeDeps: {
+    esbuildOptions: {
+      target: 'es2022',
+    },
+  },
   build: {
+    target: 'es2022',
     chunkSizeWarningLimit: 1000,
 
     rollupOptions: {

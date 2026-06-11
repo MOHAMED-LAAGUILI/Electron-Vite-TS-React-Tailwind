@@ -11,10 +11,36 @@ import { Button } from "@/components/ui/button";
 import { GooeyInput } from "@/components/ui/gooey-input";
 import { LayoutTextFlip } from "@/components/ui/layout-text-flip";
 import { cn } from "@/lib/utils";
-
+import { useTranslation } from "react-i18next";
 export default function Home() {
    const [value, setValue] = useState(0);
+   const { t, i18n } = useTranslation();
+   const [language, setLanguage] = useState(i18n.language || "en");
 
+   const changeLanguage = (lng: string) => {
+      i18n.changeLanguage(lng);
+      setLanguage(lng);
+      if (window.translationAPI?.changeLanguage) {
+         window.translationAPI.changeLanguage(lng);
+      }
+   };
+   // Keep local `language` state in sync when i18n changes (including menu IPC)
+   useEffect(() => {
+      const handle = (lng: string) => setLanguage(lng);
+        i18n.on("languageChanged", handle);
+        // Debug: log language and resource availability
+        const debug = (lng: string) => {
+           // eslint-disable-next-line no-console
+           console.log('i18n.languageChanged ->', lng, 'exists welcome?', i18n.exists('welcome'));
+        };
+        i18n.on('languageChanged', debug);
+      return () => {
+         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+         // @ts-ignore - i18next types may not expose `off` in this setup
+           i18n.off && i18n.off("languageChanged", handle);
+           i18n.off && i18n.off('languageChanged', debug);
+      };
+   }, [i18n]);
    useEffect(() => {
       const handleIncrement = (prev: number) => {
          if (prev === 100) {
@@ -29,6 +55,29 @@ export default function Home() {
 
    return (
       <Layout>
+         <div>
+            <Button
+               size={"lg"}
+               onClick={() => changeLanguage("en")}
+            >
+               English
+            </Button>
+            <Button
+               size={"lg"}
+               onClick={() => changeLanguage("es")}
+               style={{ marginLeft: "10px" }}
+            >
+               Español
+            </Button>
+         </div>
+
+         <div className="mt-4">
+            <p>Current Language: {language}</p>
+            <p style={{fontSize:12,color:'#666'}}>i18n.language: {i18n.language} — welcome exists: {String(i18n.exists('welcome'))}</p>
+         </div>
+         <h1>{t("welcome")}</h1>
+         <p>{t("description")}</p>
+
          <div className="p-8 space-y-12">
             <div className="space-y-4">
                <motion.div className="relative flex flex-col items-center justify-center gap-4 text-center">

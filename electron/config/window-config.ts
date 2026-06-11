@@ -11,7 +11,7 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
    center: true,
    focusable: true,
    height: 800,
-   icon: path.join(VITE_PUBLIC, "icon.png"),
+   icon: path.join(VITE_PUBLIC, "icons/icon.png"),
    minHeight: 650,
    minWidth: 850,
    roundedCorners: true,

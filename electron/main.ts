@@ -15,6 +15,7 @@ import { registerNetworkIpcHandlers } from "./ipc/network-ipc";
 import { registerSystemIpcHandlers } from "./ipc/system-ipc";
 import { registerTodoIpcHandlers } from "./ipc/todo-ipc";
 import { createTrayShortcut } from "./config/tray-shortcut";
+import { registerLanguageIpcHandlers } from "./ipc/lang-ipc";
 
 // Polyfill for __dirname and __filename in ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -23,9 +24,7 @@ const __dirname = path.dirname(__filename);
 global.__filename = __filename;
 global.__dirname = __dirname;
 
-
 app.setAppUserModelId(`${APP_INFO.appName} - ${APP_INFO.version}`);
-
 
 // Register IPC handlers
 registerTodoIpcHandlers();
@@ -33,6 +32,8 @@ registerAuthIpcHandlers();
 registerDarkModeIpcHandlers();
 registerNetworkIpcHandlers();
 registerSystemIpcHandlers();
+registerLanguageIpcHandlers()
+
 
 app.on("window-all-closed", () => {
    if (process.platform !== "darwin") {
@@ -54,7 +55,6 @@ process.on("uncaughtException", function (err) {
    log.info(`uncaughtException: ${err}`);
 });
 
-
 app.whenReady().then(() => {
    createApplicationMenu();
    createTrayShortcut();
@@ -66,5 +66,4 @@ app.whenReady().then(() => {
    });
 
    showNotification("App is ready and running!");
-
 });

@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-   Dialog,
-   DialogContent,
-   DialogDescription,
-   DialogFooter,
-   DialogHeader,
-   DialogTitle,
-} from "./dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
 import { Button } from "./button";
 
 export default function IdleModal() {
@@ -37,19 +30,16 @@ export default function IdleModal() {
       };
    }, []);
 
-
-
    return (
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog
+         open={open}
+         onOpenChange={setOpen}
+      >
          <DialogContent className="w-[95vw] max-w-lg">
             <DialogHeader className="space-y-3 text-center">
-               <DialogTitle className="text-xl font-bold">
-                  Activity Check
-               </DialogTitle>
+               <DialogTitle className="text-xl font-bold">Activity Check</DialogTitle>
 
-               <DialogDescription>
-                  No keyboard or mouse activity detected.
-               </DialogDescription>
+               <DialogDescription>No keyboard or mouse activity detected.</DialogDescription>
             </DialogHeader>
 
             <p className="text-center text-sm text-muted-foreground">

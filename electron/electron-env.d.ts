@@ -56,7 +56,13 @@ interface Window {
       system: () => Promise<void>;
       get: () => Promise<boolean>;
    };
+   
    systemAPI?: {
       getInfo: () => Promise<Record<string, unknown>>;
+   };
+
+   translationAPI?: {
+      onLanguageChanged?: (cb: (lng: string) => void) => void;
+      changeLanguage?: (lng: string) => void;
    };
 }

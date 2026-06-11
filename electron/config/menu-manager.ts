@@ -1,8 +1,7 @@
 import { Menu } from "electron";
-import { electronMenuTemplate } from "./menu-config";
+import { getElectronMenuTemplate } from "./menu-config";
 
 export function createApplicationMenu() {
-   const menu = Menu.buildFromTemplate(electronMenuTemplate);
+   const menu = Menu.buildFromTemplate(getElectronMenuTemplate());
    Menu.setApplicationMenu(menu);
-   //  Menu.setApplicationMenu(null)
 }

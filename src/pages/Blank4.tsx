@@ -61,7 +61,7 @@ export default function Blank4() {
                </div>
             </div>
 
-            <div className="flex min-h-[200px] flex-col items-center justify-center gap-8 p-8">
+            <div className="flex min-h-50 flex-col items-center justify-center gap-8 p-8">
                <FigmaComment
                   authorName="Edu Calvo"
                   avatarAlt="Edu's avatar"

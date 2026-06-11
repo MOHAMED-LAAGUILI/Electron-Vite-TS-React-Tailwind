@@ -8,6 +8,14 @@ import App from "./App.tsx";
 import Spinner from "./components/layout/Spinner.tsx";
 import { TooltipProvider } from "./components/ui/tooltip.tsx";
 import { NetworkProvider } from "./lib/network-context.tsx";
+import i18n from "./i18n";
+
+// Listen for language changes from the Electron main/menu and update i18n
+if (window.translationAPI?.onLanguageChanged) {
+   window.translationAPI.onLanguageChanged((lng: string) => {
+      i18n.changeLanguage(lng);
+   });
+}
 
 createRoot(document.getElementById("root")!).render(
    <React.StrictMode>
