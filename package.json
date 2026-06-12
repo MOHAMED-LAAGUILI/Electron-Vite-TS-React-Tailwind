@@ -2,11 +2,7 @@
   "name": "vite-electron-app",
   "appName": "App Global Name",
   "private": true,
-<<<<<<< Updated upstream
-  "version": "2.0.2",
-=======
   "version": "2.2.3",
->>>>>>> Stashed changes
   "author": "MOHAMED-LAAGUILI",
   "description": "An Electron application built with Vite",
   "license": "ISC",
