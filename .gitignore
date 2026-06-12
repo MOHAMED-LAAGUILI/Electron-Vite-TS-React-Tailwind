@@ -31,3 +31,4 @@ release
 # IDE and tool directories
 .agents
 .windsurf
+.qodo
