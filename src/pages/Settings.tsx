@@ -12,7 +12,7 @@ import { TiltCard } from "@/components/unlumen-ui/tilt-card";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const gotNewNotification = () => {
-   Notifier.focus("Title", `Here is context`, "www.google.com", "/icon.png");
+   Notifier.focus("Title", `Here is context`, "www.google.com", "/icons/icon.png");
 };
 
 export default function Settings() {

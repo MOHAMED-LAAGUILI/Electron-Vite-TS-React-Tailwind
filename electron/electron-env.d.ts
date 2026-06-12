@@ -56,7 +56,7 @@ interface Window {
       system: () => Promise<void>;
       get: () => Promise<boolean>;
    };
-   
+
    systemAPI?: {
       getInfo: () => Promise<Record<string, unknown>>;
    };
@@ -64,5 +64,15 @@ interface Window {
    translationAPI?: {
       onLanguageChanged?: (cb: (lng: string) => void) => void;
       changeLanguage?: (lng: string) => void;
+      getLanguage: () => Promise<string | null>;
    };
+
+   screenShotAPI?: {
+      captureScreen: () => Promise<string | null>;
+      saveScreenshot: (file:string) => Promise<void>;
+    }
+    
+
+
+
 }

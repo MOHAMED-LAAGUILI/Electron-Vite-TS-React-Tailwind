@@ -1,4 +1,4 @@
-import "ldrs/react/Ring2.css";
+//import "ldrs/react/Ring2.css";
 import "./index.css";
 
 import React, { Suspense } from "react";
@@ -17,19 +17,21 @@ if (window.translationAPI?.onLanguageChanged) {
    });
 }
 
-createRoot(document.getElementById("root")!).render(
-   <React.StrictMode>
-      <HashRouter>
-         <NetworkProvider>
-            <Suspense fallback={<Spinner />}>
-               <TooltipProvider>
-                  <App />
-               </TooltipProvider>
-            </Suspense>
-         </NetworkProvider>
-      </HashRouter>
-   </React.StrictMode>
-);
+
+   createRoot(document.getElementById("root")!).render(
+      <React.StrictMode>
+         <HashRouter>
+            <NetworkProvider>
+               <Suspense fallback={<Spinner />}>
+                  <TooltipProvider>
+                     <App />
+                  </TooltipProvider>
+               </Suspense>
+            </NetworkProvider>
+         </HashRouter>
+      </React.StrictMode>
+   );
+
 
 // Use contextBridge
 window.ipcRenderer.on("main-process-message", (_event, message) => {

@@ -12,7 +12,7 @@ setInterval(() => {
       isIdle = true;
 
       //log.info(`User idle for ${idleSeconds} seconds`);
-      showNotification("You've been idle for a while. Time to take a break or get back to work!");
+      showNotification(`You've been idle for ${idleSeconds}. Time to take a break or get back to work! `);
       getMainWindow()?.webContents.send("user-idle");
       getMainWindow()?.show();
       getMainWindow()?.focus();

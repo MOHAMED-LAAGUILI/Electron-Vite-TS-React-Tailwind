@@ -1,16 +1,32 @@
 {
   "welcome": "Welcome to our application!",
   "description": "This is a React app using Vite.",
+
   "menu": {
+    "open": "Open",
+    "quit": "Quit",
+    "launch": "Launch",
+    "enable": "Enable",
+    "disable": "Disable",
+    "launchOnStartup": "Launch on Startup",
+
     "language": "Language",
     "languageOptions": {
       "english": "English",
-      "spanish": "Español"
+      "spanish": "Spanish",
+      "french":"french"
     },
+
+    "theme": {
+      "title": "Theme Mode",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+
     "file": "File",
     "reload": "Reload",
     "forceReload": "Force Reload",
-    "quit": "Quit",
     "edit": "Edit",
     "undo": "Undo",
     "redo": "Redo",

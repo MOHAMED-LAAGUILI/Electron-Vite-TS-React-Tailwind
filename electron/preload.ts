@@ -71,3 +71,10 @@ contextBridge.exposeInMainWorld("translationAPI", {
    getLanguage:() => ipcRenderer.invoke('settings:get-language')
 });
 
+contextBridge.exposeInMainWorld('screenShotAPI', {
+  captureScreen: () => ipcRenderer.invoke('SCREENSHOT'),
+   saveScreenshot: (data:string) =>  ipcRenderer.invoke('save-screenshot',data),
+   getImage: () => ipcRenderer.invoke('get-image-url'),
+});
+
+

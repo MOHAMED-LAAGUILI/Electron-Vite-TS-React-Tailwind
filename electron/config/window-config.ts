@@ -11,6 +11,7 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
    center: true,
    focusable: true,
    height: 800,
+   width: 1100,
    icon: path.join(VITE_PUBLIC, "icons/icon.png"),
    minHeight: 650,
    minWidth: 850,
@@ -18,6 +19,8 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
    show: false,
    thickFrame: true,
    title: `${APP_INFO.appName}`,
+    /* You can use *titleBarOverlay: true* to use the original Windows controls */
+   // titleBarOverlay: true,
    webPreferences: {
       contextIsolation: true,
       devTools: true,
@@ -25,13 +28,20 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
       preload: path.join(__dirname, "preload.mjs"),
       sandbox: true,
       webSecurity: true,
+     // offscreen: true
+
    },
-   width: 1100,
+   
    //alwaysOnTop: true,
    // autoHideMenuBar: true,
    //transparent: true,
    // skipTaskbar: true,
    /*
+    titleBarOverlay: {
+    color: "#eee",
+    symbolColor: "#ffffff",
+    height: 40,
+  },
  titleBarStyle: 'hidden',
   trafficLightPosition: { x: 10, y: 10 }, 
   titleBarOverlay: {

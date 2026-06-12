@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { ArrowRightIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -14,6 +15,8 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 export default function Home() {
    const [value, setValue] = useState(0);
+   const [screenshotDataUrl, setScreenshotDataUrl] = useState<string | null>(null);
+   const [screenshotPreviewUrl, setScreenshotPreviewUrl] = useState<string | null>(null);
    const { t, i18n } = useTranslation();
    const [language, setLanguage] = useState(i18n.language || "en");
 
@@ -53,6 +56,97 @@ export default function Home() {
       return () => clearInterval(interval);
    }, []);
 
+   // cleanup object URL on unmount
+   useEffect(() => {
+      return () => {
+         if (screenshotPreviewUrl) URL.revokeObjectURL(screenshotPreviewUrl);
+      };
+   }, [screenshotPreviewUrl]);
+
+   const takeScreenshot = async () => {
+      try {
+         // @ts-ignore
+         const dataUrl: string | null = await window.ipcRenderer?.invoke("SCREENSHOT");
+         if (!dataUrl) {
+            toast.error("No screenshot returned");
+            return;
+         }
+
+         // keep full data URL for saving
+         setScreenshotDataUrl(dataUrl);
+
+         // create a Blob URL for preview to avoid huge data-URL rendering issues
+         // use fetch on the data URL to safely obtain a Blob (handles large payloads)
+         let objectUrl: string | null = null;
+         try {
+            const blob = await (await fetch(dataUrl)).blob();
+            objectUrl = URL.createObjectURL(blob);
+         } catch (e) {
+            // fallback: some environments may not allow fetch on data: URLs
+            objectUrl = dataUrl;
+         }
+
+         // revoke previous preview URL when it was an object URL
+         setScreenshotPreviewUrl((prev) => {
+            try {
+               if (prev && prev.startsWith('blob:')) URL.revokeObjectURL(prev);
+            } catch (err) {
+               // ignore
+            }
+            return objectUrl;
+         });
+      } catch (err) {
+         console.error(err);
+         toast.error("Screenshot failed");
+      }
+   };
+
+   const saveScreenshot = async () => {
+      if (!screenshotDataUrl) return;
+      try {
+         // @ts-expect-error
+         const savedPath: string | null = await window.ipcRenderer?.invoke("save-screenshot", screenshotDataUrl);
+         if (savedPath) toast.success(`Saved: ${savedPath}`);
+      } catch (err) {
+         console.error(err);
+         toast.error("Save failed");
+      }
+   };
+
+      const selectImage = async () => {
+         try {
+            // @ts-ignore
+            const dataUrl: string | null = await window.screenShotAPI?.getImage();
+            if (!dataUrl) {
+               toast.error("No image selected");
+               return;
+            }
+
+            setScreenshotDataUrl(dataUrl);
+
+            // try to convert data URL to a Blob for preview; fallback to using the data URL directly
+            let objectUrl: string | null = null;
+            try {
+               const blob = await (await fetch(dataUrl)).blob();
+               objectUrl = URL.createObjectURL(blob);
+            } catch (e) {
+               objectUrl = dataUrl;
+            }
+
+            setScreenshotPreviewUrl((prev) => {
+               try {
+                  if (prev && prev.startsWith('blob:')) URL.revokeObjectURL(prev);
+               } catch (err) {
+                  // ignore
+               }
+               return objectUrl;
+            });
+         } catch (err) {
+            console.error(err);
+            toast.error("Select image failed");
+         }
+      };
+
    return (
       <Layout>
          <div>
@@ -68,6 +162,13 @@ export default function Home() {
                style={{ marginLeft: "10px" }}
             >
                Español
+            </Button>
+             <Button
+               size={"lg"}
+               onClick={() => changeLanguage("fr")}
+               style={{ marginLeft: "10px" }}
+            >
+               French
             </Button>
          </div>
 
@@ -167,7 +268,24 @@ export default function Home() {
                   </Button>
                </div>
             </div>
+
+              <div className="space-y-4 p-6 rounded-xl border border-border/50 bg-card">
+                 <h3 className="text-lg font-semibold">Screenshot</h3>
+                 <div className="flex items-center gap-2">
+                    <Button onClick={takeScreenshot}>Take Screenshot</Button>
+                    <Button variant="outline" onClick={selectImage} style={{ marginLeft: 8 }}>Select Image</Button>
+                    <Button variant="outline" onClick={saveScreenshot} disabled={!screenshotDataUrl}>Save Screenshot</Button>
+                 </div>
+                 {screenshotPreviewUrl && (
+                    <div className="mt-3">
+                       <img src={screenshotPreviewUrl} alt="screenshot" style={{ maxWidth: "100%", borderRadius: 6 }} />
+                    </div>
+                 )}
+              </div>
+
+              
          </div>
       </Layout>
    );
 }
+

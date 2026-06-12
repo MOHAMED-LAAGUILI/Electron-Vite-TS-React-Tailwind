@@ -1,7 +1,6 @@
 import packageJson from '../package.json'
 
 
-
 export const APP_INFO = {
   // Package.json info
   version: packageJson.version,

@@ -1,8 +1,7 @@
-import path from "node:path";
+import "./polyfills";
 import log from "electron-log";
 import "./config/update-manager";
-import "./config/user-idle";
-import { fileURLToPath } from "node:url";
+import "./config/idle-reminder";
 import { app, BrowserWindow } from "electron";
 import { APP_INFO } from "../global/app-info";
 import { Logger } from "./config/logger";
@@ -16,13 +15,8 @@ import { registerSystemIpcHandlers } from "./ipc/system-ipc";
 import { registerTodoIpcHandlers } from "./ipc/todo-ipc";
 import { createTrayShortcut } from "./config/tray-shortcut";
 import { registerLanguageIpcHandlers } from "./ipc/lang-ipc";
-
-// Polyfill for __dirname and __filename in ES modules
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-global.__filename = __filename;
-global.__dirname = __dirname;
+import { registerScreenShotIpcHandlers } from "./ipc/screenshot-ipc";
+import { Test } from "./config/test";
 
 app.setAppUserModelId(`${APP_INFO.appName} - ${APP_INFO.version}`);
 
@@ -32,7 +26,8 @@ registerAuthIpcHandlers();
 registerDarkModeIpcHandlers();
 registerNetworkIpcHandlers();
 registerSystemIpcHandlers();
-registerLanguageIpcHandlers()
+registerLanguageIpcHandlers();
+registerScreenShotIpcHandlers();
 
 
 app.on("window-all-closed", () => {
@@ -55,15 +50,19 @@ process.on("uncaughtException", function (err) {
    log.info(`uncaughtException: ${err}`);
 });
 
+
 app.whenReady().then(() => {
+   //main processes
    createApplicationMenu();
    createTrayShortcut();
    createWindow();
+   
+   Test();
 
    Logger({
-      appName: `${APP_INFO.appName} App is ready and running!`,
-      version: `${APP_INFO.version}.`,
+      appName: `${APP_INFO.appName}`,
+      version: `v ${APP_INFO.version}.`,
    });
 
-   showNotification("App is ready and running!");
+   showNotification("App is ready & running!");
 });
