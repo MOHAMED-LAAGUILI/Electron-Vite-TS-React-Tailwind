@@ -2,7 +2,7 @@
   "name": "vite-electron-app",
   "appName": "App Global Name",
   "private": true,
-  "version": "2.0.1",
+  "version": "2.0.2",
   "author": "MOHAMED-LAAGUILI",
   "description": "An Electron application built with Vite",
   "license": "ISC",
