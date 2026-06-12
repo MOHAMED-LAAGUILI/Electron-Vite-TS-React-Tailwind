@@ -1,0 +1,49 @@
+{
+  "welcome": "Welcome to our application!",
+  "description": "This is a React app using Vite.",
+
+  "menu": {
+    "open": "Open",
+    "quit": "Quit",
+    "launch": "Launch",
+    "enable": "Enable",
+    "disable": "Disable",
+    "launchOnStartup": "Launch on Startup",
+
+    "language": "Language",
+    "languageOptions": {
+      "english": "English",
+      "spanish": "Spanish",
+      "french":"french"
+    },
+
+    "theme": {
+      "title": "Theme Mode",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+
+    "file": "File",
+    "reload": "Reload",
+    "forceReload": "Force Reload",
+    "edit": "Edit",
+    "undo": "Undo",
+    "redo": "Redo",
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "selectAll": "Select All",
+    "view": "View",
+    "toggleDevTools": "Toggle DevTools",
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out",
+    "resetZoom": "Reset Zoom",
+    "minimize": "Minimize",
+    "close": "Close",
+    "toggleFullscreen": "Toggle Fullscreen",
+    "help": "Help",
+    "developerPortfolio": "Developer Portfolio",
+    "developerLinkedIn": "Developer LinkedIn"
+  }
+}

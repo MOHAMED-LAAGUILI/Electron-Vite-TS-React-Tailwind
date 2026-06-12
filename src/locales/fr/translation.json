@@ -1,0 +1,54 @@
+{
+  "welcome": "Bienvenue dans notre application !",
+  "description": "Ceci est une application React utilisant Vite.",
+
+  "menu": {
+    "open": "Ouvrir",
+    "launch": "Démarrage",
+
+    "enable": "Activer",
+    "disable": "Désactiver",
+    "launchOnStartup": "Lancer au démarrage",
+
+    "language": "Langue",
+    "languageOptions": {
+      "english": "English",
+      "spanish": "Español",
+      "french":"french"
+
+    },
+
+    "theme": {
+      "title": "Mode de thème",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+
+    "file": "Fichier",
+    "reload": "Recharger",
+    "forceReload": "Forcer le rechargement",
+    "quit": "Quitter",
+
+    "edit": "Édition",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "cut": "Couper",
+    "copy": "Copier",
+    "paste": "Coller",
+    "selectAll": "Tout sélectionner",
+
+    "view": "Affichage",
+    "toggleDevTools": "Afficher/Masquer les outils de développement",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "resetZoom": "Réinitialiser le zoom",
+    "minimize": "Réduire",
+    "close": "Fermer",
+    "toggleFullscreen": "Activer/Désactiver le plein écran",
+
+    "help": "Aide",
+    "developerPortfolio": "Portfolio du développeur",
+    "developerLinkedIn": "LinkedIn du développeur"
+  }
+}

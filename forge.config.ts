@@ -1,8 +1,10 @@
+import { FusesPlugin } from '@electron-forge/plugin-fuses';
 import type { ForgeConfig } from "@electron-forge/shared-types";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { config as dotenvConfig } from "dotenv";
 import { APP_INFO } from "./global/app-info";
+import { FuseV1Options, FuseVersion } from '@electron/fuses';
 
 dotenvConfig({
   path: path.resolve(process.cwd(), ".env"),
@@ -30,7 +32,7 @@ const config: ForgeConfig = {
 
     darwinDarkModeSupport: true,
 
-    icon: path.join(__dirname, "public", "icon"),
+    icon: path.join(__dirname, "public", "icons/icon"),
 
     osxSign: {},
 
@@ -52,31 +54,67 @@ const config: ForgeConfig = {
   },
 
   makers: [
-    {
-      name: "@felixrieseberg/electron-forge-maker-nsis",
-      platforms: ["win32"],
-      config: {
-        oneClick: false,
-        perMachine: false,
-        allowElevation: true,
-        allowToChangeInstallationDirectory: true,
+   {
+  name: "@felixrieseberg/electron-forge-maker-nsis",
+  platforms: ["win32"],
+  config: {
+    oneClick: false,
 
-        createDesktopShortcut: true,
-        createStartMenuShortcut: true,
+    perMachine: false,
 
-        shortcutName: APP_INFO.appName,
+    allowElevation: true,
 
-        runAfterFinish: true,
+    allowToChangeInstallationDirectory: true,
 
-        installerIcon: path.join(__dirname, "public", "icon.ico"),
-        uninstallerIcon: path.join(__dirname, "public", "icon.ico"),
+    createDesktopShortcut: true,
 
-        license: path.join(__dirname, "LICENSE"),
+    createStartMenuShortcut: true,
 
-        artifactName:
-          "${name}-Setup-${version}-${arch}.${ext}",
-      },
-    },
+    shortcutName: APP_INFO.appName,
+
+    runAfterFinish: true,
+
+    menuCategory: APP_INFO.appName,
+
+    installerIcon: path.join(
+      __dirname,
+      "public",
+      "icon.ico",
+    ),
+
+    installerHeaderIcon: path.join(
+      __dirname,
+      "public",
+      "icon.ico",
+    ),
+
+    uninstallerIcon: path.join(
+      __dirname,
+      "public",
+      "icon.ico",
+    ),
+
+    license: path.join(
+      __dirname,
+      "LICENSE",
+    ),
+
+    artifactName:
+      "${name}-Setup-${version}-${arch}.${ext}",
+
+    include: path.join(
+      __dirname,
+      "build",
+      "installer.nsh",
+    ),
+
+    script: path.join(
+      __dirname,
+      "build",
+      "uninstall.nsh",
+    ),
+  },
+},
 
     {
       name: "@electron-forge/maker-zip",
@@ -110,7 +148,17 @@ const config: ForgeConfig = {
       config: {},
     },
   ],
-
+plugins: [
+    new FusesPlugin({
+      version: FuseVersion.V1,
+      [FuseV1Options.RunAsNode]: false,
+      [FuseV1Options.EnableCookieEncryption]: true,
+      [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
+      [FuseV1Options.EnableNodeCliInspectArguments]: false,
+      [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: true,
+      [FuseV1Options.OnlyLoadAppFromAsar]: true,
+    }),
+  ],
   publishers: [
     {
       name: "@electron-forge/publisher-github",
