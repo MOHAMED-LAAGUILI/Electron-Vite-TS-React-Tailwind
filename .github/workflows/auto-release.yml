@@ -10,63 +10,74 @@ permissions:
 
 jobs:
   auto-release:
+    if: "!contains(github.event.head_commit.message, 'chore(release):')"
     runs-on: ubuntu-latest
-    # Prevent infinite loop - skip if triggered by version bump commit
-    if: "!contains(github.event.head_commit.message, 'chore: bump version')"
+
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Get current version
-        id: version
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read current version
+        id: current
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          echo "current=$VERSION" >> $GITHUB_OUTPUT
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Current version: $VERSION"
 
-      - name: Increment version
-        id: increment
+      - name: Calculate next patch version
+        id: next
         run: |
-          CURRENT_VERSION="${{ steps.version.outputs.current }}"
-          # Split version and increment patch version
-          IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT_VERSION"
-          NEW_PATCH=$((PATCH + 1))
-          NEW_VERSION="${MAJOR}.${MINOR}.${NEW_PATCH}"
-          echo "new=$NEW_VERSION" >> $GITHUB_OUTPUT
-          echo "New version: $NEW_VERSION"
+          CURRENT="${{ steps.current.outputs.version }}"
+
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT"
+
+          PATCH=$((PATCH + 1))
+
+          NEXT_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+
+          echo "version=$NEXT_VERSION" >> $GITHUB_OUTPUT
+
+          echo "Next version: $NEXT_VERSION"
 
       - name: Update package.json
         run: |
-          NEW_VERSION="${{ steps.increment.outputs.new }}"
-          npm version $NEW_VERSION --no-git-tag-version
+          npm version ${{ steps.next.outputs.version }} \
+            --no-git-tag-version \
+            --allow-same-version
 
-      - name: Commit and push changes
+      - name: Commit version bump
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add package.json
-          git commit -m "chore: bump version to ${{ steps.increment.outputs.new }}"
-          git push
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Create and push tag
+          git add package.json package-lock.json || true
+
+          git commit -m "chore(release): v${{ steps.next.outputs.version }}" || echo "Nothing to commit"
+
+      - name: Push commit
         run: |
-          NEW_VERSION="${{ steps.increment.outputs.new }}"
-          git tag -a "v${NEW_VERSION}" -m "Release v${NEW_VERSION}"
-          git push origin "v${NEW_VERSION}"
+          git push origin main
+
+      - name: Create tag
+        run: |
+          git tag -a "v${{ steps.next.outputs.version }}" \
+            -m "Release v${{ steps.next.outputs.version }}"
+
+          git push origin "v${{ steps.next.outputs.version }}"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.increment.outputs.new }}
-          name: Release v${{ steps.increment.outputs.new }}
-          body: |
-            ## Changes in v${{ steps.increment.outputs.new }}
-            
-            Automated release from main branch.
+          tag_name: v${{ steps.next.outputs.version }}
+          name: v${{ steps.next.outputs.version }}
+          generate_release_notes: true
           draft: false
           prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
