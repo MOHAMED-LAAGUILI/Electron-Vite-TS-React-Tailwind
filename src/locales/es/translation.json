@@ -1,7 +1,7 @@
 {
   "welcome": "¡Bienvenido a nuestra aplicación!",
   "description": "Esta es una aplicación de React usando Vite.",
-  
+
   "menu": {
     "open": "Abrir",
     "launch": "Inicio",
@@ -14,8 +14,7 @@
     "languageOptions": {
       "english": "Inglés",
       "spanish": "Español",
-      "french":"french"
-
+      "french": "french"
     },
 
     "theme": {
@@ -24,7 +23,6 @@
       "light": "Claro",
       "dark": "Oscuro"
     },
-
 
     "file": "Archivo",
     "reload": "Recargar",

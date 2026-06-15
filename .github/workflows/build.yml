@@ -49,18 +49,18 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windows-installer
-          path: out/**/*.exe
+          path: release/**/*.exe
           
       - name: Upload artifacts (macOS)
         if: matrix.os == 'macos-latest'
         uses: actions/upload-artifact@v4
         with:
           name: macos-dmg
-          path: out/**/*.dmg
+          path: release/**/*.dmg
           
       - name: Upload artifacts (Linux)
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v4
         with:
           name: linux-packages
-          path: out/**/*.{deb,AppImage,rpm}
+          path: release/**/*.{deb,AppImage,rpm}

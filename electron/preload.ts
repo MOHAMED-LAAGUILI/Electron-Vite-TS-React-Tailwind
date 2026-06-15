@@ -68,13 +68,11 @@ contextBridge.exposeInMainWorld("systemAPI", {
 contextBridge.exposeInMainWorld("translationAPI", {
    onLanguageChanged: (callback: (lng: string) => void) => ipcRenderer.on("menu-language-changed", (_event, lng) => callback(lng)),
    changeLanguage: (lng: string) => ipcRenderer.send("app-language-changed", lng),
-   getLanguage:() => ipcRenderer.invoke('settings:get-language')
+   getLanguage: () => ipcRenderer.invoke("settings:get-language"),
 });
 
-contextBridge.exposeInMainWorld('screenShotAPI', {
-  captureScreen: () => ipcRenderer.invoke('SCREENSHOT'),
-   saveScreenshot: (data:string) =>  ipcRenderer.invoke('save-screenshot',data),
-   getImage: () => ipcRenderer.invoke('get-image-url'),
+contextBridge.exposeInMainWorld("screenShotAPI", {
+   captureScreen: () => ipcRenderer.invoke("SCREENSHOT"),
+   saveScreenshot: (data: string) => ipcRenderer.invoke("save-screenshot", data),
+   getImage: () => ipcRenderer.invoke("get-image-url"),
 });
-
-

@@ -15,27 +15,19 @@ const __dirname = path.dirname(__filename);
 
 const config: ForgeConfig = {
   outDir: "release",
-
   packagerConfig: {
     asar: true,
     prune: true,
     overwrite: true,
-
     name: APP_INFO.appName,
     executableName: APP_INFO.appName,
-
     appVersion: APP_INFO.appVersion,
     buildVersion: APP_INFO.appVersion,
-
     appBundleId: APP_INFO.appName,
     appCategoryType: "public.app-category.productivity",
-
     darwinDarkModeSupport: true,
-
-    icon: path.join(__dirname, "public", "icons/icon"),
-
+    icon: path.join(__dirname, "public", "icons/icon.png"),
     osxSign: {},
-
     ignore: [
       /\.agents/,
       /\.github/,
@@ -44,7 +36,6 @@ const config: ForgeConfig = {
       /release/,
       /node_modules/,
     ],
-
     win32metadata: {
       CompanyName: APP_INFO.github.owner,
       FileDescription: `${APP_INFO.appName} - ${APP_INFO.version} - ${APP_INFO.description}`,
@@ -52,67 +43,27 @@ const config: ForgeConfig = {
       OriginalFilename: `${APP_INFO.appName}.exe`,
     },
   },
-
   makers: [
    {
   name: "@felixrieseberg/electron-forge-maker-nsis",
   platforms: ["win32"],
   config: {
     oneClick: false,
-
     perMachine: false,
-
     allowElevation: true,
-
     allowToChangeInstallationDirectory: true,
-
     createDesktopShortcut: true,
-
     createStartMenuShortcut: true,
-
     shortcutName: APP_INFO.appName,
-
     runAfterFinish: true,
-
     menuCategory: APP_INFO.appName,
-
-    installerIcon: path.join(
-      __dirname,
-      "public",
-      "icon.ico",
-    ),
-
-    installerHeaderIcon: path.join(
-      __dirname,
-      "public",
-      "icon.ico",
-    ),
-
-    uninstallerIcon: path.join(
-      __dirname,
-      "public",
-      "icon.ico",
-    ),
-
-    license: path.join(
-      __dirname,
-      "LICENSE",
-    ),
-
-    artifactName:
-      "${name}-Setup-${version}-${arch}.${ext}",
-
-    include: path.join(
-      __dirname,
-      "build",
-      "installer.nsh",
-    ),
-
-    script: path.join(
-      __dirname,
-      "build",
-      "uninstall.nsh",
-    ),
+    installerIcon: path.join(__dirname,"public", "icons/icon.ico"),
+    installerHeaderIcon: path.join(__dirname, "public", "icons/icon.ico"),
+    uninstallerIcon: path.join(__dirname, "public", "icons/icon.ico"),
+    license: path.join(__dirname,"LICENSE",),
+    artifactName:"${name}-Setup-${version}-${arch}.${ext}",
+    include: path.join(__dirname, "build", "installer.nsh"),
+    script: path.join(__dirname, "build", "installer.nsh"),
   },
 },
 

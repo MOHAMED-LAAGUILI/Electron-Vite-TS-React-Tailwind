@@ -5,10 +5,9 @@ import path from "node:path";
 import { VITE_PUBLIC } from "./env-config";
 
 export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
- //  const isMac = process.platform === 'darwin'
- const t = i18n.t.bind(i18n);
+   //  const isMac = process.platform === 'darwin'
+   const t = i18n.t.bind(i18n);
    return [
-      
       {
          label: t("menu.file"),
          submenu: [
@@ -86,7 +85,7 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
          ],
       },
       {
-         label: t("menu.language"),                        
+         label: t("menu.language"),
          submenu: [
             {
                label: t("menu.languageOptions.english"),
@@ -96,8 +95,8 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
                   settingsStore.setLanguage("en");
                   i18n.changeLanguage("en");
                },
-               icon :path.join(VITE_PUBLIC, "menus/en.png"),
-               toolTip:"toolTip",
+               icon: path.join(VITE_PUBLIC, "menus/en.png"),
+               toolTip: "toolTip",
             },
             {
                label: t("menu.languageOptions.spanish"),
@@ -107,8 +106,7 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
                   settingsStore.setLanguage("es");
                   i18n.changeLanguage("es");
                },
-                              icon :path.join(VITE_PUBLIC, "menus/es.jpg"),
-
+               icon: path.join(VITE_PUBLIC, "menus/es.jpg"),
             },
             {
                label: t("menu.languageOptions.french"),
@@ -118,9 +116,7 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
                   settingsStore.setLanguage("fr");
                   i18n.changeLanguage("fr");
                },
-                           icon :path.join(VITE_PUBLIC, "menus/fr.png"),
-                           
-
+               icon: path.join(VITE_PUBLIC, "menus/fr.png"),
             },
          ],
       },
@@ -132,8 +128,7 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
                   shell.openExternal("https://github.com/yourusername/your-repository");
                },
                label: t("menu.developerPortfolio"),
-                              icon :path.join(VITE_PUBLIC, "menus/github.png"),
-
+               icon: path.join(VITE_PUBLIC, "menus/github.png"),
             },
             { type: "separator" },
             {
@@ -141,8 +136,7 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
                   shell.openExternal("https://github.com/yourusername/your-repository");
                },
                label: t("menu.developerLinkedIn"),
-                              icon :path.join(VITE_PUBLIC, "menus/linkedin.png"),
-
+               icon: path.join(VITE_PUBLIC, "menus/linkedin.png"),
             },
          ],
       },

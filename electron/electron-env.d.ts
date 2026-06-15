@@ -69,10 +69,6 @@ interface Window {
 
    screenShotAPI?: {
       captureScreen: () => Promise<string | null>;
-      saveScreenshot: (file:string) => Promise<void>;
-    }
-    
-
-
-
+      saveScreenshot: (file: string) => Promise<void>;
+   };
 }

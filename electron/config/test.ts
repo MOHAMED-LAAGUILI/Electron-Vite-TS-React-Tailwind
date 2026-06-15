@@ -1,7 +1,1 @@
-
-
-export async function Test(): Promise<void> {
-	
-
-
-}
+export async function Test(): Promise<void> {}

@@ -30,18 +30,18 @@ export default function Home() {
    // Keep local `language` state in sync when i18n changes (including menu IPC)
    useEffect(() => {
       const handle = (lng: string) => setLanguage(lng);
-        i18n.on("languageChanged", handle);
-        // Debug: log language and resource availability
-        const debug = (lng: string) => {
-           // eslint-disable-next-line no-console
-           console.log('i18n.languageChanged ->', lng, 'exists welcome?', i18n.exists('welcome'));
-        };
-        i18n.on('languageChanged', debug);
+      i18n.on("languageChanged", handle);
+      // Debug: log language and resource availability
+      const debug = (lng: string) => {
+         // eslint-disable-next-line no-console
+         console.log("i18n.languageChanged ->", lng, "exists welcome?", i18n.exists("welcome"));
+      };
+      i18n.on("languageChanged", debug);
       return () => {
          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
          // @ts-ignore - i18next types may not expose `off` in this setup
-           i18n.off && i18n.off("languageChanged", handle);
-           i18n.off && i18n.off('languageChanged', debug);
+         i18n.off && i18n.off("languageChanged", handle);
+         i18n.off && i18n.off("languageChanged", debug);
       };
    }, [i18n]);
    useEffect(() => {
@@ -87,9 +87,9 @@ export default function Home() {
          }
 
          // revoke previous preview URL when it was an object URL
-         setScreenshotPreviewUrl((prev) => {
+         setScreenshotPreviewUrl(prev => {
             try {
-               if (prev && prev.startsWith('blob:')) URL.revokeObjectURL(prev);
+               if (prev && prev.startsWith("blob:")) URL.revokeObjectURL(prev);
             } catch (err) {
                // ignore
             }
@@ -113,39 +113,39 @@ export default function Home() {
       }
    };
 
-      const selectImage = async () => {
-         try {
-            // @ts-ignore
-            const dataUrl: string | null = await window.screenShotAPI?.getImage();
-            if (!dataUrl) {
-               toast.error("No image selected");
-               return;
-            }
-
-            setScreenshotDataUrl(dataUrl);
-
-            // try to convert data URL to a Blob for preview; fallback to using the data URL directly
-            let objectUrl: string | null = null;
-            try {
-               const blob = await (await fetch(dataUrl)).blob();
-               objectUrl = URL.createObjectURL(blob);
-            } catch (e) {
-               objectUrl = dataUrl;
-            }
-
-            setScreenshotPreviewUrl((prev) => {
-               try {
-                  if (prev && prev.startsWith('blob:')) URL.revokeObjectURL(prev);
-               } catch (err) {
-                  // ignore
-               }
-               return objectUrl;
-            });
-         } catch (err) {
-            console.error(err);
-            toast.error("Select image failed");
+   const selectImage = async () => {
+      try {
+         // @ts-ignore
+         const dataUrl: string | null = await window.screenShotAPI?.getImage();
+         if (!dataUrl) {
+            toast.error("No image selected");
+            return;
          }
-      };
+
+         setScreenshotDataUrl(dataUrl);
+
+         // try to convert data URL to a Blob for preview; fallback to using the data URL directly
+         let objectUrl: string | null = null;
+         try {
+            const blob = await (await fetch(dataUrl)).blob();
+            objectUrl = URL.createObjectURL(blob);
+         } catch (e) {
+            objectUrl = dataUrl;
+         }
+
+         setScreenshotPreviewUrl(prev => {
+            try {
+               if (prev && prev.startsWith("blob:")) URL.revokeObjectURL(prev);
+            } catch (err) {
+               // ignore
+            }
+            return objectUrl;
+         });
+      } catch (err) {
+         console.error(err);
+         toast.error("Select image failed");
+      }
+   };
 
    return (
       <Layout>
@@ -163,7 +163,7 @@ export default function Home() {
             >
                Español
             </Button>
-             <Button
+            <Button
                size={"lg"}
                onClick={() => changeLanguage("fr")}
                style={{ marginLeft: "10px" }}
@@ -174,7 +174,9 @@ export default function Home() {
 
          <div className="mt-4">
             <p>Current Language: {language}</p>
-            <p style={{fontSize:12,color:'#666'}}>i18n.language: {i18n.language} — welcome exists: {String(i18n.exists('welcome'))}</p>
+            <p style={{ fontSize: 12, color: "#666" }}>
+               i18n.language: {i18n.language} — welcome exists: {String(i18n.exists("welcome"))}
+            </p>
          </div>
          <h1>{t("welcome")}</h1>
          <p>{t("description")}</p>
@@ -269,23 +271,36 @@ export default function Home() {
                </div>
             </div>
 
-              <div className="space-y-4 p-6 rounded-xl border border-border/50 bg-card">
-                 <h3 className="text-lg font-semibold">Screenshot</h3>
-                 <div className="flex items-center gap-2">
-                    <Button onClick={takeScreenshot}>Take Screenshot</Button>
-                    <Button variant="outline" onClick={selectImage} style={{ marginLeft: 8 }}>Select Image</Button>
-                    <Button variant="outline" onClick={saveScreenshot} disabled={!screenshotDataUrl}>Save Screenshot</Button>
-                 </div>
-                 {screenshotPreviewUrl && (
-                    <div className="mt-3">
-                       <img src={screenshotPreviewUrl} alt="screenshot" style={{ maxWidth: "100%", borderRadius: 6 }} />
-                    </div>
-                 )}
-              </div>
-
-              
+            <div className="space-y-4 p-6 rounded-xl border border-border/50 bg-card">
+               <h3 className="text-lg font-semibold">Screenshot</h3>
+               <div className="flex items-center gap-2">
+                  <Button onClick={takeScreenshot}>Take Screenshot</Button>
+                  <Button
+                     variant="outline"
+                     onClick={selectImage}
+                     style={{ marginLeft: 8 }}
+                  >
+                     Select Image
+                  </Button>
+                  <Button
+                     variant="outline"
+                     onClick={saveScreenshot}
+                     disabled={!screenshotDataUrl}
+                  >
+                     Save Screenshot
+                  </Button>
+               </div>
+               {screenshotPreviewUrl && (
+                  <div className="mt-3">
+                     <img
+                        src={screenshotPreviewUrl}
+                        alt="screenshot"
+                        style={{ maxWidth: "100%", borderRadius: 6 }}
+                     />
+                  </div>
+               )}
+            </div>
          </div>
       </Layout>
    );
 }
-

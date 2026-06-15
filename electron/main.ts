@@ -29,7 +29,6 @@ registerSystemIpcHandlers();
 registerLanguageIpcHandlers();
 registerScreenShotIpcHandlers();
 
-
 app.on("window-all-closed", () => {
    if (process.platform !== "darwin") {
       app.quit();
@@ -50,13 +49,12 @@ process.on("uncaughtException", function (err) {
    log.info(`uncaughtException: ${err}`);
 });
 
-
 app.whenReady().then(() => {
    //main processes
    createApplicationMenu();
    createTrayShortcut();
    createWindow();
-   
+
    Test();
 
    Logger({

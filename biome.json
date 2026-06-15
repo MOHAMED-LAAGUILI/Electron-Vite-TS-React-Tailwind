@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.16/schema.json",
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 
   "assist": {
     "actions": {
@@ -14,7 +14,7 @@
 
   "files": {
     "ignoreUnknown": true,
-    "includes": ["src/**/*.{ts,tsx,js,jsx,json}", "electron/**/*.{ts,tsx,js,jsx}"]
+    "includes": ["src/**/*.{ts,tsx,js,jsx,json}", "electron/**/*.{ts,tsx,js,jsx}", "global/**/*.{ts,tsx,js,jsx}"]
   },
 
   "formatter": {

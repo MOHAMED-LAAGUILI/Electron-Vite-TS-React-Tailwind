@@ -19,7 +19,7 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
    show: false,
    thickFrame: true,
    title: `${APP_INFO.appName}`,
-    /* You can use *titleBarOverlay: true* to use the original Windows controls */
+   /* You can use *titleBarOverlay: true* to use the original Windows controls */
    // titleBarOverlay: true,
    webPreferences: {
       contextIsolation: true,
@@ -28,10 +28,9 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
       preload: path.join(__dirname, "preload.mjs"),
       sandbox: true,
       webSecurity: true,
-     // offscreen: true
-
+      // offscreen: true
    },
-   
+
    //alwaysOnTop: true,
    // autoHideMenuBar: true,
    //transparent: true,
