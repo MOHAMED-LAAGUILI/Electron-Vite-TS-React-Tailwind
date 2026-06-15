@@ -1,6 +1,6 @@
 "use client";
 import { motion, useAnimate } from "motion/react";
-import React from "react";
+import type React from "react";
 import { cn } from "@/lib/utils";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

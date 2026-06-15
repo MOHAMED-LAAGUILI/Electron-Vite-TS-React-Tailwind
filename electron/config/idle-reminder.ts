@@ -1,6 +1,7 @@
 import { powerMonitor } from "electron";
-import { getMainWindow } from "./window-manager";
 import { showNotification } from "./notification";
+import { getMainWindow } from "./window-manager";
+
 //import log from "electron-log";
 
 let isIdle = false;

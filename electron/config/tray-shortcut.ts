@@ -1,10 +1,10 @@
 import path from "node:path";
 import { app, Menu, nativeTheme, Tray } from "electron";
 import { APP_INFO } from "../../global/app-info";
-import { VITE_PUBLIC } from "./env-config";
-import { getMainWindow } from "./window-manager";
-import i18n from "./localization";
 import { settingsStore } from "../store/settingsStore";
+import { VITE_PUBLIC } from "./env-config";
+import i18n from "./localization";
+import { getMainWindow } from "./window-manager";
 
 export function createTrayShortcut() {
    //  const isMac = process.platform === 'darwin'
@@ -18,126 +18,126 @@ export function createTrayShortcut() {
          label: t("menu.language"),
          submenu: [
             {
-               label: t("menu.languageOptions.english"),
-               type: "radio",
                checked: i18n.language === "en",
-               icon: path.join(VITE_PUBLIC, "menus/en.png"),
 
                click: () => {
                   settingsStore.setLanguage("en");
                   i18n.changeLanguage("en");
                },
+               icon: path.join(VITE_PUBLIC, "menus/en.png"),
+               label: t("menu.languageOptions.english"),
+               type: "radio",
             },
             {
-               label: t("menu.languageOptions.spanish"),
-               type: "radio",
                checked: i18n.language === "es",
-               icon: path.join(VITE_PUBLIC, "menus/es.jpg"),
 
                click: () => {
                   settingsStore.setLanguage("es");
                   i18n.changeLanguage("es");
                },
+               icon: path.join(VITE_PUBLIC, "menus/es.jpg"),
+               label: t("menu.languageOptions.spanish"),
+               type: "radio",
             },
             {
-               label: t("menu.languageOptions.french"),
-               type: "radio",
                checked: i18n.language === "fr",
-               icon: path.join(VITE_PUBLIC, "menus/fr.png"),
 
                click: () => {
                   settingsStore.setLanguage("fr");
                   i18n.changeLanguage("fr");
                },
+               icon: path.join(VITE_PUBLIC, "menus/fr.png"),
+               label: t("menu.languageOptions.french"),
+               type: "radio",
             },
          ],
       },
 
       {
-         label: `${t("menu.open")} ${APP_INFO.appName}`,
          click: () => {
             getMainWindow()?.show();
          },
+         label: `${t("menu.open")} ${APP_INFO.appName}`,
       },
 
       {
-         label: t("menu.launch"),
-         type: "submenu",
          checked: true,
+         label: t("menu.launch"),
          submenu: [
             {
-               label: t("menu.enable"),
-               type: "radio",
                click: () => {
                   app.setLoginItemSettings({
                      openAtLogin: true,
                   });
                },
+               label: t("menu.enable"),
+               type: "radio",
             },
             {
-               label: t("menu.disable"),
-               type: "radio",
                click: () => {
                   app.setLoginItemSettings({
                      openAtLogin: false,
                   });
                },
+               label: t("menu.disable"),
+               type: "radio",
             },
          ],
+         type: "submenu",
       },
 
       {
          label: t("menu.theme.title"),
          submenu: [
             {
-               label: t("menu.theme.system"),
-               type: "radio",
                checked: nativeTheme.themeSource === "system",
                click: () => {
                   nativeTheme.themeSource = "system";
 
                   getMainWindow()?.webContents.send("dark-mode:changed", nativeTheme.shouldUseDarkColors);
                },
+               label: t("menu.theme.system"),
+               type: "radio",
             },
             {
-               label: t("menu.theme.light"),
-               type: "radio",
                checked: nativeTheme.themeSource === "light",
                click: () => {
                   nativeTheme.themeSource = "light";
 
                   getMainWindow()?.webContents.send("dark-mode:changed", false);
                },
+               label: t("menu.theme.light"),
+               type: "radio",
             },
             {
-               label: t("menu.theme.dark"),
-               type: "radio",
                checked: nativeTheme.themeSource === "dark",
                click: () => {
                   nativeTheme.themeSource = "dark";
 
                   getMainWindow()?.webContents.send("dark-mode:changed", true);
                },
+               label: t("menu.theme.dark"),
+               type: "radio",
             },
          ],
       },
 
       {
-         label: t("menu.launchOnStartup"),
-         type: "checkbox",
          checked: app.getLoginItemSettings().openAtLogin,
          click: menuItem => {
             app.setLoginItemSettings({
                openAtLogin: menuItem.checked,
             });
          },
+         label: t("menu.launchOnStartup"),
+         type: "checkbox",
       },
 
       { type: "separator" },
 
       {
-         label: t("menu.quit"),
          click: () => app.quit(),
+         label: t("menu.quit"),
       },
    ]);
    tray.setToolTip(APP_INFO.appName);

@@ -1,50 +1,50 @@
 {
-  "welcome": "¡Bienvenido a nuestra aplicación!",
   "description": "Esta es una aplicación de React usando Vite.",
 
   "menu": {
-    "open": "Abrir",
-    "launch": "Inicio",
+    "close": "Cerrar",
+    "copy": "Copiar",
+    "cut": "Cortar",
+    "developerLinkedIn": "LinkedIn del desarrollador",
+    "developerPortfolio": "Portafolio del desarrollador",
+    "disable": "Desactivar",
+    "edit": "Editar",
 
     "enable": "Activar",
-    "disable": "Desactivar",
-    "launchOnStartup": "Iniciar al arrancar",
+
+    "file": "Archivo",
+    "forceReload": "Recargar (Forzar)",
+    "help": "Ayuda",
 
     "language": "Idioma",
     "languageOptions": {
       "english": "Inglés",
-      "spanish": "Español",
-      "french": "french"
+      "french": "french",
+      "spanish": "Español"
     },
+    "launch": "Inicio",
+    "launchOnStartup": "Iniciar al arrancar",
+    "minimize": "Minimizar",
+    "open": "Abrir",
+    "paste": "Pegar",
+    "quit": "Salir",
+    "redo": "Rehacer",
+    "reload": "Recargar",
+    "resetZoom": "Restablecer zoom",
+    "selectAll": "Seleccionar todo",
 
     "theme": {
-      "title": "Modo de tema",
-      "system": "Sistema",
+      "dark": "Oscuro",
       "light": "Claro",
-      "dark": "Oscuro"
+      "system": "Sistema",
+      "title": "Modo de tema"
     },
-
-    "file": "Archivo",
-    "reload": "Recargar",
-    "forceReload": "Recargar (Forzar)",
-    "quit": "Salir",
-    "edit": "Editar",
-    "undo": "Deshacer",
-    "redo": "Rehacer",
-    "cut": "Cortar",
-    "copy": "Copiar",
-    "paste": "Pegar",
-    "selectAll": "Seleccionar todo",
-    "view": "Ver",
     "toggleDevTools": "Alternar DevTools",
-    "zoomIn": "Acercar",
-    "zoomOut": "Alejar",
-    "resetZoom": "Restablecer zoom",
-    "minimize": "Minimizar",
-    "close": "Cerrar",
     "toggleFullscreen": "Alternar pantalla completa",
-    "help": "Ayuda",
-    "developerPortfolio": "Portafolio del desarrollador",
-    "developerLinkedIn": "LinkedIn del desarrollador"
-  }
+    "undo": "Deshacer",
+    "view": "Ver",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
+  },
+  "welcome": "¡Bienvenido a nuestra aplicación!"
 }

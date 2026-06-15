@@ -1,6 +1,6 @@
 import { app } from "electron";
-import { getMainWindow } from "./window-manager";
 import { showNotification } from "./notification";
+import { getMainWindow } from "./window-manager";
 
 export const startProgressBar = (
    INCREMENT = 0.03,

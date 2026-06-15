@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface GooeyNavItem {
    label: string;
@@ -38,7 +39,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
       return [distance * Math.cos(angle), distance * Math.sin(angle)];
    };
    const createParticle = (i: number, t: number, d: [number, number], r: number) => {
-      let rotate = noise(r / 10);
+      const rotate = noise(r / 10);
       return {
          color: colors[Math.floor(Math.random() * colors.length)],
          end: getXY(d[1] + noise(7), particleCount - i, particleCount),
@@ -83,7 +84,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
          }, 30);
       }
    };
-   const updateEffectPosition = (element: HTMLElement) => {
+   const updateEffectPosition = useCallback((element: HTMLElement) => {
       if (!containerRef.current || !filterRef.current || !textRef.current) return;
       const containerRect = containerRef.current.getBoundingClientRect();
       const pos = element.getBoundingClientRect();
@@ -96,7 +97,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
       Object.assign(filterRef.current.style, styles);
       Object.assign(textRef.current.style, styles);
       textRef.current.innerText = element.innerText;
-   };
+   }, []);
    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, index: number) => {
       e.preventDefault();
       const liEl = e.currentTarget;
@@ -105,7 +106,9 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
       updateEffectPosition(liEl);
       if (filterRef.current) {
          const particles = filterRef.current.querySelectorAll(".particle");
-         particles.forEach(p => filterRef.current!.removeChild(p));
+         particles.forEach(p => {
+            filterRef.current?.removeChild(p);
+         });
       }
       if (textRef.current) {
          textRef.current.classList.remove("active");
@@ -145,7 +148,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
       });
       resizeObserver.observe(containerRef.current);
       return () => resizeObserver.disconnect();
-   }, [activeIndex]);
+   }, [activeIndex, updateEffectPosition]);
 
    return (
       <>
@@ -306,7 +309,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
                >
                   {items.map((item, index) => (
                      <li
-                        key={index}
+                        key={item.href ?? item.label}
                         className={`rounded-full relative cursor-pointer transition-[background-color_color_box-shadow] duration-300 ease shadow-[0_0_0.5px_1.5px_transparent] text-white ${
                            activeIndex === index ? "active" : ""
                         }`}

@@ -2,6 +2,7 @@
 import { ArrowRightIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import Layout from "@/components/layout/Layout";
 import { AnimatedCircularProgressBar } from "@/components/magicui/animated-circular-progress-bar";
@@ -12,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import { GooeyInput } from "@/components/ui/gooey-input";
 import { LayoutTextFlip } from "@/components/ui/layout-text-flip";
 import { cn } from "@/lib/utils";
-import { useTranslation } from "react-i18next";
 export default function Home() {
    const [value, setValue] = useState(0);
    const [screenshotDataUrl, setScreenshotDataUrl] = useState<string | null>(null);
@@ -39,9 +39,8 @@ export default function Home() {
       i18n.on("languageChanged", debug);
       return () => {
          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-         // @ts-ignore - i18next types may not expose `off` in this setup
-         i18n.off && i18n.off("languageChanged", handle);
-         i18n.off && i18n.off("languageChanged", debug);
+         i18n?.off("languageChanged", handle);
+         i18n?.off("languageChanged", debug);
       };
    }, [i18n]);
    useEffect(() => {
@@ -65,7 +64,7 @@ export default function Home() {
 
    const takeScreenshot = async () => {
       try {
-         // @ts-ignore
+         // @ts-expect-error
          const dataUrl: string | null = await window.ipcRenderer?.invoke("SCREENSHOT");
          if (!dataUrl) {
             toast.error("No screenshot returned");
@@ -81,18 +80,15 @@ export default function Home() {
          try {
             const blob = await (await fetch(dataUrl)).blob();
             objectUrl = URL.createObjectURL(blob);
-         } catch (e) {
+         } catch (_e) {
             // fallback: some environments may not allow fetch on data: URLs
             objectUrl = dataUrl;
          }
 
          // revoke previous preview URL when it was an object URL
          setScreenshotPreviewUrl(prev => {
-            try {
-               if (prev && prev.startsWith("blob:")) URL.revokeObjectURL(prev);
-            } catch (err) {
-               // ignore
-            }
+            if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
+
             return objectUrl;
          });
       } catch (err) {
@@ -115,7 +111,7 @@ export default function Home() {
 
    const selectImage = async () => {
       try {
-         // @ts-ignore
+         // @ts-expect-error
          const dataUrl: string | null = await window.screenShotAPI?.getImage();
          if (!dataUrl) {
             toast.error("No image selected");
@@ -129,14 +125,14 @@ export default function Home() {
          try {
             const blob = await (await fetch(dataUrl)).blob();
             objectUrl = URL.createObjectURL(blob);
-         } catch (e) {
+         } catch (_e) {
             objectUrl = dataUrl;
          }
 
          setScreenshotPreviewUrl(prev => {
             try {
-               if (prev && prev.startsWith("blob:")) URL.revokeObjectURL(prev);
-            } catch (err) {
+               if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
+            } catch (_err) {
                // ignore
             }
             return objectUrl;
@@ -174,7 +170,7 @@ export default function Home() {
 
          <div className="mt-4">
             <p>Current Language: {language}</p>
-            <p style={{ fontSize: 12, color: "#666" }}>
+            <p style={{ color: "#666", fontSize: 12 }}>
                i18n.language: {i18n.language} — welcome exists: {String(i18n.exists("welcome"))}
             </p>
          </div>
@@ -295,7 +291,7 @@ export default function Home() {
                      <img
                         src={screenshotPreviewUrl}
                         alt="screenshot"
-                        style={{ maxWidth: "100%", borderRadius: 6 }}
+                        style={{ borderRadius: 6, maxWidth: "100%" }}
                      />
                   </div>
                )}

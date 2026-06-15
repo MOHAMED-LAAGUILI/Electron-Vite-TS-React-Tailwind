@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Availability, TimeSpan } from "@/components/availability";
+import { Availability, type TimeSpan } from "@/components/availability";
 import { StatusPage, type StatusPageIncident, type StatusPageService } from "@/components/status-page";
 import {
    Timeline,
@@ -7,10 +7,10 @@ import {
    TimelineHeader,
    TimelineProvider,
    TimelineRow,
-   TimelineRowData,
+   type TimelineRowData,
    TimelineSlot,
    TimelineSlotContent,
-   TimelineSlotData,
+   type TimelineSlotData,
    TimelineSlotLabel,
 } from "@/components/timeline";
 import Layout from "../components/layout/Layout";

@@ -19,17 +19,16 @@ const resources = {
 } as const;
 
 void i18n.init({
-   resources,
+   defaultNS: "translation",
 
    fallbackLng: "en",
-   lng: settingsStore.getLanguage(),
 
    interpolation: {
       escapeValue: false,
    },
-
-   defaultNS: "translation",
+   lng: settingsStore.getLanguage(),
    ns: ["translation"],
+   resources,
 });
 
 export default i18n;

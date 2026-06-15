@@ -39,7 +39,7 @@ export default function Todos() {
 
    useEffect(() => {
       loadTodos();
-   }, []);
+   }, [loadTodos]);
 
    const handleAddTodo = async (e: React.FormEvent) => {
       e.preventDefault();

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { ClippedCircle } from "@/components/unlumen-ui/clipped-circle";
 import { Tilt, type TiltProps } from "@/components/unlumen-ui/tilt";
 import { cn } from "@/lib/utils";

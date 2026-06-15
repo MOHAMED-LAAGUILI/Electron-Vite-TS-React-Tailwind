@@ -111,7 +111,7 @@ function ActionSearchBar({ actions = allActionsSample, defaultOpen = false }: { 
    const [query, setQuery] = useState("");
    const [result, setResult] = useState<SearchResult | null>(null);
    const [isFocused, setIsFocused] = useState(defaultOpen);
-   const [isTyping, setIsTyping] = useState(false);
+   const [_isTyping, setIsTyping] = useState(false);
    const [selectedAction, setSelectedAction] = useState<Action | null>(null);
    const [activeIndex, setActiveIndex] = useState(-1);
    const debouncedQuery = useDebounce(query, 200);

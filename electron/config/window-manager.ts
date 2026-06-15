@@ -23,7 +23,7 @@ export function createWindow() {
    if (VITE_DEV_SERVER_URL) {
       win.loadURL(VITE_DEV_SERVER_URL);
    } else {
-      win.loadFile(RENDERER_DIST + "/index.html");
+      win.loadFile(`${RENDERER_DIST}/index.html`);
    }
 }
 

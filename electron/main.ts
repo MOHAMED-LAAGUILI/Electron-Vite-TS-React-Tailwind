@@ -1,22 +1,22 @@
-import "./polyfills";
-import log from "electron-log";
-import "./config/update-manager";
-import "./config/idle-reminder";
 import { app, BrowserWindow } from "electron";
+import log from "electron-log";
 import { APP_INFO } from "../global/app-info";
+import "./config/idle-reminder";
 import { Logger } from "./config/logger";
 import { createApplicationMenu } from "./config/menu-manager";
 import { showNotification } from "./config/notification";
+import { Test } from "./config/test";
+import { createTrayShortcut } from "./config/tray-shortcut";
+import "./config/update-manager";
 import { closeMainWindow, createWindow } from "./config/window-manager";
 import { registerAuthIpcHandlers } from "./ipc/auth-ipc";
 import { registerDarkModeIpcHandlers } from "./ipc/dark-mode-ipc";
+import { registerLanguageIpcHandlers } from "./ipc/lang-ipc";
 import { registerNetworkIpcHandlers } from "./ipc/network-ipc";
+import { registerScreenShotIpcHandlers } from "./ipc/screenshot-ipc";
 import { registerSystemIpcHandlers } from "./ipc/system-ipc";
 import { registerTodoIpcHandlers } from "./ipc/todo-ipc";
-import { createTrayShortcut } from "./config/tray-shortcut";
-import { registerLanguageIpcHandlers } from "./ipc/lang-ipc";
-import { registerScreenShotIpcHandlers } from "./ipc/screenshot-ipc";
-import { Test } from "./config/test";
+import "./polyfills";
 
 app.setAppUserModelId(`${APP_INFO.appName} - ${APP_INFO.version}`);
 
@@ -44,7 +44,7 @@ app.on("activate", () => {
 
 //app.on("before-quit", () => {});
 
-process.on("uncaughtException", function (err) {
+process.on("uncaughtException", err => {
    console.log("uncaughtException: ", err);
    log.info(`uncaughtException: ${err}`);
 });

@@ -27,14 +27,12 @@ export function registerNetworkIpcHandlers() {
       }
    }, 2000);
 
-   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-   app.on("online" as any, () => {
+   app.on("online", () => {
       previousOnlineStatus = true;
       sendNetworkStatus(true);
    });
 
-   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-   app.on("offline" as any, () => {
+   app.on("offline", () => {
       previousOnlineStatus = false;
       sendNetworkStatus(false);
    });

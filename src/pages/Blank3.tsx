@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FileManager } from "@/components/file-manager";
-import { type FileUploadDropzoneFile } from "@/components/file-upload-dropzone";
+import type { FileUploadDropzoneFile } from "@/components/file-upload-dropzone";
 import Layout from "../components/layout/Layout";
 
 export default function Blank3() {
@@ -41,7 +41,7 @@ export default function Blank3() {
       const k = 1024;
       const sizes = ["B", "KB", "MB", "GB"];
       const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
+      return `${parseFloat((bytes / k ** i).toFixed(1))} ${sizes[i]}`;
    }
 
    const remove = (id: string) => {

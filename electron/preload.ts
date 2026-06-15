@@ -66,13 +66,14 @@ contextBridge.exposeInMainWorld("systemAPI", {
 
 // Expose 18n API
 contextBridge.exposeInMainWorld("translationAPI", {
-   onLanguageChanged: (callback: (lng: string) => void) => ipcRenderer.on("menu-language-changed", (_event, lng) => callback(lng)),
    changeLanguage: (lng: string) => ipcRenderer.send("app-language-changed", lng),
    getLanguage: () => ipcRenderer.invoke("settings:get-language"),
+   onLanguageChanged: (callback: (lng: string) => void) => ipcRenderer.on("menu-language-changed", (_event, lng) => callback(lng)),
 });
 
+// Expose Screenshot API
 contextBridge.exposeInMainWorld("screenShotAPI", {
    captureScreen: () => ipcRenderer.invoke("SCREENSHOT"),
-   saveScreenshot: (data: string) => ipcRenderer.invoke("save-screenshot", data),
    getImage: () => ipcRenderer.invoke("get-image-url"),
+   saveScreenshot: (data: string) => ipcRenderer.invoke("save-screenshot", data),
 });

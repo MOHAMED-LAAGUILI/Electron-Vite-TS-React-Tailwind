@@ -1,53 +1,53 @@
 {
-  "welcome": "Bienvenue dans notre application !",
   "description": "Ceci est une application React utilisant Vite.",
 
   "menu": {
-    "open": "Ouvrir",
-    "launch": "Démarrage",
+    "close": "Fermer",
+    "copy": "Copier",
+    "cut": "Couper",
+    "developerLinkedIn": "LinkedIn du développeur",
+    "developerPortfolio": "Portfolio du développeur",
+    "disable": "Désactiver",
+
+    "edit": "Édition",
 
     "enable": "Activer",
-    "disable": "Désactiver",
-    "launchOnStartup": "Lancer au démarrage",
+
+    "file": "Fichier",
+    "forceReload": "Forcer le rechargement",
+
+    "help": "Aide",
 
     "language": "Langue",
     "languageOptions": {
       "english": "English",
-      "spanish": "Español",
-      "french": "french"
+      "french": "french",
+      "spanish": "Español"
     },
-
-    "theme": {
-      "title": "Mode de thème",
-      "system": "Système",
-      "light": "Clair",
-      "dark": "Sombre"
-    },
-
-    "file": "Fichier",
-    "reload": "Recharger",
-    "forceReload": "Forcer le rechargement",
-    "quit": "Quitter",
-
-    "edit": "Édition",
-    "undo": "Annuler",
-    "redo": "Rétablir",
-    "cut": "Couper",
-    "copy": "Copier",
+    "launch": "Démarrage",
+    "launchOnStartup": "Lancer au démarrage",
+    "minimize": "Réduire",
+    "open": "Ouvrir",
     "paste": "Coller",
+    "quit": "Quitter",
+    "redo": "Rétablir",
+    "reload": "Recharger",
+    "resetZoom": "Réinitialiser le zoom",
     "selectAll": "Tout sélectionner",
 
-    "view": "Affichage",
+    "theme": {
+      "dark": "Sombre",
+      "light": "Clair",
+      "system": "Système",
+      "title": "Mode de thème"
+    },
     "toggleDevTools": "Afficher/Masquer les outils de développement",
-    "zoomIn": "Zoom avant",
-    "zoomOut": "Zoom arrière",
-    "resetZoom": "Réinitialiser le zoom",
-    "minimize": "Réduire",
-    "close": "Fermer",
     "toggleFullscreen": "Activer/Désactiver le plein écran",
+    "undo": "Annuler",
 
-    "help": "Aide",
-    "developerPortfolio": "Portfolio du développeur",
-    "developerLinkedIn": "LinkedIn du développeur"
-  }
+    "view": "Affichage",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière"
+  },
+  "welcome": "Bienvenue dans notre application !"
 }

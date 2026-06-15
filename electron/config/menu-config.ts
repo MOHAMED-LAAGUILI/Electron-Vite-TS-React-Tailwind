@@ -1,8 +1,8 @@
-import { BrowserWindow, MenuItemConstructorOptions, shell } from "electron";
-import i18n from "./localization";
-import { settingsStore } from "../store/settingsStore";
 import path from "node:path";
+import { BrowserWindow, type MenuItemConstructorOptions, shell } from "electron";
+import { settingsStore } from "../store/settingsStore";
 import { VITE_PUBLIC } from "./env-config";
+import i18n from "./localization";
 
 export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
    //  const isMac = process.platform === 'darwin'
@@ -32,14 +32,14 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
       {
          label: t("menu.edit"),
          submenu: [
-            { accelerator: "CmdOrCtrl+Z", role: "undo", label: t("menu.undo") },
-            { accelerator: "CmdOrCtrl+Y", role: "redo", label: t("menu.redo") },
+            { accelerator: "CmdOrCtrl+Z", label: t("menu.undo"), role: "undo" },
+            { accelerator: "CmdOrCtrl+Y", label: t("menu.redo"), role: "redo" },
             { type: "separator" },
-            { accelerator: "CmdOrCtrl+X", role: "cut", label: t("menu.cut") },
-            { accelerator: "CmdOrCtrl+C", role: "copy", label: t("menu.copy") },
-            { accelerator: "CmdOrCtrl+V", role: "paste", label: t("menu.paste") },
+            { accelerator: "CmdOrCtrl+X", label: t("menu.cut"), role: "cut" },
+            { accelerator: "CmdOrCtrl+C", label: t("menu.copy"), role: "copy" },
+            { accelerator: "CmdOrCtrl+V", label: t("menu.paste"), role: "paste" },
             { type: "separator" },
-            { accelerator: "CmdOrCtrl+A", role: "selectAll", label: t("menu.selectAll") },
+            { accelerator: "CmdOrCtrl+A", label: t("menu.selectAll"), role: "selectAll" },
          ],
       },
       {
@@ -61,8 +61,8 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
                },
                label: t("menu.zoomIn"),
             },
-            { role: "minimize", label: t("menu.minimize") },
-            { role: "close", label: t("menu.close") },
+            { label: t("menu.minimize"), role: "minimize" },
+            { label: t("menu.close"), role: "close" },
             {
                accelerator: "CmdOrCtrl+-",
                click: () => {
@@ -81,42 +81,42 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
                label: t("menu.resetZoom"),
             },
             { type: "separator" },
-            { role: "togglefullscreen", label: t("menu.toggleFullscreen") },
+            { label: t("menu.toggleFullscreen"), role: "togglefullscreen" },
          ],
       },
       {
          label: t("menu.language"),
          submenu: [
             {
-               label: t("menu.languageOptions.english"),
-               type: "radio",
                checked: i18n.language === "en",
                click: () => {
                   settingsStore.setLanguage("en");
                   i18n.changeLanguage("en");
                },
                icon: path.join(VITE_PUBLIC, "menus/en.png"),
+               label: t("menu.languageOptions.english"),
                toolTip: "toolTip",
+               type: "radio",
             },
             {
-               label: t("menu.languageOptions.spanish"),
-               type: "radio",
                checked: i18n.language === "es",
                click: () => {
                   settingsStore.setLanguage("es");
                   i18n.changeLanguage("es");
                },
                icon: path.join(VITE_PUBLIC, "menus/es.jpg"),
+               label: t("menu.languageOptions.spanish"),
+               type: "radio",
             },
             {
-               label: t("menu.languageOptions.french"),
-               type: "radio",
                checked: i18n.language === "fr",
                click: () => {
                   settingsStore.setLanguage("fr");
                   i18n.changeLanguage("fr");
                },
                icon: path.join(VITE_PUBLIC, "menus/fr.png"),
+               label: t("menu.languageOptions.french"),
+               type: "radio",
             },
          ],
       },
@@ -127,16 +127,16 @@ export function getElectronMenuTemplate(): MenuItemConstructorOptions[] {
                click: () => {
                   shell.openExternal("https://github.com/yourusername/your-repository");
                },
-               label: t("menu.developerPortfolio"),
                icon: path.join(VITE_PUBLIC, "menus/github.png"),
+               label: t("menu.developerPortfolio"),
             },
             { type: "separator" },
             {
                click: () => {
                   shell.openExternal("https://github.com/yourusername/your-repository");
                },
-               label: t("menu.developerLinkedIn"),
                icon: path.join(VITE_PUBLIC, "menus/linkedin.png"),
+               label: t("menu.developerLinkedIn"),
             },
          ],
       },

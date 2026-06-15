@@ -17,9 +17,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "format": "bunx --bun @biomejs/biome format --write .",
     "lint": "bunx --bun @biomejs/biome lint --write .",
+    "format": "bunx --bun @biomejs/biome format --write .",
     "check": "bunx --bun @biomejs/biome check --write .",
+    "biome": "bun run check && bun run format",
     "start": "npm run build && electron-forge start",
     "package": "npm run build && electron-forge package",
     "package:win": "npm run build && electron-forge package --platform win32",

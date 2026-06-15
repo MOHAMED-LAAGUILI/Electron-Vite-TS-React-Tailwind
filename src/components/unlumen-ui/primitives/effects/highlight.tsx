@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, Transition } from "motion/react";
+import { AnimatePresence, motion, type Transition } from "motion/react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";

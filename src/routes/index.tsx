@@ -6,12 +6,12 @@ import Blank from "../pages/Blank";
 import Blank2 from "../pages/Blank2";
 import Blank3 from "../pages/Blank3";
 import Blank4 from "../pages/Blank4";
+import Blank5 from "../pages/Blank5";
 import Home from "../pages/Home";
 import Profile from "../pages/Profile";
 import Settings from "../pages/Settings";
 import SystemInfo from "../pages/SystemInfo";
 import Todos from "../pages/Todos";
-import Blank5 from "../pages/Blank5";
 
 export interface RouteConfig {
    path: string;

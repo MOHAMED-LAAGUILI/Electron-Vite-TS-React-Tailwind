@@ -1,6 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
 import { app, desktopCapturer, dialog, ipcMain } from "electron";
-import fs from "fs";
-import path from "path";
 import { getMainWindow } from "../config/window-manager";
 
 export function registerScreenShotIpcHandlers() {
@@ -8,8 +8,8 @@ export function registerScreenShotIpcHandlers() {
    ipcMain.handle("SCREENSHOT", async () => {
       // Try to get window sources first, then fallback to screen sources
       const sources = await desktopCapturer.getSources({
+         thumbnailSize: { height: 1080, width: 1920 },
          types: ["window", "screen"],
-         thumbnailSize: { width: 1920, height: 1080 },
       });
 
       // Prefer the app window if available
@@ -25,7 +25,7 @@ export function registerScreenShotIpcHandlers() {
          if (thumb.isEmpty() && typeof thumb.resize === "function") {
             // if empty, attempt without resize
          } else if (typeof thumb.resize === "function") {
-            thumb = thumb.resize({ width: 1920, height: 1080 });
+            thumb = thumb.resize({ height: 1080, width: 1920 });
          }
 
          // Ensure we return a proper PNG data URL
@@ -63,9 +63,9 @@ export function registerScreenShotIpcHandlers() {
       const defaultPath = path.join(app.getPath("downloads"), `screenshot-${timestamp}.${ext}`);
 
       const { canceled, filePath } = await dialog.showSaveDialog({
-         title: "Save Screenshot",
          defaultPath,
-         filters: [{ name: "PNG Image", extensions: ["png"] }],
+         filters: [{ extensions: ["png"], name: "PNG Image" }],
+         title: "Save Screenshot",
       });
 
       if (canceled || !filePath) {
@@ -79,9 +79,9 @@ export function registerScreenShotIpcHandlers() {
    // Let user pick an image file and return a data URL
    ipcMain.handle("get-image-url", async () => {
       const { canceled, filePaths } = await dialog.showOpenDialog({
-         title: "Select an image",
+         filters: [{ extensions: ["png", "jpg", "jpeg", "gif", "webp"], name: "Images" }],
          properties: ["openFile"],
-         filters: [{ name: "Images", extensions: ["png", "jpg", "jpeg", "gif", "webp"] }],
+         title: "Select an image",
       });
 
       if (canceled || !filePaths || filePaths.length === 0) return null;

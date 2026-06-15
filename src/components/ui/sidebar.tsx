@@ -1,6 +1,7 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import { motion } from "motion/react";
-import React, { createContext, useContext, useState } from "react";
+import type React from "react";
+import { createContext, useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 

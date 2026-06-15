@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -6,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-(global as any).__filename = __filename;
-(global as any).__dirname = __dirname;
-
-export {};
+type GlobalWithFilename = typeof globalThis & { __filename?: string; __dirname?: string };
+const g = global as unknown as GlobalWithFilename;
+g.__filename = __filename;
+g.__dirname = __dirname;

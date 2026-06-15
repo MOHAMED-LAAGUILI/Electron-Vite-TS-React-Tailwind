@@ -1,5 +1,5 @@
-import i18n from "../config/localization";
 import { BrowserWindow, ipcMain } from "electron";
+import i18n from "../config/localization";
 import { createApplicationMenu } from "../config/menu-manager";
 import settingsStore from "../store/settingsStore";
 
@@ -27,7 +27,9 @@ export function registerLanguageIpcHandlers() {
       } catch (e) {
          console.warn("Failed to persist language setting:", e);
       }
-      BrowserWindow.getAllWindows().forEach(w => w.webContents.send("menu-language-changed", lng));
+      BrowserWindow.getAllWindows().forEach(w => {
+         w.webContents.send("menu-language-changed", lng);
+      });
       // Rebuild application menu so any localized labels update
       createApplicationMenu();
    });
@@ -41,7 +43,9 @@ export function registerLanguageIpcHandlers() {
          } catch (e) {
             console.warn("Failed to persist language setting:", e);
          }
-         BrowserWindow.getAllWindows().forEach(w => w.webContents.send("menu-language-changed", lng));
+         BrowserWindow.getAllWindows().forEach(w => {
+            w.webContents.send("menu-language-changed", lng);
+         });
          createApplicationMenu();
       });
    }

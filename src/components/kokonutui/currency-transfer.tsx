@@ -53,7 +53,7 @@ export function Checkmark({ size = 100, strokeWidth = 2, color = "currentColor",
                strokeLinecap: "round",
                strokeWidth,
             }}
-            variants={draw as any}
+            variants={draw as unknown}
          />
          <motion.path
             custom={1}
@@ -66,7 +66,7 @@ export function Checkmark({ size = 100, strokeWidth = 2, color = "currentColor",
                strokeLinejoin: "round",
                strokeWidth: strokeWidth + 0.5,
             }}
-            variants={draw as any}
+            variants={draw as unknown}
          />
       </motion.svg>
    );

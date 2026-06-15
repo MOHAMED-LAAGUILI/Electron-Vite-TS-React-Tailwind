@@ -3,19 +3,28 @@ import { render, screen } from "@testing-library/react";
 import { beforeAll, expect, test, vi } from "vitest";
 
 // Mock the app Layout to avoid rendering router/sidebar internals in tests
-vi.mock("@/components/layout/Layout", () => ({ default: ({ children }: any) => <div>{children}</div> }));
+vi.mock("@/components/layout/Layout", () => ({ default: ({ children }: { children?: React.ReactNode }) => <div>{children}</div> }));
 
 import Todos from "../Todos";
 
 beforeAll(() => {
    // Provide a minimal stub of the electron preload API used by the component
-   (global as any).window = (global as any).window || {};
-   (global as any).window.todoAPI = {
-      getAll: async (): Promise<any[]> => [],
-      add: async (_todo: any): Promise<any[]> => [],
-      update: async (_id: string, _updates: any): Promise<any[]> => [],
-      delete: async (_id: string): Promise<any[]> => [],
-      toggle: async (_id: string): Promise<any[]> => [],
+   type TodoAPI = {
+      add: (_todo: unknown) => Promise<unknown[]>;
+      delete: (_id: string) => Promise<unknown[]>;
+      getAll: () => Promise<unknown[]>;
+      toggle: (_id: string) => Promise<unknown[]>;
+      update: (_id: string, _updates: unknown) => Promise<unknown[]>;
+   };
+
+   const g = global as unknown as { window?: Partial<{ todoAPI?: TodoAPI }> };
+   g.window = g.window || {};
+   g.window.todoAPI = {
+      add: async (_todo: unknown) => [],
+      delete: async (_id: string) => [],
+      getAll: async () => [],
+      toggle: async (_id: string) => [],
+      update: async (_id: string, _updates: unknown) => [],
    };
 });
 

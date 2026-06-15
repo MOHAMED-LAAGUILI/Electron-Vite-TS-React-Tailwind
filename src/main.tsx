@@ -7,8 +7,8 @@ import { HashRouter } from "react-router-dom";
 import App from "./App.tsx";
 import Spinner from "./components/layout/Spinner.tsx";
 import { TooltipProvider } from "./components/ui/tooltip.tsx";
-import { NetworkProvider } from "./lib/network-context.tsx";
 import i18n from "./i18n";
+import { NetworkProvider } from "./lib/network-context.tsx";
 
 // Listen for language changes from the Electron main/menu and update i18n
 if (window.translationAPI?.onLanguageChanged) {

@@ -1,6 +1,6 @@
 import i18n, { type Resource } from "i18next";
-import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
+import { initReactI18next } from "react-i18next";
 
 import en from "./locales/en/translation.json";
 import es from "./locales/es/translation.json";
@@ -25,23 +25,22 @@ const initializeI18n = async (): Promise<void> => {
       .use(LanguageDetector)
       .use(initReactI18next)
       .init({
-         resources,
+         debug: import.meta.env.DEV,
+
+         defaultNS: "translation",
+
+         detection: {
+            caches: ["localStorage"],
+            order: ["localStorage", "navigator"],
+         },
 
          fallbackLng: FALLBACK_LANGUAGE,
-
-         debug: import.meta.env.DEV,
 
          interpolation: {
             escapeValue: false,
          },
-
-         detection: {
-            order: ["localStorage", "navigator"],
-            caches: ["localStorage"],
-         },
-
-         defaultNS: "translation",
          ns: ["translation"],
+         resources,
       });
 
    try {

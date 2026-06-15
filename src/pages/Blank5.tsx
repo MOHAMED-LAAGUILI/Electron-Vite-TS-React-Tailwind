@@ -12,12 +12,12 @@ export default function Blank5() {
                      key={inset}
                      className="absolute rounded-full backdrop-blur-[5px] animate-[ripple_2s_ease-in-out_infinite]"
                      style={{
-                        inset: `${inset}%`,
-                        zIndex: 99 - index,
                         animationDelay: `${index * 0.2}s`,
                         background: "linear-gradient(0deg, rgba(50,50,50,0.2) 0%, rgba(100,100,100,0.2) 100%)",
                         borderTop: `1px solid rgba(100,100,100,${1 - index * 0.2})`,
                         boxShadow: "0 10px 10px rgba(0,0,0,0.3)",
+                        inset: `${inset}%`,
+                        zIndex: 99 - index,
                      }}
                   >
                      {index === 0 && (

@@ -1,8 +1,8 @@
 import log from "electron-log";
 import { setUpdateNotification } from "electron-update-notification";
+import { autoUpdater } from "electron-updater";
 import { UpdateSourceType, updateElectronApp } from "update-electron-app";
 import { APP_INFO } from "../../global/app-info";
-import { autoUpdater } from "electron-updater";
 
 switch (process.platform) {
    case "darwin":

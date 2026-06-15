@@ -11,7 +11,6 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
    center: true,
    focusable: true,
    height: 800,
-   width: 1100,
    icon: path.join(VITE_PUBLIC, "icons/icon.png"),
    minHeight: 650,
    minWidth: 850,
@@ -30,6 +29,7 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
       webSecurity: true,
       // offscreen: true
    },
+   width: 1100,
 
    //alwaysOnTop: true,
    // autoHideMenuBar: true,
