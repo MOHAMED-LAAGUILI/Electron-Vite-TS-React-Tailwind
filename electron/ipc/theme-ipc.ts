@@ -1,6 +1,6 @@
 import { ipcMain, nativeTheme } from "electron";
 
-export function registerDarkModeIpcHandlers() {
+export function registerThemeIpcHandlers() {
    ipcMain.handle("dark-mode:toggle", () => {
       if (nativeTheme.shouldUseDarkColors) {
          nativeTheme.themeSource = "light";

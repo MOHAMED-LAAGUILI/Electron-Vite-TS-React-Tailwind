@@ -62,7 +62,7 @@ export function createTrayShortcut() {
 
       {
          checked: true,
-         label: t("menu.launch"),
+         label: t("menu.launchOnStartup"),
          submenu: [
             {
                click: () => {

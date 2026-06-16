@@ -119,8 +119,7 @@ plugins: [
           name: APP_INFO.github.repo,
         },
 
-        authToken: APP_INFO.github.token,
-
+        release:false,
         prerelease: false,
         draft: true,
       },

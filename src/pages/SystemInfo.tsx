@@ -4,12 +4,13 @@ import Layout from "@/components/layout/Layout";
 interface SystemInfo {
    platform: {
       name: string;
-      release: string;
-      version: string;
-      arch: string;
-      hostname: string;
-      machine: string;
-      type: string;
+      release?: string;
+      version?: string;
+      arch?: string;
+      hostname?: string;
+      machine?: string;
+      type?: string;
+      endianness?: string;
    };
    cpu: {
       model: string;
@@ -21,10 +22,10 @@ interface SystemInfo {
          speed: number;
          times: {
             user: number;
-            nice: number;
+            nice?: number;
             sys: number;
             idle: number;
-            irq: number;
+            irq?: number;
          };
       }>;
    };
@@ -38,17 +39,7 @@ interface SystemInfo {
       usedGB: string;
    };
    network: {
-      interfaces: Record<
-         string,
-         Array<{
-            address: string;
-            netmask: string;
-            family: string;
-            mac: string;
-            internal: boolean;
-            cidr: string;
-         }>
-      >;
+      interfaces: Record<string, any[]>;
    };
    uptime: {
       seconds: number;
@@ -57,21 +48,35 @@ interface SystemInfo {
       formatted: string;
    };
    user: {
-      username: string;
-      homedir: string;
-      shell: string;
+      username?: string;
+      homedir?: string;
+      shell?: string;
    };
    paths: {
-      homedir: string;
-      tmpdir: string;
-      endianness: string;
+      homedir?: string;
+      tmpdir?: string;
+      endianness?: string;
    };
    loadavg: number[];
-   constants: {
-      EOL: string;
-      signals: Record<string, number>;
-      errno: Record<string, number>;
-   };
+   constants?: any;
+}
+
+function formatUptime(seconds: number): string {
+   const days = Math.floor(seconds / 86400);
+   const hours = Math.floor((seconds % 86400) / 3600);
+   const minutes = Math.floor((seconds % 3600) / 60);
+   const secs = Math.floor(seconds % 60);
+
+   const parts: string[] = [];
+
+   if (days > 0) parts.push(`${days}d`);
+   if (hours > 0) parts.push(`${hours}h`);
+   if (minutes > 0) parts.push(`${minutes}m`);
+   if (secs > 0 || parts.length === 0) {
+      parts.push(`${secs}s`);
+   }
+
+   return parts.join(" ");
 }
 
 export default function SystemInfo() {
@@ -85,8 +90,71 @@ export default function SystemInfo() {
             if (!window.systemAPI) {
                throw new Error("systemAPI not available");
             }
-            const info = (await window.systemAPI.getInfo()) as unknown as SystemInfo;
-            setSystemInfo(info);
+            const raw: any = await (window as any).systemAPI.getInfo();
+
+            // Normalize the IPC payload into the shape this component expects
+            const normalized: SystemInfo = {
+               constants: raw.constants ?? raw.constants ?? {},
+
+               cpu: {
+                  cores: raw.cpu?.cores ?? raw.cpu?.processors?.length ?? 0,
+                  model: raw.cpu?.model ?? raw.cpu?.manufacturer ?? "Unknown",
+                  processors: (raw.cpu?.processors ?? raw.cpu?.processors ?? []).map((p: any, idx: number) => ({
+                     id: p.id ?? idx,
+                     model: p.model ?? p.cpu ?? "",
+                     speed: p.speed ?? 0,
+                     times: p.times ?? p.cpuTimes ?? { idle: 0, sys: 0, user: 0 },
+                  })),
+                  speed: raw.cpu?.speed ?? 0,
+               },
+
+               loadavg: raw.load?.average ?? raw.loadavg ?? [],
+
+               memory: {
+                  free: raw.memory?.free ?? 0,
+                  freeGB: String(raw.memory?.freeGB ?? +((raw.memory?.free ?? 0) / 1024 ** 3).toFixed(2)),
+                  total: raw.memory?.total ?? 0,
+                  totalGB: String(raw.memory?.totalGB ?? +((raw.memory?.total ?? 0) / 1024 ** 3).toFixed(2)),
+                  usagePercent: String(raw.memory?.usagePercent ?? 0),
+                  used: raw.memory?.used ?? (raw.memory?.total ?? 0) - (raw.memory?.free ?? 0),
+                  usedGB: String(raw.memory?.usedGB ?? +((raw.memory?.used ?? 0) / 1024 ** 3).toFixed(2)),
+               },
+
+               network: {
+                  interfaces: raw.network?.interfaces ?? raw.network?.detailedInterfaces ?? {},
+               },
+
+               paths: {
+                  endianness: raw.platform?.endianness ?? raw.platform?.endianness,
+                  homedir: raw.paths?.homedir ?? raw.user?.homedir ?? "",
+                  tmpdir: raw.paths?.tmpdir ?? "",
+               },
+               platform: {
+                  arch: raw.platform?.arch ?? raw.platform?.architecture,
+                  endianness: raw.platform?.endianness,
+                  hostname: raw.platform?.hostname,
+                  machine: raw.platform?.machine,
+                  name: raw.operatingSystem?.distro || raw.platform?.platform || raw.platform?.name || "Unknown",
+                  release: raw.platform?.release ?? raw.operatingSystem?.release,
+                  type: raw.platform?.type,
+                  version: raw.platform?.version ?? raw.operatingSystem?.build,
+               },
+
+               uptime: {
+                  formatted: raw.uptime?.formatted ?? formatUptime(raw.uptime?.seconds ?? raw.uptime ?? 0),
+                  hours: Math.floor((raw.uptime?.seconds ?? raw.uptime ?? 0) / 3600),
+                  minutes: Math.floor(((raw.uptime?.seconds ?? raw.uptime ?? 0) % 3600) / 60),
+                  seconds: raw.uptime?.seconds ?? raw.uptime ?? 0,
+               },
+
+               user: {
+                  homedir: raw.user?.homedir ?? raw.paths?.homedir ?? "",
+                  shell: raw.user?.shell ?? "",
+                  username: raw.user?.username ?? raw.user?.userName ?? "",
+               },
+            };
+
+            setSystemInfo(normalized);
          } catch (err) {
             setError(err instanceof Error ? err.message : "Failed to fetch system info");
          } finally {
@@ -336,11 +404,13 @@ export default function SystemInfo() {
    );
 }
 
-function InfoItem({ label, value }: { label: string; value: string }) {
+function InfoItem({ label, value }: { label: string; value?: string | number }) {
+   const display = value === undefined || value === null ? "N/A" : String(value);
+
    return (
       <div>
          <div className="text-muted-foreground">{label}</div>
-         <div className="font-medium text-foreground break-all">{value}</div>
+         <div className="font-medium text-foreground break-all">{display}</div>
       </div>
    );
 }

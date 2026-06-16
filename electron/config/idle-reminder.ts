@@ -2,27 +2,40 @@ import { powerMonitor } from "electron";
 import { showNotification } from "./notification";
 import { getMainWindow } from "./window-manager";
 
-//import log from "electron-log";
-
 let isIdle = false;
+let lastNotificationAt = 0;
+
+const IDLE_THRESHOLD_SECONDS = 60;
+const NOTIFICATION_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
 
 setInterval(() => {
    const idleSeconds = powerMonitor.getSystemIdleTime();
+   const now = Date.now();
 
-   if (idleSeconds >= 60 && !isIdle) {
-      isIdle = true;
+   if (idleSeconds >= IDLE_THRESHOLD_SECONDS) {
+      if (!isIdle) {
+         isIdle = true;
 
-      //log.info(`User idle for ${idleSeconds} seconds`);
-      showNotification(`You've been idle for ${idleSeconds}. Time to take a break or get back to work! `);
-      getMainWindow()?.webContents.send("user-idle");
-      getMainWindow()?.show();
-      getMainWindow()?.focus();
-   }
+         showNotification(`You've been idle for ${idleSeconds}s. Time to take a break or get back to work!`);
 
-   if (idleSeconds < 60 && isIdle) {
+         lastNotificationAt = now;
+
+         getMainWindow()?.webContents.send("user-idle");
+      }
+
+      // Notify every 5 minutes while still idle
+      if (now - lastNotificationAt >= NOTIFICATION_INTERVAL_MS) {
+         showNotification(`You've been idle for ${Math.floor(idleSeconds / 60)} minute(s).`);
+
+         lastNotificationAt = now;
+
+         getMainWindow()?.show();
+         getMainWindow()?.focus();
+      }
+   } else if (isIdle) {
       isIdle = false;
+      lastNotificationAt = 0;
 
-      //log.info("User active again");
       getMainWindow()?.webContents.send("user-active");
    }
 }, 5000);

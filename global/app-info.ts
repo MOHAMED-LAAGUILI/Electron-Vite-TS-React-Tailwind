@@ -9,7 +9,7 @@ export const APP_INFO = {
    github: {
       owner: packageJson.repository.owner,
       repo: packageJson.repository.repo,
-      token: import.meta.env.VITE_GITHUB_TOKEN,
+      token: import.meta.env.GITHUB_TOKEN,
       // Constructed GitHub URL
       url: packageJson.repository?.url,
    },
