@@ -12,7 +12,7 @@
     "owner": "MOHAMED-LAAGUILI",
     "repo": "Electron-Vite-TS-React-Tailwind",
     "type": "git",
-    "url": "https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind"
+    "url": "https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind.git"
   },
   "scripts": {
     "dev": "vite",
