@@ -1,77 +1,73 @@
 name: Make and Publish to GitHub
 
 on:
-push:
-branches:
-- main
-
-permissions:
-contents: write
-
-jobs:
-check-version:
-runs-on: ubuntu-latest
-
-
-outputs:
-  SHOULD_PUBLISH: ${{ steps.check.outputs.changed }}
-  VERSION: ${{ steps.check.outputs.version }}
-
-steps:
-  - name: Checkout
-    uses: actions/checkout@v4
-
-  - name: Setup Bun
-    uses: oven-sh/setup-bun@v2
-    with:
-      bun-version: latest
-
-  - name: Check if version has changed
-    id: check
-    uses: EndBug/version-check@v2
-
-  - name: Version changed
-    if: steps.check.outputs.changed == 'true'
-    run: |
-      echo "Version change found!"
-      echo "Version: ${{ steps.check.outputs.version }}"
-
-  - name: Version unchanged
-    if: steps.check.outputs.changed == 'false'
-    run: |
-      echo "No version change detected"
-      
-publish:
-needs: check-version
-
-if: needs.check-version.outputs.SHOULD_PUBLISH == 'true'
-
-runs-on: windows-latest
+  push:
+    branches:
+      - main
 
 permissions:
   contents: write
 
-env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
 
-steps:
-  - name: Checkout
-    uses: actions/checkout@v4
+    outputs:
+      SHOULD_PUBLISH: ${{ steps.check.outputs.changed }}
+      VERSION: ${{ steps.check.outputs.version }}
 
-  - name: Setup Node.js
-    uses: actions/setup-node@v4
-    with:
-      node-version: 22
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  - name: Setup Bun
-    uses: oven-sh/setup-bun@v2
-    with:
-      bun-version: latest
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
 
-  - name: Install dependencies
-    run: bun install --frozen-lockfile
+      - name: Check if version has changed
+        id: check
+        uses: EndBug/version-check@v2
 
-  - name: Publish Electron App
-    run: bun run publish
+      - name: Version changed
+        if: steps.check.outputs.changed == 'true'
+        run: echo "Version changed to ${{ steps.check.outputs.version }}"
+
+      - name: Version unchanged
+        if: steps.check.outputs.changed == 'false'
+        run: echo "No version change detected"
+
+  publish:
+    needs: check-version
+
+    if: needs.check-version.outputs.SHOULD_PUBLISH == 'true'
+
+    runs-on: windows-latest
+
+    permissions:
+      contents: write
+
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Publish
+        run: bun run publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
