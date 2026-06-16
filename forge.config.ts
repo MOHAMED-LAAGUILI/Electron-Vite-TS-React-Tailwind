@@ -118,10 +118,9 @@ plugins: [
           owner: APP_INFO.github.owner,
           name: APP_INFO.github.repo,
         },
-
-        release:false,
+        release:true,
         prerelease: false,
-        draft: true,
+        draft: false,
       },
     },
   ],
