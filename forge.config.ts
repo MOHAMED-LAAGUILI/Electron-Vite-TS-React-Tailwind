@@ -115,12 +115,11 @@ plugins: [
       name: "@electron-forge/publisher-github",
       config: {
         repository: {
-          owner: "MOHAMED-LAAGUILI",
-          name: "Electron-Vite-TS-React-Tailwind",
+          owner: APP_INFO.github.owner,
+          name: APP_INFO.github.repo,
         },
-        release:true,
-        prerelease: false,
-        draft: false,
+         prerelease: false,
+        draft: true
       },
     },
   ],
