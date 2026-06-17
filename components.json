@@ -29,6 +29,8 @@
     "@unlumen-ui": "https://ui.unlumen.com/r/{name}.json",
     "@abui": "https://abui.io/r/{name}.json",
     "@kokonutui": "https://kokonutui.com/r/{name}.json",
-    "@smoothui": "https://smoothui.dev/r/{name}.json"
+    "@smoothui": "https://smoothui.dev/r/{name}.json",
+    "@efferd": "https://efferd.com/r/{name}.json",
+    "@flx": "https://ui.flexnative.com/r/{name}.json"
   }
 }

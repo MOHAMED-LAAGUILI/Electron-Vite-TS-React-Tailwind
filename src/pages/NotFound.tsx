@@ -1,26 +1,40 @@
 import { useNavigate } from "react-router-dom";
-import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
-import { DotPattern } from "@/components/ui/dot-pattern";
-import { cn } from "@/lib/utils";
+import { CompassIcon, HomeIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 
 export default function NotFound() {
    const navigate = useNavigate();
 
    return (
-      <div className="flex h-screen w-full flex-col items-center justify-center bg-background p-4 relative">
-         <DotPattern className={cn("[mask-image:radial-gradient(300px_circle_at_center,white,transparent)]")} />
-         <div className="text-center relative z-10">
-            <h1 className="text-9xl font-bold text-muted-foreground">404</h1>
-            <h2 className="mt-4 text-2xl font-semibold">Page Not Found</h2>
-            <p className="mt-2 text-muted-foreground">The page you're looking for doesn't exist or has been moved.</p>
+      <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
+         <Empty>
+            <EmptyHeader>
+               <EmptyTitle className="mask-b-from-20% mask-b-to-80% font-extrabold text-9xl">404</EmptyTitle>
+               <EmptyDescription className="-mt-8 text-nowrap text-foreground/80">
+                  The page you're looking for might have been <br />
+                  moved or doesn't exist.
+               </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+               <div className="flex gap-2">
+                  <Button   onClick={() => navigate("/")}>
+                    
+                        <HomeIcon data-icon="inline-start" />
+                        Go Home
+                     
+                  </Button>
 
-            <InteractiveHoverButton
-               onClick={() => navigate("/")}
-               className="mt-8"
-            >
-               Go Home
-            </InteractiveHoverButton>
-         </div>
+                  <Button
+                     variant="outline"
+                      onClick={() => navigate("/")}
+                  >
+                    
+                        <CompassIcon data-icon="inline-start" /> Explore
+                  </Button>
+               </div>
+            </EmptyContent>
+         </Empty>
       </div>
    );
 }
