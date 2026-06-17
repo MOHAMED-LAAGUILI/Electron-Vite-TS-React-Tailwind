@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "./button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./dialog";
 
@@ -7,8 +7,10 @@ export default function IdleModal() {
    const [idleSeconds, setIdleSeconds] = useState(0);
 
    useEffect(() => {
-      const onIdle = (_: unknown, seconds?: number) => {
-         setIdleSeconds(seconds ?? 60);
+      const ipc = (window as any).ipcRenderer;
+
+      const onIdle = (_ev: unknown, seconds?: number) => {
+         setIdleSeconds(seconds ?? 0);
          setOpen(true);
       };
 
@@ -18,15 +20,25 @@ export default function IdleModal() {
       };
 
       try {
-         window.ipcRenderer.on("user-idle", onIdle);
-         window.ipcRenderer.on("user-active", onActive);
+         if (ipc && typeof ipc.on === "function") {
+            ipc.on("user-idle", onIdle);
+            ipc.on("user-active", onActive);
+         } else {
+            console.warn("ipcRenderer unavailable");
+         }
       } catch (error) {
          console.warn("ipcRenderer unavailable", error);
       }
 
       return () => {
-         window.ipcRenderer.off("user-idle", onIdle);
-         window.ipcRenderer.off("user-active", onActive);
+         try {
+            if (ipc && typeof ipc.off === "function") {
+               ipc.off("user-idle", onIdle);
+               ipc.off("user-active", onActive);
+            }
+         } catch (err) {
+            /* ignore */
+         }
       };
    }, []);
 

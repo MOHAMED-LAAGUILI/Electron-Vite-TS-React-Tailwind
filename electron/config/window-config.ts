@@ -18,8 +18,6 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
    show: false,
    thickFrame: true,
    title: `${APP_INFO.appName}`,
-   /* You can use *titleBarOverlay: true* to use the original Windows controls */
-   // titleBarOverlay: true,
    webPreferences: {
       contextIsolation: true,
       devTools: true,
@@ -31,6 +29,7 @@ export const mainWindowConfig: BrowserWindowConstructorOptions = {
    },
    width: 1100,
 
+   // titleBarOverlay: true,
    //alwaysOnTop: true,
    // autoHideMenuBar: true,
    //transparent: true,

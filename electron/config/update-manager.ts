@@ -1,100 +1,118 @@
-import { dialog } from "electron";
+import { app, dialog } from "electron";
 import log from "electron-log";
-import { autoUpdater } from "electron-updater";
+import { autoUpdater, type ProgressInfo, type UpdateDownloadedEvent } from "electron-updater";
 
-class UpdaterService {
-   private readonly CHECK_INTERVAL = 1000 * 60 * 60; // 1 hour
+const CHECK_INTERVAL_MS = 60 * 60 * 1000; // 1 hour
 
-   public init(): void {
-      this.configure();
-      this.registerEvents();
+let intervalId: NodeJS.Timeout | undefined;
 
-      // Initial check
-      autoUpdater.checkForUpdates();
+const configureUpdater = (): void => {
+   log.transports.file.level = "info";
 
-      // Periodic checks
-      setInterval(() => {
-         autoUpdater.checkForUpdates();
-      }, this.CHECK_INTERVAL);
+   autoUpdater.logger = log;
+   autoUpdater.autoDownload = true;
+   autoUpdater.autoInstallOnAppQuit = true;
+
+   // Enable only when intentionally testing updates locally
+   autoUpdater.forceDevUpdateConfig = !app.isPackaged;
+};
+
+const checkForUpdates = (): void => {
+   void autoUpdater.checkForUpdates();
+};
+
+const formatBytes = (bytes: number): string => {
+   if (bytes <= 0) {
+      return "0 B";
    }
 
-   private configure(): void {
-      log.transports.file.level = "info";
+   const units = ["B", "KB", "MB", "GB", "TB"];
+   const exponent = Math.floor(Math.log(bytes) / Math.log(1024));
 
-      autoUpdater.logger = log;
+   return `${(bytes / 1024 ** exponent).toFixed(2)} ${units[exponent]}`;
+};
 
-      // Automatically download updates when found
-      autoUpdater.autoDownload = true;
+const onCheckingForUpdate = (): void => {
+   log.info("[Updater] Checking for updates...");
+};
 
-      // Install downloaded updates when app quits
-      autoUpdater.autoInstallOnAppQuit = true;
+const onUpdateAvailable = ({ version }: { version: string }): void => {
+   log.info(`[Updater] Update available: ${version}`);
+};
 
-      // Optional: allow prerelease versions
-      // autoUpdater.allowPrerelease = false;
+const onUpdateNotAvailable = ({ version }: { version: string }): void => {
+   log.info(`[Updater] No updates available. Current version: ${version}`);
+};
+
+const onDownloadProgress = (progress: ProgressInfo): void => {
+   log.info(
+      `[Updater] Download progress: ${progress.percent.toFixed(2)}% (${formatBytes(progress.transferred)} / ${formatBytes(progress.total)})`
+   );
+};
+
+const onUpdateDownloaded = async ({ version }: UpdateDownloadedEvent): Promise<void> => {
+   log.info(`[Updater] Update downloaded: ${version}`);
+
+   const { response } = await dialog.showMessageBox({
+      buttons: ["Restart Now", "Later"],
+      cancelId: 1,
+      defaultId: 0,
+      detail: "The application must restart to complete the update.",
+      message: `Version ${version} has been downloaded.`,
+      noLink: true,
+      title: "Update Ready",
+      type: "info",
+   });
+
+   if (response !== 0) {
+      return;
    }
 
-   private registerEvents(): void {
-      autoUpdater.on("checking-for-update", () => {
-         log.info("[Updater] Checking for updates...");
-      });
+   log.info("[Updater] Installing update...");
+   autoUpdater.quitAndInstall(false, true);
+};
 
-      autoUpdater.on("update-available", info => {
-         log.info(`[Updater] Update available: ${info.version}`);
-      });
+const onError = (error: Error): void => {
+   log.error("[Updater] Update error", error);
+};
 
-      autoUpdater.on("update-not-available", info => {
-         log.info(`[Updater] No updates available. Current version: ${info.version}`);
-      });
+const registerEvents = (): void => {
+   autoUpdater.on("checking-for-update", onCheckingForUpdate);
+   autoUpdater.on("update-available", onUpdateAvailable);
+   autoUpdater.on("update-not-available", onUpdateNotAvailable);
+   autoUpdater.on("download-progress", onDownloadProgress);
+   autoUpdater.on("update-downloaded", onUpdateDownloaded);
+   autoUpdater.on("error", onError);
+};
 
-      autoUpdater.on("download-progress", progress => {
-         log.info(
-            `[Updater] Download progress: ${progress.percent.toFixed(2)}% (${this.formatBytes(progress.transferred)} / ${this.formatBytes(
-               progress.total
-            )})`
-         );
-      });
+const unregisterEvents = (): void => {
+   autoUpdater.off("checking-for-update", onCheckingForUpdate);
+   autoUpdater.off("update-available", onUpdateAvailable);
+   autoUpdater.off("update-not-available", onUpdateNotAvailable);
+   autoUpdater.off("download-progress", onDownloadProgress);
+   autoUpdater.off("update-downloaded", onUpdateDownloaded);
+   autoUpdater.off("error", onError);
+};
 
-      autoUpdater.on("update-downloaded", async info => {
-         log.info(`[Updater] Update downloaded: ${info.version}`);
-
-         const result = await dialog.showMessageBox({
-            buttons: ["Restart Now", "Later"],
-            cancelId: 1,
-            defaultId: 0,
-            detail: "The application needs to restart to complete the update.",
-            message: `Version ${info.version} has been downloaded.`,
-            noLink: true,
-            title: "Update Ready",
-            type: "info",
-         });
-
-         if (result.response === 0) {
-            log.info("[Updater] Installing update...");
-
-            autoUpdater.quitAndInstall(
-               false, // isSilent
-               true // isForceRunAfter
-            );
-         }
-      });
-
-      autoUpdater.on("error", error => {
-         log.error("[Updater] Error:", error);
-      });
+export const initUpdater = (): void => {
+   if (!app.isPackaged) {
+      log.info("[Updater] Development mode - skipping update checks");
+      return;
    }
 
-   private formatBytes(bytes: number): string {
-      if (bytes === 0) {
-         return "0 B";
-      }
+   configureUpdater();
+   registerEvents();
 
-      const k = 1024;
-      const sizes = ["B", "KB", "MB", "GB"];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
+   checkForUpdates();
 
-      return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
+   intervalId = setInterval(checkForUpdates, CHECK_INTERVAL_MS);
+};
+
+export const destroyUpdater = (): void => {
+   if (intervalId) {
+      clearInterval(intervalId);
+      intervalId = undefined;
    }
-}
 
-export const updaterService = new UpdaterService();
-export default updaterService;
+   unregisterEvents();
+};

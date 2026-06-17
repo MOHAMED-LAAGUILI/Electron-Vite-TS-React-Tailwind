@@ -1,15 +1,14 @@
 import "./polyfills";
-import "./config/idle-reminder";
-import "./config/TEST";
 
+import { optimizer } from "@electron-toolkit/utils";
 import { app, BrowserWindow } from "electron";
 import log from "electron-log";
 import { APP_INFO } from "../global/app-info";
-import { Logger } from "./config/logger";
+import { IdleReminder } from "./config/idle-reminder";
 import { createApplicationMenu } from "./config/menu-manager";
 import { showNotification } from "./config/notification";
 import { createTrayShortcut } from "./config/tray-shortcut";
-import updaterService from "./config/update-manager";
+import { initUpdater } from "./config/update-manager";
 import { closeMainWindow, createWindow } from "./config/window-manager";
 import { registerAuthIpcHandlers } from "./ipc/auth-ipc";
 import { registerLanguageIpcHandlers } from "./ipc/lang-ipc";
@@ -42,7 +41,6 @@ process.on("uncaughtException", err => {
 });
 
 app.whenReady().then(() => {
-
    //IPC handlers
    registerTodoIpcHandlers();
    registerAuthIpcHandlers();
@@ -52,19 +50,23 @@ app.whenReady().then(() => {
    registerLanguageIpcHandlers();
    registerScreenShotIpcHandlers();
 
+   optimizer.registerFramelessWindowIpc();
+
    // main processes
    createWindow();
    createApplicationMenu();
    createTrayShortcut();
+   IdleReminder();
+   initUpdater();
 
-   // logs
+   /*
+   //logs
    Logger({
       appName: `${APP_INFO.appName}`,
       version: `v ${APP_INFO.version}.`,
    });
+   */
 
    // notification
    showNotification("App is ready & running!");
-
-   updaterService.init();
 });
