@@ -71,4 +71,8 @@ interface Window {
       captureScreen: () => Promise<string | null>;
       saveScreenshot: (file: string) => Promise<void>;
    };
+
+   activityBarAPI?: {
+      close: () => void;
+   };
 }

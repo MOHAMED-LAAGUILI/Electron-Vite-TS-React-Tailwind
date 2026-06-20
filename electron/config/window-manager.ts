@@ -1,4 +1,5 @@
 import { BrowserWindow } from "electron";
+import { closeActivityBarWindow } from "./activity-bar-window";
 import { RENDERER_DIST, VITE_DEV_SERVER_URL } from "./env-config";
 import { mainWindowConfig } from "./window-config";
 
@@ -7,8 +8,9 @@ let win: BrowserWindow | null = null;
 export function createWindow() {
    win = new BrowserWindow(mainWindowConfig);
 
-   // When the main window is closed, ensure the activity window is also closed
+   // When the main window is closed, ensure the activity bar window is also closed
    win.on("closed", () => {
+      closeActivityBarWindow();
       win = null;
    });
 

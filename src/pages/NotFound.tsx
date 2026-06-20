@@ -1,5 +1,5 @@
-import { useNavigate } from "react-router-dom";
 import { CompassIcon, HomeIcon } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 
@@ -18,19 +18,16 @@ export default function NotFound() {
             </EmptyHeader>
             <EmptyContent>
                <div className="flex gap-2">
-                  <Button   onClick={() => navigate("/")}>
-                    
-                        <HomeIcon data-icon="inline-start" />
-                        Go Home
-                     
+                  <Button onClick={() => navigate("/")}>
+                     <HomeIcon data-icon="inline-start" />
+                     Go Home
                   </Button>
 
                   <Button
                      variant="outline"
-                      onClick={() => navigate("/")}
+                     onClick={() => navigate("/")}
                   >
-                    
-                        <CompassIcon data-icon="inline-start" /> Explore
+                     <CompassIcon data-icon="inline-start" /> Explore
                   </Button>
                </div>
             </EmptyContent>

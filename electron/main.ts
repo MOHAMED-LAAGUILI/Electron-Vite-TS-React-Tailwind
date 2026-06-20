@@ -4,12 +4,14 @@ import { optimizer } from "@electron-toolkit/utils";
 import { app, BrowserWindow } from "electron";
 import log from "electron-log";
 import { APP_INFO } from "../global/app-info";
+import { createActivityBarWindow } from "./config/activity-bar-window";
 import { IdleReminder } from "./config/idle-reminder";
 import { createApplicationMenu } from "./config/menu-manager";
 import { showNotification } from "./config/notification";
 import { createTrayShortcut } from "./config/tray-shortcut";
 import { initUpdater } from "./config/update-manager";
 import { closeMainWindow, createWindow } from "./config/window-manager";
+import { registerActivityBarIpcHandlers } from "./ipc/activity-bar-ipc";
 import { registerAuthIpcHandlers } from "./ipc/auth-ipc";
 import { registerLanguageIpcHandlers } from "./ipc/lang-ipc";
 import { registerNetworkIpcHandlers } from "./ipc/network-ipc";
@@ -42,6 +44,7 @@ process.on("uncaughtException", err => {
 
 app.whenReady().then(() => {
    //IPC handlers
+   registerActivityBarIpcHandlers();
    registerTodoIpcHandlers();
    registerAuthIpcHandlers();
    registerThemeIpcHandlers();
@@ -54,6 +57,7 @@ app.whenReady().then(() => {
 
    // main processes
    createWindow();
+   createActivityBarWindow();
    createApplicationMenu();
    createTrayShortcut();
    IdleReminder();
