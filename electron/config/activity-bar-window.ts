@@ -1,6 +1,6 @@
-import { BrowserWindow, screen } from "electron";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { BrowserWindow, screen } from "electron";
 import { RENDERER_DIST, VITE_DEV_SERVER_URL } from "./env-config";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

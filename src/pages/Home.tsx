@@ -55,93 +55,100 @@ export default function Home() {
       return () => clearInterval(interval);
    }, []);
 
-   // cleanup object URL on unmount
-   useEffect(() => {
-      return () => {
-         if (screenshotPreviewUrl) URL.revokeObjectURL(screenshotPreviewUrl);
-      };
-   }, [screenshotPreviewUrl]);
-
-   const takeScreenshot = async () => {
+async function dataUrlToObjectUrl(dataUrl: string): Promise<string> {
+   try {
+      const res = await fetch(dataUrl);
+      if (!res.ok) throw new Error("fetch failed");
+      const blob = await res.blob();
+      return URL.createObjectURL(blob);
+   } catch {
+      // fetch on data: URLs can fail in some Electron sandbox configs
+      return dataUrl;
+   }
+}
+ 
+/** Safely revoke a blob: URL without throwing. */
+function safeRevoke(url: string | null) {
+   if (url?.startsWith("blob:")) {
       try {
-         // @ts-expect-error
-         const dataUrl: string | null = await window.ipcRenderer?.invoke("SCREENSHOT");
-         if (!dataUrl) {
-            toast.error("No screenshot returned");
-            return;
-         }
-
-         // keep full data URL for saving
-         setScreenshotDataUrl(dataUrl);
-
-         // create a Blob URL for preview to avoid huge data-URL rendering issues
-         // use fetch on the data URL to safely obtain a Blob (handles large payloads)
-         let objectUrl: string | null = null;
-         try {
-            const blob = await (await fetch(dataUrl)).blob();
-            objectUrl = URL.createObjectURL(blob);
-         } catch (_e) {
-            // fallback: some environments may not allow fetch on data: URLs
-            objectUrl = dataUrl;
-         }
-
-         // revoke previous preview URL when it was an object URL
-         setScreenshotPreviewUrl(prev => {
-            if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
-
-            return objectUrl;
-         });
-      } catch (err) {
-         console.error(err);
-         toast.error("Screenshot failed");
+         URL.revokeObjectURL(url);
+      } catch {
+         // ignore
       }
-   };
-
-   const saveScreenshot = async () => {
-      if (!screenshotDataUrl) return;
-      try {
-         // @ts-expect-error
-         const savedPath: string | null = await window.ipcRenderer?.invoke("save-screenshot", screenshotDataUrl);
-         if (savedPath) toast.success(`Saved: ${savedPath}`);
-      } catch (err) {
-         console.error(err);
-         toast.error("Save failed");
+   }
+}
+ 
+// ─── Handlers ───────────────────────────────────────────────────────────────
+ 
+const takeScreenshot = async () => {
+   try {
+      // @ts-expect-error – ipcRenderer is injected by the preload
+      const dataUrl: string | null = await window.ipcRenderer?.invoke("SCREENSHOT");
+ 
+      if (!dataUrl || !dataUrl.startsWith("data:image/")) {
+         toast.error("No screenshot returned");
+         return;
       }
-   };
-
-   const selectImage = async () => {
-      try {
-         // @ts-expect-error
-         const dataUrl: string | null = await window.screenShotAPI?.getImage();
-         if (!dataUrl) {
-            toast.error("No image selected");
-            return;
-         }
-
-         setScreenshotDataUrl(dataUrl);
-
-         // try to convert data URL to a Blob for preview; fallback to using the data URL directly
-         let objectUrl: string | null = null;
-         try {
-            const blob = await (await fetch(dataUrl)).blob();
-            objectUrl = URL.createObjectURL(blob);
-         } catch (_e) {
-            objectUrl = dataUrl;
-         }
-
-         setScreenshotPreviewUrl(prev => {
-            try {
-               if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev);
-            } catch (_err) {
-               // ignore
-            }
-            return objectUrl;
-         });
-      } catch (err) {
-         console.error(err);
-         toast.error("Select image failed");
+ 
+      // Store the full data-URL for saving (never revoked)
+      setScreenshotDataUrl(dataUrl);
+ 
+      // Build a blob: URL for the <img> preview
+      const objectUrl = await dataUrlToObjectUrl(dataUrl);
+ 
+      setScreenshotPreviewUrl(prev => {
+         safeRevoke(prev);
+         return objectUrl;
+      });
+   } catch (err) {
+      console.error("takeScreenshot error:", err);
+      toast.error("Screenshot failed");
+   }
+};
+ 
+const saveScreenshot = async () => {
+   if (!screenshotDataUrl) return;
+   try {
+      // @ts-expect-error
+      const savedPath: string | null = await window.ipcRenderer?.invoke(
+         "save-screenshot",
+         screenshotDataUrl,
+      );
+      if (savedPath) toast.success(`Saved: ${savedPath}`);
+   } catch (err) {
+      console.error("saveScreenshot error:", err);
+      toast.error("Save failed");
+   }
+};
+ 
+const selectImage = async () => {
+   try {
+      // @ts-expect-error
+      const dataUrl: string | null = await window.screenShotAPI?.getImage();
+ 
+      if (!dataUrl || !dataUrl.startsWith("data:image/")) {
+         toast.error("No image selected");
+         return;
       }
-   };
+ 
+      setScreenshotDataUrl(dataUrl);
+ 
+      const objectUrl = await dataUrlToObjectUrl(dataUrl);
+ 
+      setScreenshotPreviewUrl(prev => {
+         safeRevoke(prev);
+         return objectUrl;
+      });
+   } catch (err) {
+      console.error("selectImage error:", err);
+      toast.error("Select image failed");
+   }
+};
+ 
+useEffect(() => {
+   return () => safeRevoke(screenshotPreviewUrl);
+ }, [screenshotPreviewUrl]);
+
 
    return (
       <Layout>
@@ -267,35 +274,41 @@ export default function Home() {
                </div>
             </div>
 
-            <div className="space-y-4 p-6 rounded-xl border border-border/50 bg-card">
-               <h3 className="text-lg font-semibold">Screenshot</h3>
-               <div className="flex items-center gap-2">
-                  <Button onClick={takeScreenshot}>Take Screenshot</Button>
-                  <Button
-                     variant="outline"
-                     onClick={selectImage}
-                     style={{ marginLeft: 8 }}
-                  >
-                     Select Image
-                  </Button>
-                  <Button
-                     variant="outline"
-                     onClick={saveScreenshot}
-                     disabled={!screenshotDataUrl}
-                  >
-                     Save Screenshot
-                  </Button>
-               </div>
-               {screenshotPreviewUrl && (
-                  <div className="mt-3">
-                     <img
-                        src={screenshotPreviewUrl}
-                        alt="screenshot"
-                        style={{ borderRadius: 6, maxWidth: "100%" }}
-                     />
-                  </div>
-               )}
-            </div>
+         
+<div className="space-y-4 p-6 rounded-xl border border-border/50 bg-card">
+   <h3 className="text-lg font-semibold">Screenshot</h3>
+ 
+   <div className="flex flex-wrap items-center gap-2">
+      <Button onClick={takeScreenshot}>Take Screenshot</Button>
+      <Button variant="outline" onClick={selectImage}>
+         Select Image
+      </Button>
+      <Button
+         variant="outline"
+         onClick={saveScreenshot}
+         disabled={!screenshotDataUrl}
+      >
+         Save Screenshot
+      </Button>
+   </div>
+ 
+   {screenshotPreviewUrl && (
+      <div className="mt-3 overflow-hidden rounded-md border border-border/40">
+         <img
+            src={screenshotPreviewUrl}
+            alt="Screenshot preview"
+            className="w-full object-contain"
+            // ✅ inline onError fallback: if blob: fails, try the raw data-URL
+            onError={e => {
+               const img = e.currentTarget;
+               if (screenshotDataUrl && img.src !== screenshotDataUrl) {
+                  img.src = screenshotDataUrl;
+               }
+            }}
+         />
+      </div>
+   )}
+</div>
          </div>
       </Layout>
    );
