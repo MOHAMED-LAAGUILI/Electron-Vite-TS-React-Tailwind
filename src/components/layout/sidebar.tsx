@@ -261,7 +261,7 @@ function NavSection({ label, ...list }: NavListProps & { label: string }) {
                <ChevronDown
                   aria-hidden
                   className={cn(
-                     "size-3.5 shrink-0 transition-transform duration-300 ease-goo",
+                     "size-3.5 shrink-0 transition-transform duration-300 ease-soft",
                      list.collapsed && "mx-px",
                      !open && "-rotate-90"
                   )}

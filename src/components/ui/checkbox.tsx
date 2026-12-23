@@ -8,14 +8,14 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
       <CheckboxPrimitive.Root
          data-slot="checkbox"
          className={cn(
-            "peer relative flex size-5 shrink-0 items-center justify-center rounded-full border border-muted-foreground/80 transition duration-300 ease-goo hover:scale-110 active:scale-90 outline-none group-has-disabled/field:opacity-50 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary",
+            "peer relative flex size-5 shrink-0 items-center justify-center rounded-full border border-muted-foreground/80 transition duration-150 ease-soft hover:border-foreground active:scale-95 outline-none group-has-disabled/field:opacity-50 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary",
             className
          )}
          {...props}
       >
          <CheckboxPrimitive.Indicator
             data-slot="checkbox-indicator"
-            className="grid place-content-center text-current data-checked:animate-in data-checked:zoom-in-0 data-checked:duration-300 data-checked:ease-goo [&>svg]:size-3.5"
+            className="grid place-content-center text-current data-checked:animate-in data-checked:zoom-in-50 data-checked:fade-in-0 data-checked:duration-200 data-checked:ease-soft [&>svg]:size-3.5"
          >
             <CheckIcon />
          </CheckboxPrimitive.Indicator>

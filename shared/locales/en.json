@@ -35,15 +35,6 @@
   "chat": {
     "answering": "Writing an answer…",
     "autoModel": "Automatic",
-    "connection": {
-      "hint": "Start FreeLLMAPI and paste its API key here. The key is stored encrypted on this computer.",
-      "invalidUrl": "Use an https address, or http on this computer.",
-      "key": "API key",
-      "keySaved": "Saved. Enter a new key to replace it.",
-      "saved": "Connection saved",
-      "title": "Connect to FreeLLMAPI",
-      "url": "Server address"
-    },
     "copied": "Copied",
     "copy": "Copy",
     "delete": "Delete",
@@ -51,20 +42,52 @@
     "deleteTitle": "Delete this chat?",
     "disclaimer": "AI can make mistakes. Please check important answers.",
     "failure": {
-      "busy": "The models are busy or their free limit is used up. Try again in a moment.",
-      "other": "The answer failed. Try again or choose another model.",
-      "unauthorized": "The API key is missing or was refused. Check it in the settings, under Chat.",
-      "unreachable": "FreeLLMAPI did not answer. Check that it is running and that the address in the settings is right."
+      "busy": "The provider is busy or its free limit is used up. Try again in a moment, or choose another model.",
+      "noModels": "No model for chatting was found. In Ollama, download one first, for example with “ollama pull llama3.2”.",
+      "other": "The provider reported an error. Try again or choose another model.",
+      "unauthorized": "The API key is missing or was refused. You can change it in the settings, under Chat.",
+      "unreachable": "The provider did not answer. Check that it is running and that the address is right."
     },
     "greeting": "How can I help you, {{name}}?",
+    "loadingModels": "Loading models…",
     "model": "Model",
+    "noModels": "No models available",
     "options": "Options for “{{title}}”",
     "placeholder": "Write a message…",
+    "provider": {
+      "connect": "Connect",
+      "connectNamed": "Connect {{name}}",
+      "connected": "Connected",
+      "custom": "Other server",
+      "description": "Choose at least one. Each has free models, and you can add more later in the settings.",
+      "disconnect": "Disconnect",
+      "edit": "Edit",
+      "editNamed": "Edit {{name}}",
+      "getKey": "Get a free key",
+      "hint": {
+        "cerebras": "Very fast open models.",
+        "custom": "Any server that offers the API of OpenAI.",
+        "freellmapi": "Many free providers behind one key, on this computer.",
+        "gemini": "Google's Gemini models.",
+        "groq": "Fast answers from open models.",
+        "mistral": "Models from Mistral, made in Europe.",
+        "ollama": "Models that run on this computer. Free, private and without a key.",
+        "openrouter": "Free models from many makers. Paid ones are hidden."
+      },
+      "invalidUrl": "Use an https address, or http on this computer.",
+      "key": "API key",
+      "keySaved": "Saved. Enter a new key to replace it.",
+      "optionalKey": "API key (optional)",
+      "title": "Connect a provider",
+      "url": "Server address",
+      "website": "Open the website"
+    },
     "recents": "Recents",
     "rename": "Rename",
     "retry": "Try again",
     "send": "Send",
-    "stop": "Stop"
+    "stop": "Stop",
+    "thinking": "Thinking…"
   },
   "color": {
     "blue": "Blue",

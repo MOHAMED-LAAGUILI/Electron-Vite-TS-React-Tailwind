@@ -27,7 +27,7 @@ export function Composer({ onSend, onStop, streaming = false }: ComposerProps) {
 
    return (
       <form
-         className="rounded-2xl panel p-2.5 shadow-md transition-colors focus-within:border-ring/60"
+         className="rounded-2xl panel p-2.5 shadow-md transition duration-200 ease-soft focus-within:shadow-lg focus-within:border-ring/60"
          onSubmit={event => {
             event.preventDefault();
             void send();
@@ -56,6 +56,7 @@ export function Composer({ onSend, onStop, streaming = false }: ComposerProps) {
                <Button
                   key="stop"
                   size="icon-lg"
+                  className="animate-in fade-in-0 zoom-in-75"
                   aria-label={t("chat.stop")}
                   title={t("chat.stop")}
                   onClick={onStop}
@@ -70,6 +71,7 @@ export function Composer({ onSend, onStop, streaming = false }: ComposerProps) {
                   key="send"
                   type="submit"
                   size="icon-lg"
+                  className="animate-in fade-in-0 zoom-in-75"
                   aria-label={t("chat.send")}
                   title={t("chat.send")}
                   disabled={!canSend}

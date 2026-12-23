@@ -1,13 +1,14 @@
-import { Sparkle } from "lucide-react";
-import { useLayoutEffect, useRef } from "react";
+import { useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { useUser } from "@/app/session";
 import { Composer } from "@/components/chat/composer";
-import { ConnectionForm } from "@/components/chat/connection-form";
 import { Answer, RetryButton, UserMessage } from "@/components/chat/message";
-import { useChat, useChatConnection, useChats } from "@/hooks/use-chat";
+import { ProviderButton } from "@/components/chat/provider-button";
+import { Spark } from "@/components/chat/spark";
+import { useChat, useChatProviders, useChats } from "@/hooks/use-chat";
 import { attempt } from "@/lib/attempt";
+import { PROVIDER_IDS, PROVIDERS } from "../../shared/chat";
 
 /** This close to the end, the page keeps following the answer. */
 const FOLLOW_DISTANCE_PX = 60;
@@ -28,8 +29,8 @@ function NewChat() {
    const { t } = useTranslation();
    const navigate = useNavigate();
    const user = useUser();
-   const connection = useChatConnection();
-   if (!connection) return null;
+   const providers = useChatProviders();
+   if (!providers) return null;
 
    const send = (content: string) =>
       attempt(async () => {
@@ -38,23 +39,41 @@ function NewChat() {
       });
 
    return (
-      <div className="flex min-h-full animate-page-in flex-col justify-center px-8 pt-8 pb-28">
+      <div className="flex min-h-full animate-page-in flex-col justify-center px-8 py-10">
          <div className="mx-auto w-full max-w-2xl">
             <h1 className="mb-8 flex items-center justify-center gap-3 text-center font-heading text-3xl tracking-tight">
-               <Sparkle
-                  aria-hidden
-                  className="size-7 shrink-0 fill-primary text-primary"
-               />
+               <Spark className="size-8" />
                {t("chat.greeting", { name: user.name.split(" ")[0] })}
             </h1>
-            {connection.hasKey ? (
+            {providers.connected.length > 0 ? (
                <Composer onSend={send} />
             ) : (
-               <div className="mx-auto max-w-md rounded-2xl panel p-6">
-                  <h2 className="font-semibold">{t("chat.connection.title")}</h2>
-                  <p className="mt-1 mb-5 text-sm text-muted-foreground">{t("chat.connection.hint")}</p>
-                  <ConnectionForm />
-               </div>
+               <section
+                  aria-labelledby="connect"
+                  className="rounded-2xl panel px-6 pt-6 pb-2 text-sm"
+               >
+                  <h2
+                     id="connect"
+                     className="text-base font-semibold"
+                  >
+                     {t("chat.provider.title")}
+                  </h2>
+                  <p className="mt-1 mb-3 text-muted-foreground">{t("chat.provider.description")}</p>
+                  <ul className="divide-y">
+                     {PROVIDER_IDS.map(id => (
+                        <li
+                           key={id}
+                           className="flex items-center justify-between gap-6 py-3"
+                        >
+                           <div>
+                              <p>{PROVIDERS[id].name ?? t("chat.provider.custom")}</p>
+                              <p className="text-xs text-muted-foreground">{t(`chat.provider.hint.${id}`)}</p>
+                           </div>
+                           <ProviderButton id={id} />
+                        </li>
+                     ))}
+                  </ul>
+               </section>
             )}
          </div>
       </div>
@@ -69,10 +88,13 @@ function Conversation({ id }: { id: string }) {
    const following = useRef(true);
    const messages = chat?.messages;
 
-   // biome-ignore lint/correctness/useExhaustiveDependencies: runs for every new piece of the answer
-   useLayoutEffect(() => {
-      if (following.current && scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
-   }, [messages]);
+   const followContent = useCallback((content: HTMLDivElement) => {
+      const observer = new ResizeObserver(() => {
+         if (following.current && scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
+      });
+      observer.observe(content);
+      return () => observer.disconnect();
+   }, []);
 
    if (chat === null)
       return (
@@ -96,7 +118,10 @@ function Conversation({ id }: { id: string }) {
                following.current = scrollHeight - scrollTop - clientHeight < FOLLOW_DISTANCE_PX;
             }}
          >
-            <div className="mx-auto max-w-2xl space-y-7 pt-4 pb-10">
+            <div
+               ref={followContent}
+               className="mx-auto max-w-2xl space-y-7 pt-4 pb-10"
+            >
                {messages.map(message =>
                   message.role === "user" ? (
                      <UserMessage
@@ -115,7 +140,7 @@ function Conversation({ id }: { id: string }) {
                {last?.role === "user" && !chat.streaming && <RetryButton onRetry={retry} />}
             </div>
          </div>
-         <div className="shrink-0 px-8 pb-3">
+         <div className="shrink-0 animate-page-in px-8 pb-3">
             <div className="mx-auto max-w-2xl">
                <Composer
                   streaming={chat.streaming}

@@ -1,16 +1,25 @@
 import { vi } from "vitest";
-import { DEFAULT_CHAT_URL } from "../../shared/chat";
-import type { AppApi, Chat, ChatConnection, ChatSummary, TimerState, UpdateState } from "../../shared/ipc";
-import type { Settings, Todo } from "../../shared/schemas";
+import { PROVIDERS } from "../../shared/chat";
+import type { AppApi, Chat, ChatProviders, ChatSummary, TimerState, UpdateState } from "../../shared/ipc";
+import type { ConnectInput, Settings, Todo } from "../../shared/schemas";
 
 /** An in-memory window.api that behaves like the main process, including its change events. */
-export function installFakeApi(initial: { chats?: Chat[]; hasKey?: boolean; todos?: Todo[]; update?: UpdateState } = {}) {
+export function installFakeApi(initial: { chats?: Chat[]; connected?: boolean; todos?: Todo[]; update?: UpdateState } = {}) {
    let chats = initial.chats ?? [];
-   let connection: ChatConnection = { hasKey: initial.hasKey ?? true, model: "auto", url: DEFAULT_CHAT_URL };
+   let providers: ChatProviders = { connected: [], selected: null };
+   if (initial.connected ?? true)
+      providers = {
+         connected: [{ hasKey: true, id: "freellmapi", url: PROVIDERS.freellmapi.url }],
+         selected: { model: "auto", provider: "freellmapi" },
+      };
    const titles = new Map<string, string>();
    const chatListeners = new Set<(chat: Chat) => void>();
    const chatListListeners = new Set<(chats: ChatSummary[]) => void>();
-   const connectionListeners = new Set<(connection: ChatConnection) => void>();
+   const providerListeners = new Set<(providers: ChatProviders) => void>();
+   const setProviders = (next: ChatProviders) => {
+      providers = next;
+      for (const listener of providerListeners) listener(providers);
+   };
    const listChats = () => chats.map(({ id }) => ({ id, title: titles.get(id) ?? `Chat ${id}`, updatedAt: "" }));
    const setChats = (next: Chat[]) => {
       chats = next;
@@ -58,11 +67,19 @@ export function installFakeApi(initial: { chats?: Chat[]; hasKey?: boolean; todo
       auth: { getUser: vi.fn(async () => null), login: vi.fn(async user => user), logout: vi.fn(async () => undefined) },
       chat: {
          get: vi.fn(async id => chats.find(chat => chat.id === id) ?? null),
-         getConnection: async () => connection,
+         connect: vi.fn(async ({ key, provider, url = PROVIDERS[provider].url }: ConnectInput) => {
+            const connected = [...providers.connected.filter(({ id }) => id !== provider), { hasKey: !!key, id: provider, url }];
+            setProviders({ connected, selected: { model: "model-a", provider } });
+            return null;
+         }),
+         disconnect: vi.fn(async provider =>
+            setProviders({ connected: providers.connected.filter(({ id }) => id !== provider), selected: null })
+         ),
+         getProviders: async () => providers,
          list: async () => listChats(),
-         listModels: vi.fn(async () => ["auto", "model-a"]),
+         listModels: vi.fn(async () => providers.connected.map(({ id }) => ({ models: ["auto", "model-a"], provider: id }))),
          onChange: subscribeTo(chatListeners),
-         onConnectionChange: subscribeTo(connectionListeners),
+         onProvidersChange: subscribeTo(providerListeners),
          onListChange: subscribeTo(chatListListeners),
          remove: vi.fn(async id => setChats(chats.filter(chat => chat.id !== id))),
          rename: vi.fn(async (id, title) => {
@@ -76,10 +93,7 @@ export function installFakeApi(initial: { chats?: Chat[]; hasKey?: boolean; todo
             return chatId;
          }),
          stop: vi.fn(async () => undefined),
-         updateConnection: vi.fn(async ({ key, ...patch }) => {
-            connection = { ...connection, ...patch, hasKey: connection.hasKey || !!key };
-            for (const listener of connectionListeners) listener(connection);
-         }),
+         selectModel: vi.fn(async selected => setProviders({ ...providers, selected })),
       },
       idle: { onChange: () => () => undefined },
       image: { capture: vi.fn(), pick: vi.fn(async () => null), save: vi.fn(async () => null) },

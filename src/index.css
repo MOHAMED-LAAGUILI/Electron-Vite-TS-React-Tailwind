@@ -88,16 +88,62 @@
   --primary: #6b6a65;
 }
 
-/* A spring that overshoots a little and settles. */
+/* Motion after the look of Claude: short, small, and slowing down gently without a bounce. */
 @theme {
-  --ease-goo: linear(0, 0.32 11%, 0.8 24%, 1.04 36%, 1.07 44%, 1.02 60%, 0.995 74%, 1);
-  --animate-page-in: page-in 0.5s var(--ease-goo);
+  --ease-soft: cubic-bezier(0.165, 0.85, 0.45, 1);
+  --animate-page-in: page-in 0.35s var(--ease-soft);
+  --animate-spark: spark 2.4s ease-in-out infinite;
+  --animate-spark-in: spark-in 0.7s var(--ease-soft);
+  --animate-word-in: word-in 0.7s var(--ease-soft);
 
   @keyframes page-in {
     from {
-      transform: translateY(1rem) scale(0.98);
+      transform: translateY(0.5rem);
+      opacity: 0;
     }
   }
+  @keyframes spark {
+    25% {
+      transform: rotate(45deg) scale(0.7);
+    }
+    50% {
+      transform: rotate(90deg) scale(1.08);
+    }
+    75% {
+      transform: rotate(135deg) scale(0.7);
+    }
+    100% {
+      transform: rotate(180deg) scale(1);
+    }
+  }
+  @keyframes spark-in {
+    from {
+      transform: rotate(-90deg) scale(0.4);
+      opacity: 0;
+    }
+  }
+  @keyframes word-in {
+    from {
+      filter: blur(6px);
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+}
+
+/* Text of something that is loading: a light runs over it. */
+@utility shimmer {
+  animation: shimmer 2s linear infinite;
+  background: linear-gradient(100deg, var(--muted-foreground) 40%, var(--foreground) 50%, var(--muted-foreground) 60%) 0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
 }
 
 /* A card: flat, with a thin border and barely a shadow. */
@@ -260,6 +306,8 @@
   ::after {
     /* biome-ignore lint/complexity/noImportantStyles: the user's preference must win over every utility class */
     animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: see above */
+    animation-iteration-count: 1 !important;
     /* biome-ignore lint/complexity/noImportantStyles: see above */
     transition-duration: 0.01ms !important;
   }

@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
-import { beforeAll, expect, test } from "vitest";
+import { beforeAll, expect, test, vi } from "vitest";
 import { SESSION_ROUTE_ID } from "@/app/session";
 import { ChatList } from "@/components/chat/chat-list";
 import { initI18n } from "@/lib/i18n";
@@ -43,30 +43,43 @@ const answered = {
    streaming: false,
 };
 
-test("asks for the key first, then opens the first chat with the message", async () => {
-   const { api, router } = renderChat("/chat", { hasKey: false });
-   await userEvent.type(await screen.findByLabelText("API key"), "my-key");
-   await userEvent.click(screen.getByRole("button", { name: "Save" }));
-   expect(api.chat.updateConnection).toHaveBeenCalledWith({ key: "my-key", url: "http://127.0.0.1:31415/v1" });
+async function openProvider(name: string) {
+   await userEvent.click(await screen.findByRole("button", { name: `Connect ${name}` }));
+   return screen.findByRole("dialog", { name });
+}
+
+test("connects a provider first, then opens the first chat with the message", async () => {
+   const { api, router } = renderChat("/chat", { connected: false });
+   await openProvider("Google AI Studio");
+   expect(screen.queryByLabelText("Server address")).not.toBeInTheDocument();
+   await userEvent.type(screen.getByLabelText("API key"), "my-key");
+   await userEvent.click(screen.getByRole("button", { name: "Connect" }));
+   expect(api.chat.connect).toHaveBeenCalledWith({ key: "my-key", provider: "gemini" });
 
    await userEvent.type(await screen.findByRole("textbox", { name: "Write a message…" }), "One{Shift>}{Enter}{/Shift}two{Enter}");
    expect(api.chat.send).toHaveBeenCalledWith({ content: "One\ntwo" });
    await waitFor(() => expect(router.state.location.pathname).toBe("/chat/new"));
 });
 
-test("refuses an address that would send the key unencrypted", async () => {
-   const { api } = renderChat("/chat", { hasKey: false });
-   const url = await screen.findByLabelText("Server address");
+test("keeps the window open and says why a provider was not connected", async () => {
+   const { api } = renderChat("/chat", { connected: false });
+   await openProvider("Ollama");
+   expect(screen.queryByLabelText("API key")).not.toBeInTheDocument();
+   vi.mocked(api.chat.connect).mockResolvedValueOnce("unreachable");
+   await userEvent.click(screen.getByRole("button", { name: "Connect" }));
+   expect(await screen.findByRole("alert")).toHaveTextContent("did not answer");
+
+   const url = screen.getByLabelText("Server address");
    await userEvent.clear(url);
    await userEvent.type(url, "http://example.com");
-   await userEvent.click(screen.getByRole("button", { name: "Save" }));
+   await userEvent.click(screen.getByRole("button", { name: "Connect" }));
    expect(screen.getByRole("alert")).toHaveTextContent("https");
-   expect(api.chat.updateConnection).not.toHaveBeenCalled();
+   expect(api.chat.connect).toHaveBeenCalledTimes(1);
 });
 
 test("shows an answer while it is written, and can stop it", async () => {
    const { api } = renderChat("/chat/1", { chats: [{ ...answered, streaming: true }] });
-   expect(await screen.findByText("Hello")).toBeInTheDocument();
+   expect((await screen.findByText("Hello")).className).toBe("animate-word-in");
    expect(screen.queryByRole("button", { name: "Send" })).not.toBeInTheDocument();
    await userEvent.click(screen.getByRole("button", { name: "Stop" }));
    expect(api.chat.stop).toHaveBeenCalledWith("1");
@@ -87,7 +100,7 @@ test("formats an answer without loading its images or running its HTML", async (
 test("says why an answer failed", async () => {
    const failed = { content: "", failure: "busy" as const, id: "b", role: "assistant" as const };
    renderChat("/chat/1", { chats: [{ ...answered, messages: [failed] }] });
-   expect(await screen.findByRole("alert")).toHaveTextContent("The models are busy");
+   expect(await screen.findByRole("alert")).toHaveTextContent("The provider is busy");
 });
 
 test("renames a chat, and leaves the open one when it is deleted", async () => {

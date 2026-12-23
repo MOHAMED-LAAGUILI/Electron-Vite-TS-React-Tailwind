@@ -4,7 +4,7 @@ import { useLiveValue } from "./use-live-value";
 
 export const useChats = () => useLiveValue(window.api.chat.list, window.api.chat.onListChange);
 
-export const useChatConnection = () => useLiveValue(window.api.chat.getConnection, window.api.chat.onConnectionChange);
+export const useChatProviders = () => useLiveValue(window.api.chat.getProviders, window.api.chat.onProvidersChange);
 
 /** One chat, including the answer being written. Null if it does not exist. Remount to show another one. */
 export function useChat(id: string) {

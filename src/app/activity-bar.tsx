@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 type Droplet = "close" | "stop" | "toggle" | "update";
 
-const SHAPE = "h-10 rounded-full bg-popover transition-all duration-500 ease-goo";
+const SHAPE = "h-10 rounded-full bg-popover transition-all duration-500 ease-soft";
 /** Removes a droplet together with the gap before it. Used on the shape and its button, so that both move as one. */
 const HIDDEN = "-ms-1 w-0 scale-0";
 
@@ -59,10 +59,10 @@ export default function ActivityBar() {
                className="group grid size-8 shrink-0 place-items-center rounded-full outline-none [app-region:no-drag] focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
                onClick={() => next && attempt(() => window.api.todos.update(next.id, { completed: true }))}
             >
-               <span className="grid size-5 place-items-center rounded-full border border-muted-foreground transition duration-300 ease-goo group-enabled:group-hover:scale-115 group-enabled:group-hover:border-primary group-enabled:group-hover:bg-primary">
+               <span className="grid size-5 place-items-center rounded-full border border-muted-foreground transition duration-300 ease-soft group-enabled:group-hover:scale-115 group-enabled:group-hover:border-primary group-enabled:group-hover:bg-primary">
                   <Check
                      aria-hidden
-                     className="size-3 scale-0 text-primary-foreground transition-transform duration-300 ease-goo group-enabled:group-hover:scale-100"
+                     className="size-3 scale-0 text-primary-foreground transition-transform duration-300 ease-soft group-enabled:group-hover:scale-100"
                   />
                </span>
             </button>
@@ -135,7 +135,7 @@ function DropletButton({ children, className, icon: Icon, label, onActiveChange,
          aria-label={label}
          title={label}
          className={cn(
-            "grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-all duration-500 ease-goo [app-region:no-drag] hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset active:scale-90",
+            "grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-all duration-500 ease-soft [app-region:no-drag] hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset active:scale-90",
             className
          )}
          onPointerEnter={() => onActiveChange(true)}

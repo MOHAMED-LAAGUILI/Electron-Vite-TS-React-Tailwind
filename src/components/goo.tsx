@@ -46,20 +46,20 @@ export function GooIndicator({ active, axis, count, hovered }: GooIndicatorProps
          className={cn("pointer-events-none absolute inset-0 goo transition-opacity", active < 0 && "opacity-0")}
       >
          <div
-            className={cn(cellClass, "duration-300 ease-out")}
+            className={cn(cellClass, "duration-200 ease-soft")}
             style={cell(active)}
          >
             <div className="size-full rounded-xl bg-muted" />
          </div>
          <div
-            className={cn(cellClass, "duration-450 ease-out")}
+            className={cn(cellClass, "duration-300 ease-soft")}
             style={cell(active)}
          >
             <div className="size-full scale-x-95 rounded-2xl bg-muted" />
          </div>
          {hovered !== undefined && (
             <div
-               className={cn(cellClass, "duration-500 ease-goo")}
+               className={cn(cellClass, "duration-300 ease-soft")}
                style={cell(showDroplet ? hovered : active)}
             >
                <div

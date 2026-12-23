@@ -2,7 +2,7 @@ import { gooeyToast } from "goey-toast";
 import { Bell, MessageCircle, Monitor, Moon, Palette, Search, SlidersHorizontal, Sun, X } from "lucide-react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ConnectionForm } from "@/components/chat/connection-form";
+import { ProviderButton } from "@/components/chat/provider-button";
 import { Segmented } from "@/components/segmented";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -13,6 +13,7 @@ import { useSettings } from "@/hooks/use-settings";
 import { attempt } from "@/lib/attempt";
 import { revealTheme } from "@/lib/theme-reveal";
 import { cn } from "@/lib/utils";
+import { PROVIDER_IDS, PROVIDERS } from "../../shared/chat";
 import { LANGUAGE_NAMES, LANGUAGES } from "../../shared/i18n";
 import type { PrimaryColor, Settings, SettingsPatch, Theme } from "../../shared/schemas";
 
@@ -236,17 +237,11 @@ function getSections(t: ReturnType<typeof useTranslation>["t"], settings: Settin
       {
          icon: MessageCircle,
          id: "chat",
-         rows: [
-            {
-               control: () => (
-                  <div className="w-72 shrink-0">
-                     <ConnectionForm />
-                  </div>
-               ),
-               hint: t("chat.connection.hint"),
-               label: t("chat.connection.title"),
-            },
-         ],
+         rows: PROVIDER_IDS.map(id => ({
+            control: () => <ProviderButton id={id} />,
+            hint: t(`chat.provider.hint.${id}`),
+            label: PROVIDERS[id].name ?? t("chat.provider.custom"),
+         })),
          title: t("nav.chat"),
       },
       {
@@ -321,7 +316,7 @@ function ColorChoice({ aria, value }: { aria: AriaIds; value: PrimaryColor }) {
                aria-label={t(`color.${color}`)}
                title={t(`color.${color}`)}
                checked={color === value}
-               className="size-6 cursor-pointer appearance-none rounded-full bg-primary outline-offset-2 outline-primary transition duration-300 ease-goo checked:outline-2 hover:scale-115 focus-visible:ring-4 focus-visible:ring-ring/60"
+               className="size-6 cursor-pointer appearance-none rounded-full bg-primary outline-offset-2 outline-primary transition duration-150 ease-soft checked:outline-2 hover:scale-105 focus-visible:ring-4 focus-visible:ring-ring/60"
                onChange={() => update({ primaryColor: color })}
             />
          ))}

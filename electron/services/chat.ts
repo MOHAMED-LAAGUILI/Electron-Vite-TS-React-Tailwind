@@ -3,9 +3,9 @@ import log from "electron-log/main";
 import type { Chat } from "../../shared/ipc";
 import type { ChatInput, ChatMessage } from "../../shared/schemas";
 import { broadcast } from "../ipc/broadcast";
-import { chatConnectionStore } from "../store/chat-connection-store";
+import { chatProviderStore } from "../store/chat-provider-store";
 import { chatStore } from "../store/chat-store";
-import { ChatApiError, fetchModels, streamAnswer } from "./chat-api";
+import { ChatApiError, streamAnswer, toFailure } from "./chat-api";
 
 /** Often enough to look live, without redrawing the page for every word. */
 const UPDATE_INTERVAL_MS = 50;
@@ -64,11 +64,6 @@ export function removeChat(id: string): void {
    publishList();
 }
 
-export async function listModels(): Promise<string[]> {
-   const key = await chatConnectionStore.getKey();
-   return key ? fetchModels(chatConnectionStore.get().url, key) : [];
-}
-
 function getIdleMessages(id: string): ChatMessage[] {
    const chat = getChat(id);
    if (!chat || chat.streaming) throw new Error("The chat is gone or still being answered");
@@ -91,11 +86,11 @@ async function answer(id: string, messages: ChatMessage[]): Promise<void> {
    publishList();
 
    try {
-      const { model, url } = chatConnectionStore.get();
-      const key = await chatConnectionStore.getKey();
-      if (!key) throw new ChatApiError("unauthorized");
+      const { selected } = chatProviderStore.get();
+      const server = selected && (await chatProviderStore.getServer(selected.provider));
+      if (!server) throw new ChatApiError("unauthorized", "No provider is connected");
       let publishedAt = 0;
-      for await (const text of streamAnswer({ key, messages, model, signal: abort.signal, url })) {
+      for await (const text of streamAnswer({ ...server, messages, model: selected.model, signal: abort.signal })) {
          reply.content += text;
          if (Date.now() - publishedAt >= UPDATE_INTERVAL_MS) {
             publish(true);
@@ -106,7 +101,7 @@ async function answer(id: string, messages: ChatMessage[]): Promise<void> {
    } catch (error) {
       if (!abort.signal.aborted) {
          log.error("[chat] no answer", error);
-         reply.failure = error instanceof ChatApiError ? error.failure : "other";
+         reply.failure = toFailure(error);
       }
    }
 

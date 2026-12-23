@@ -47,11 +47,12 @@ It does nothing in an app that is not packaged. To test it, build two installers
 
 ## Chat
 
-The chat talks to an OpenAI-compatible server, by default the FreeLLMAPI app on the same computer.
+The chat talks to the providers in `PROVIDERS` (`shared/chat.ts`), which all offer the API of OpenAI. To add one, extend that list and the `chat.provider.hint` texts.
 
-- `services/chat-api.ts` makes the requests, and `services/chat.ts` runs the answers. An answer being written lives in memory and is broadcast as `chat:changed`; it is saved to `chats.json` once it ends.
-- The API key is entered by the user and stored encrypted with `safeStorage`. The page can replace it but never read it. Changing to another server removes it. Never put a key in the code: the repository and the installers are public.
+- `services/chat-api.ts` makes the requests, `services/chat-providers.ts` connects providers and lists their models, and `services/chat.ts` runs the answers. An answer being written lives in memory and is broadcast as `chat:changed`; it is saved to `chats.json` once it ends.
+- API keys are entered by the user and stored encrypted with `safeStorage`. The page can replace them but never read them. A key is sent only to the server it was entered for. Never put a key in the code: the repository and the installers are public.
 - `isChatUrl` in `shared/chat.ts` allows plain `http:` only for this computer.
+- Answers arrive in uneven pieces. `src/hooks/use-reveal.ts` shows them word by word at a steady pace, and each word comes into focus with `animate-word-in`.
 - `src/components/chat/markdown.tsx` shows answers. They are untrusted: no HTML, no images, and links open in the browser.
 
 ## Security
@@ -76,7 +77,7 @@ The profile is a name and an email stored on this computer. It is **not** authen
 - The settings are a dialog, `src/components/settings-dialog.tsx`. Add a row to a section in `getSections`; the search finds it by its label and hint.
 - `goo` melts nearby shapes into each other. It would melt text as well, so it goes on a separate layer behind the content, as in `GooIndicator` and `ActivityBar`.
 - `revealTheme` uncovers a new theme in a growing circle. The main process still switches it, so there is no `dark` class. The native menus ask the main window to do it (`theme:requested`).
-- `ease-goo` is the spring used for movement. All motion stops when the operating system asks for reduced motion.
+- Motion is short, small and never bounces. `ease-soft` is the curve for all of it, `animate-page-in` brings in anything new, and `shimmer` marks text that is loading. All motion stops when the operating system asks for reduced motion.
 - The activity bar is see-through but does not blur the desktop: CSS cannot see behind a window, and Windows turns its own blur off for windows without focus.
 
 ## Adding a feature that needs the main process

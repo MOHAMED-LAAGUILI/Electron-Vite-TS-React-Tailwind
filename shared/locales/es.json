@@ -35,15 +35,6 @@
   "chat": {
     "answering": "Escribiendo una respuesta…",
     "autoModel": "Automático",
-    "connection": {
-      "hint": "Inicia FreeLLMAPI y pega aquí su clave de API. La clave se guarda cifrada en este equipo.",
-      "invalidUrl": "Usa una dirección https, o http en este equipo.",
-      "key": "Clave de API",
-      "keySaved": "Guardada. Escribe otra para reemplazarla.",
-      "saved": "Conexión guardada",
-      "title": "Conectar con FreeLLMAPI",
-      "url": "Dirección del servidor"
-    },
     "copied": "Copiado",
     "copy": "Copiar",
     "delete": "Eliminar",
@@ -51,20 +42,52 @@
     "deleteTitle": "¿Eliminar este chat?",
     "disclaimer": "La IA puede equivocarse. Comprueba las respuestas importantes.",
     "failure": {
-      "busy": "Los modelos están ocupados o se agotó su límite gratuito. Inténtalo de nuevo en un momento.",
-      "other": "No se pudo obtener la respuesta. Inténtalo de nuevo o elige otro modelo.",
-      "unauthorized": "Falta la clave de API o fue rechazada. Compruébala en los ajustes, en Chat.",
-      "unreachable": "FreeLLMAPI no respondió. Comprueba que está en marcha y que la dirección de los ajustes es correcta."
+      "busy": "El proveedor está ocupado o se agotó su límite gratuito. Inténtalo en un momento o elige otro modelo.",
+      "noModels": "No se encontró ningún modelo para chatear. En Ollama, descarga uno primero, por ejemplo con «ollama pull llama3.2».",
+      "other": "El proveedor devolvió un error. Inténtalo de nuevo o elige otro modelo.",
+      "unauthorized": "Falta la clave de API o fue rechazada. Puedes cambiarla en los ajustes, en Chat.",
+      "unreachable": "El proveedor no respondió. Comprueba que está en marcha y que la dirección es correcta."
     },
     "greeting": "¿En qué puedo ayudarte, {{name}}?",
+    "loadingModels": "Cargando modelos…",
     "model": "Modelo",
+    "noModels": "No hay modelos disponibles",
     "options": "Opciones de «{{title}}»",
     "placeholder": "Escribe un mensaje…",
+    "provider": {
+      "connect": "Conectar",
+      "connectNamed": "Conectar {{name}}",
+      "connected": "Conectado",
+      "custom": "Otro servidor",
+      "description": "Elige al menos uno. Todos tienen modelos gratuitos y puedes añadir más en los ajustes.",
+      "disconnect": "Desconectar",
+      "edit": "Editar",
+      "editNamed": "Editar {{name}}",
+      "getKey": "Obtener una clave gratuita",
+      "hint": {
+        "cerebras": "Modelos abiertos muy rápidos.",
+        "custom": "Cualquier servidor que ofrezca la API de OpenAI.",
+        "freellmapi": "Muchos proveedores gratuitos con una sola clave, en este equipo.",
+        "gemini": "Los modelos Gemini de Google.",
+        "groq": "Respuestas rápidas de modelos abiertos.",
+        "mistral": "Modelos de Mistral, hechos en Europa.",
+        "ollama": "Modelos que se ejecutan en este equipo. Gratis, privados y sin clave.",
+        "openrouter": "Modelos gratuitos de muchos creadores. Los de pago se ocultan."
+      },
+      "invalidUrl": "Usa una dirección https, o http en este equipo.",
+      "key": "Clave de API",
+      "keySaved": "Guardada. Escribe otra para reemplazarla.",
+      "optionalKey": "Clave de API (opcional)",
+      "title": "Conecta un proveedor",
+      "url": "Dirección del servidor",
+      "website": "Abrir el sitio web"
+    },
     "recents": "Recientes",
     "rename": "Cambiar nombre",
     "retry": "Intentar de nuevo",
     "send": "Enviar",
-    "stop": "Detener"
+    "stop": "Detener",
+    "thinking": "Pensando…"
   },
   "color": {
     "blue": "Azul",

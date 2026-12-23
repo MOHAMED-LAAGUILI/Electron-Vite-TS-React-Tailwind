@@ -1,25 +1,27 @@
-import type { ChatMessage } from "../../shared/schemas";
-
-type Failure = NonNullable<ChatMessage["failure"]>;
+import type { ProviderId } from "../../shared/chat";
+import type { ChatFailure, ChatMessage } from "../../shared/schemas";
+import type { ChatServer } from "../store/chat-provider-store";
 
 export class ChatApiError extends Error {
-   readonly failure: Failure;
+   readonly failure: ChatFailure;
 
-   constructor(failure: Failure, message: string = failure, options?: ErrorOptions) {
+   constructor(failure: ChatFailure, message: string = failure, options?: ErrorOptions) {
       super(message, options);
       this.failure = failure;
    }
 }
 
-interface AnswerRequest {
-   key: string;
+export function toFailure(error: unknown): ChatFailure {
+   return error instanceof ChatApiError ? error.failure : "other";
+}
+
+interface AnswerRequest extends ChatServer {
    messages: ChatMessage[];
    model: string;
    signal: AbortSignal;
-   url: string;
 }
 
-/** Asks an OpenAI-compatible server, such as FreeLLMAPI, and yields the answer piece by piece. */
+/** Asks an OpenAI-compatible server and yields the answer piece by piece. */
 export async function* streamAnswer({ key, messages, model, signal, url }: AnswerRequest): AsyncGenerator<string> {
    const response = await request(`${trimSlash(url)}/chat/completions`, key, {
       body: JSON.stringify({
@@ -45,24 +47,48 @@ export async function* streamAnswer({ key, messages, model, signal, url }: Answe
    }
 }
 
-/** The models that can answer now. */
-export async function fetchModels(url: string, key: string): Promise<string[]> {
-   const response = await request(`${trimSlash(url)}/models?available=true`, key, { signal: AbortSignal.timeout(10_000) });
-   const { data } = (await response.json()) as { data?: { id?: unknown }[] };
-   return (data ?? []).flatMap(({ id }) => (typeof id === "string" ? id : []));
+interface ListedModel {
+   architecture?: { output_modalities?: string[] };
+   id?: unknown;
+   pricing?: { completion?: string; prompt?: string };
 }
 
-async function request(url: string, key: string, init: RequestInit): Promise<Response> {
-   const headers = { ...init.headers, Authorization: `Bearer ${key}` };
+const NOT_FOR_CHAT =
+   /(^|[-_/])(aqa|audio|embed\w*|guard|image\w*|live|lyria|moderation|ocr|orpheus|rerank\w*|transcribe|tts|veo|voxtral|whisper)([-_/:.]|$)/i;
+
+/** The models that can chat now. Where a server tells prices, only the free ones. */
+export async function fetchModels(provider: ProviderId, { key, url }: ChatServer): Promise<string[]> {
+   // FreeLLMAPI also lists models without a working key. Others, such as Google, refuse the unknown parameter.
+   const query = provider === "freellmapi" ? "?available=true" : "";
+   const response = await request(`${trimSlash(url)}/models${query}`, key, { signal: AbortSignal.timeout(10_000) });
+   const { data } = (await response.json()) as { data?: ListedModel[] | null };
+   const ids = (data ?? []).flatMap(({ architecture, id, pricing }) => {
+      if (typeof id !== "string" || NOT_FOR_CHAT.test(id)) return [];
+      if (architecture?.output_modalities?.some(modality => modality !== "text")) return [];
+      if (pricing && (Number(pricing.prompt) !== 0 || Number(pricing.completion) !== 0)) return [];
+      return id.replace(/^models\//, "");
+   });
+   return [...new Set(ids)];
+}
+
+/** For a server whose list of models is public, and so says nothing about the key. */
+export async function checkOpenRouterKey({ key, url }: ChatServer): Promise<void> {
+   await request(`${trimSlash(url)}/key`, key, { signal: AbortSignal.timeout(10_000) });
+}
+
+async function request(url: string, key: string | null, init: RequestInit): Promise<Response> {
+   const headers = { ...init.headers, ...(key && { Authorization: `Bearer ${key}` }) };
    // A redirect could lead the key and the conversation to another server.
    const response = await fetch(url, { ...init, headers, redirect: "error" }).catch(error => {
       throw new ChatApiError("unreachable", "The server did not answer", { cause: error });
    });
    if (response.ok) return response;
-   let failure: Failure = "other";
-   if (response.status === 401 || response.status === 403) failure = "unauthorized";
+   const details = (await response.text()).slice(0, 500);
+   let failure: ChatFailure = "other";
+   // Google answers 400 to a wrong key.
+   if ([401, 403].includes(response.status) || (response.status === 400 && /api key/i.test(details))) failure = "unauthorized";
    if (response.status === 429 || response.status === 503) failure = "busy";
-   throw new ChatApiError(failure, `HTTP ${response.status}: ${(await response.text()).slice(0, 500)}`);
+   throw new ChatApiError(failure, `HTTP ${response.status}: ${details}`);
 }
 
 async function* readLines(body: ReadableStream<Uint8Array>): AsyncGenerator<string> {

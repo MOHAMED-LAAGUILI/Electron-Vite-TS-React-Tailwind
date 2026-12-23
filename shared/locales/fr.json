@@ -35,15 +35,6 @@
   "chat": {
     "answering": "Rédaction d'une réponse…",
     "autoModel": "Automatique",
-    "connection": {
-      "hint": "Démarrez FreeLLMAPI et collez sa clé d'API ici. La clé est enregistrée chiffrée sur cet ordinateur.",
-      "invalidUrl": "Utilisez une adresse https, ou http sur cet ordinateur.",
-      "key": "Clé d'API",
-      "keySaved": "Enregistrée. Saisissez-en une autre pour la remplacer.",
-      "saved": "Connexion enregistrée",
-      "title": "Se connecter à FreeLLMAPI",
-      "url": "Adresse du serveur"
-    },
     "copied": "Copié",
     "copy": "Copier",
     "delete": "Supprimer",
@@ -51,20 +42,52 @@
     "deleteTitle": "Supprimer cette discussion ?",
     "disclaimer": "L'IA peut se tromper. Vérifiez les réponses importantes.",
     "failure": {
-      "busy": "Les modèles sont occupés ou leur limite gratuite est atteinte. Réessayez dans un instant.",
-      "other": "La réponse a échoué. Réessayez ou choisissez un autre modèle.",
-      "unauthorized": "La clé d'API est absente ou refusée. Vérifiez-la dans les paramètres, sous Discussion.",
-      "unreachable": "FreeLLMAPI n'a pas répondu. Vérifiez qu'il est lancé et que l'adresse dans les paramètres est correcte."
+      "busy": "Le fournisseur est occupé ou sa limite gratuite est atteinte. Réessayez dans un instant ou choisissez un autre modèle.",
+      "noModels": "Aucun modèle de discussion trouvé. Dans Ollama, téléchargez-en d'abord un, par exemple avec « ollama pull llama3.2 ».",
+      "other": "Le fournisseur a renvoyé une erreur. Réessayez ou choisissez un autre modèle.",
+      "unauthorized": "La clé d'API est absente ou refusée. Vous pouvez la changer dans les paramètres, sous Discussion.",
+      "unreachable": "Le fournisseur n'a pas répondu. Vérifiez qu'il est lancé et que l'adresse est correcte."
     },
     "greeting": "Comment puis-je vous aider, {{name}} ?",
+    "loadingModels": "Chargement des modèles…",
     "model": "Modèle",
+    "noModels": "Aucun modèle disponible",
     "options": "Options de « {{title}} »",
     "placeholder": "Écrivez un message…",
+    "provider": {
+      "connect": "Connecter",
+      "connectNamed": "Connecter {{name}}",
+      "connected": "Connecté",
+      "custom": "Autre serveur",
+      "description": "Choisissez-en au moins un. Tous ont des modèles gratuits, et vous pourrez en ajouter dans les paramètres.",
+      "disconnect": "Déconnecter",
+      "edit": "Modifier",
+      "editNamed": "Modifier {{name}}",
+      "getKey": "Obtenir une clé gratuite",
+      "hint": {
+        "cerebras": "Des modèles ouverts très rapides.",
+        "custom": "Tout serveur qui propose l'API d'OpenAI.",
+        "freellmapi": "De nombreux fournisseurs gratuits avec une seule clé, sur cet ordinateur.",
+        "gemini": "Les modèles Gemini de Google.",
+        "groq": "Des réponses rapides de modèles ouverts.",
+        "mistral": "Les modèles de Mistral, conçus en Europe.",
+        "ollama": "Des modèles qui tournent sur cet ordinateur. Gratuits, privés et sans clé.",
+        "openrouter": "Des modèles gratuits de nombreux créateurs. Les payants sont masqués."
+      },
+      "invalidUrl": "Utilisez une adresse https, ou http sur cet ordinateur.",
+      "key": "Clé d'API",
+      "keySaved": "Enregistrée. Saisissez-en une autre pour la remplacer.",
+      "optionalKey": "Clé d'API (facultative)",
+      "title": "Connectez un fournisseur",
+      "url": "Adresse du serveur",
+      "website": "Ouvrir le site web"
+    },
     "recents": "Récentes",
     "rename": "Renommer",
     "retry": "Réessayer",
     "send": "Envoyer",
-    "stop": "Arrêter"
+    "stop": "Arrêter",
+    "thinking": "Réflexion…"
   },
   "color": {
     "blue": "Bleu",

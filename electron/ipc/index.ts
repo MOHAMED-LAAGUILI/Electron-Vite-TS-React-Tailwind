@@ -1,9 +1,11 @@
 import {
-   chatConnectionPatchSchema,
    chatIdSchema,
    chatInputSchema,
+   chatModelSchema,
    chatTitleSchema,
+   connectInputSchema,
    newTodoSchema,
+   providerIdSchema,
    settingsPatchSchema,
    todoIdSchema,
    todoPatchSchema,
@@ -12,6 +14,7 @@ import {
 } from "../../shared/schemas";
 import i18n from "../core/i18n";
 import * as chat from "../services/chat";
+import * as providers from "../services/chat-providers";
 import * as image from "../services/image";
 import { notify } from "../services/notifications";
 import { getSettings, updateSettings } from "../services/settings";
@@ -19,7 +22,7 @@ import { getSystemInfo } from "../services/system-info";
 import { getTimer, pauseTimer, startTimer, stopTimer } from "../services/timer";
 import { getUpdate, installUpdate } from "../services/updater";
 import { authStore } from "../store/auth-store";
-import { chatConnectionStore } from "../store/chat-connection-store";
+import { chatProviderStore } from "../store/chat-provider-store";
 import { chatStore } from "../store/chat-store";
 import { todoStore } from "../store/todo-store";
 import { broadcast } from "./broadcast";
@@ -57,12 +60,11 @@ export function registerIpcHandlers(): void {
    handle("chat:stop", [chatIdSchema], chat.stopAnswer);
    handle("chat:rename", [chatIdSchema, chatTitleSchema], chat.renameChat);
    handle("chat:remove", [chatIdSchema], chat.removeChat);
-   handle("chat:list-models", [], chat.listModels);
-   handle("chat:get-connection", [], chatConnectionStore.get);
-   handle("chat:update-connection", [chatConnectionPatchSchema], async patch => {
-      await chatConnectionStore.update(patch);
-      broadcast("chat:connection-changed", chatConnectionStore.get());
-   });
+   handle("chat:list-models", [], providers.listModels);
+   handle("chat:get-providers", [], chatProviderStore.get);
+   handle("chat:connect", [connectInputSchema], providers.connect);
+   handle("chat:disconnect", [providerIdSchema], providers.disconnect);
+   handle("chat:select-model", [chatModelSchema], providers.selectModel);
 
    handle("image:capture", [], image.capture);
    handle("image:pick", [], image.pick);

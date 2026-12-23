@@ -3,7 +3,7 @@
  * The renderer must import types only from this file, so that zod stays out of its bundle.
  */
 import { z } from "zod";
-import { isChatUrl } from "./chat";
+import { isChatUrl, PROVIDER_IDS } from "./chat";
 import { LANGUAGES } from "./i18n";
 
 export const THEMES = ["system", "light", "dark"] as const;
@@ -46,10 +46,11 @@ export const chatIdSchema = id;
 export const chatTitleSchema = title;
 export const chatInputSchema = z.object({ chatId: id.optional(), content: z.string().trim().min(1).max(100_000) });
 
+const chatFailureSchema = z.enum(["busy", "noModels", "other", "unauthorized", "unreachable"]);
 const chatMessageSchema = z.object({
    content: z.string(),
    /** Why an answer is missing or incomplete. */
-   failure: z.enum(["busy", "other", "unauthorized", "unreachable"]).optional(),
+   failure: chatFailureSchema.optional(),
    id,
    role: z.enum(["assistant", "user"]),
 });
@@ -60,13 +61,15 @@ export const storedChatSchema = z.object({
    updatedAt: z.string(),
 });
 
-export const chatConnectionPatchSchema = z
-   .object({
-      key: z.string().trim().min(1).max(500),
-      model: z.string().min(1).max(200),
-      url: z.string().trim().max(500).refine(isChatUrl),
-   })
-   .partial();
+export const providerIdSchema = z.enum(PROVIDER_IDS);
+export const chatUrlSchema = z.string().trim().max(500).refine(isChatUrl);
+/** Without a key, the stored one is kept. The address counts only for providers whose address can be changed. */
+export const connectInputSchema = z.object({
+   key: z.string().trim().min(1).max(500).optional(),
+   provider: providerIdSchema,
+   url: chatUrlSchema.optional(),
+});
+export const chatModelSchema = z.object({ model: z.string().min(1).max(200), provider: providerIdSchema });
 
 export type Theme = (typeof THEMES)[number];
 export type PrimaryColor = (typeof PRIMARY_COLORS)[number];
@@ -76,7 +79,9 @@ export type TodoPatch = z.infer<typeof todoPatchSchema>;
 export type ChatInput = z.infer<typeof chatInputSchema>;
 export type ChatMessage = z.infer<typeof chatMessageSchema>;
 export type StoredChat = z.infer<typeof storedChatSchema>;
-export type ChatConnectionPatch = z.infer<typeof chatConnectionPatchSchema>;
+export type ChatFailure = z.infer<typeof chatFailureSchema>;
+export type ConnectInput = z.infer<typeof connectInputSchema>;
+export type ChatModel = z.infer<typeof chatModelSchema>;
 export type User = z.infer<typeof userSchema>;
 export type SettingsPatch = z.infer<typeof settingsPatchSchema>;
 export type Settings = Required<SettingsPatch>;

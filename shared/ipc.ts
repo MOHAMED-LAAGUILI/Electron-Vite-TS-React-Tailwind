@@ -1,8 +1,11 @@
 /** The single source of truth for what the renderer and the main process may say to each other. */
+import type { ProviderId } from "./chat";
 import type {
-   ChatConnectionPatch,
+   ChatFailure,
    ChatInput,
    ChatMessage,
+   ChatModel,
+   ConnectInput,
    NewTodo,
    Settings,
    SettingsPatch,
@@ -53,11 +56,16 @@ export interface Chat {
    streaming: boolean;
 }
 
-/** The key itself never leaves the main process. */
-export interface ChatConnection {
-   hasKey: boolean;
-   model: string;
-   url: string;
+/** The providers the user has connected. The keys themselves never leave the main process. */
+export interface ChatProviders {
+   connected: { hasKey: boolean; id: ProviderId; url: string }[];
+   /** The model that answers. Null until a provider is connected. */
+   selected: ChatModel | null;
+}
+
+export interface ProviderModels {
+   models: string[];
+   provider: ProviderId;
 }
 
 export type UpdateState =
@@ -73,15 +81,17 @@ export interface InvokeChannels {
    "auth:login": (user: User) => User;
    "auth:logout": () => void;
    "chat:get": (id: string) => Chat | null;
-   "chat:get-connection": () => ChatConnection;
+   "chat:connect": (input: ConnectInput) => ChatFailure | null;
+   "chat:disconnect": (provider: ProviderId) => void;
+   "chat:get-providers": () => ChatProviders;
    "chat:list": () => ChatSummary[];
-   "chat:list-models": () => string[];
+   "chat:list-models": () => ProviderModels[];
    "chat:remove": (id: string) => void;
    "chat:rename": (id: string, title: string) => void;
    "chat:retry": (id: string) => void;
    "chat:send": (input: ChatInput) => string;
    "chat:stop": (id: string) => void;
-   "chat:update-connection": (patch: ChatConnectionPatch) => void;
+   "chat:select-model": (model: ChatModel) => void;
    "image:capture": () => ImageData;
    "image:pick": () => ImageData | null;
    "image:save": () => string | null;
@@ -105,7 +115,7 @@ export interface InvokeChannels {
 /** One-way channels: main tells every window that something changed. */
 export interface EventChannels {
    "chat:changed": Chat;
-   "chat:connection-changed": ChatConnection;
+   "chat:providers-changed": ChatProviders;
    "chat:list-changed": ChatSummary[];
    "idle:changed": boolean;
    "settings:changed": Settings;
@@ -127,18 +137,20 @@ export interface AppApi {
    auth: { getUser: Invoke<"auth:get-user">; login: Invoke<"auth:login">; logout: Invoke<"auth:logout"> };
    chat: {
       get: Invoke<"chat:get">;
-      getConnection: Invoke<"chat:get-connection">;
+      connect: Invoke<"chat:connect">;
+      disconnect: Invoke<"chat:disconnect">;
+      getProviders: Invoke<"chat:get-providers">;
       list: Invoke<"chat:list">;
       listModels: Invoke<"chat:list-models">;
       onChange: Subscribe<"chat:changed">;
-      onConnectionChange: Subscribe<"chat:connection-changed">;
+      onProvidersChange: Subscribe<"chat:providers-changed">;
       onListChange: Subscribe<"chat:list-changed">;
       remove: Invoke<"chat:remove">;
       rename: Invoke<"chat:rename">;
       retry: Invoke<"chat:retry">;
       send: Invoke<"chat:send">;
       stop: Invoke<"chat:stop">;
-      updateConnection: Invoke<"chat:update-connection">;
+      selectModel: Invoke<"chat:select-model">;
    };
    idle: { onChange: Subscribe<"idle:changed"> };
    image: { capture: Invoke<"image:capture">; pick: Invoke<"image:pick">; save: Invoke<"image:save"> };

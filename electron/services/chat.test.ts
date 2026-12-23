@@ -1,5 +1,4 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import type { Chat } from "../../shared/ipc";
 
 const { broadcast, files } = vi.hoisted(() => ({ broadcast: vi.fn(), files: new Map<string, Record<string, unknown>>() }));
 vi.mock("electron", () => ({
@@ -8,7 +7,7 @@ vi.mock("electron", () => ({
       encryptStringAsync: async (text: string) => Buffer.from(`encrypted:${text}`),
    },
 }));
-vi.mock("electron-log/main", () => ({ default: { error: vi.fn() } }));
+vi.mock("electron-log/main", () => ({ default: { error: vi.fn(), warn: vi.fn() } }));
 vi.mock("../ipc/broadcast", () => ({ broadcast }));
 vi.mock("electron-store", () => ({
    default: class {
@@ -16,9 +15,6 @@ vi.mock("electron-store", () => ({
       constructor({ defaults = {}, name }: { defaults?: Record<string, unknown>; name: string }) {
          this.name = name;
          files.set(name, { ...defaults });
-      }
-      clear() {
-         files.set(this.name, {});
       }
       get(key: string) {
          return files.get(this.name)?.[key];
@@ -30,11 +26,13 @@ vi.mock("electron-store", () => ({
 }));
 
 const event = (content: string) => `data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\n`;
+const models = (...ids: string[]) => Response.json({ data: ids.map(id => ({ id })) });
 const encode = (text: string) => new TextEncoder().encode(text);
 const fetchMock = vi.fn<typeof fetch>();
 
 let chat: typeof import("./chat");
-let connection: typeof import("../store/chat-connection-store").chatConnectionStore;
+let providers: typeof import("./chat-providers");
+let store: typeof import("../store/chat-provider-store").chatProviderStore;
 
 beforeEach(async () => {
    vi.resetModules();
@@ -43,8 +41,12 @@ beforeEach(async () => {
    fetchMock.mockReset();
    vi.stubGlobal("fetch", fetchMock);
    chat = await import("./chat");
-   ({ chatConnectionStore: connection } = await import("../store/chat-connection-store"));
-   await connection.update({ key: "secret" });
+   providers = await import("./chat-providers");
+   ({ chatProviderStore: store } = await import("../store/chat-provider-store"));
+   fetchMock.mockResolvedValueOnce(models("auto"));
+   expect(await providers.connect({ key: "secret", provider: "freellmapi" })).toBeNull();
+   expect(fetchMock.mock.calls[0]?.[0]).toBe("http://127.0.0.1:31415/v1/models?available=true");
+   fetchMock.mockReset();
 });
 
 const ended = (id: string) => vi.waitFor(() => expect(chat.getChat(id)?.streaming).toBe(false));
@@ -86,6 +88,7 @@ test("streams an answer, saves it, and sends the whole conversation with the nex
 
 test.each([
    [401, "unauthorized"],
+   [403, "unauthorized"],
    [429, "busy"],
    [500, "other"],
 ])("explains an answer with status %i, which can be tried again", async (status, failure) => {
@@ -136,17 +139,68 @@ test("a chat removed while it is being answered stays removed", async () => {
    await vi.waitFor(() => expect(chat.getChat(id)).toBeNull());
 });
 
-test("the key is stored encrypted, never handed out, and dropped for another server", async () => {
-   expect(JSON.stringify(files.get("chat-connection"))).not.toContain("secret");
-   expect(connection.get()).toEqual({ hasKey: true, model: "auto", url: "http://127.0.0.1:31415/v1" });
+test("the key is stored encrypted, never handed out, and stays with its server", async () => {
+   const freellmapi = { hasKey: true, id: "freellmapi", url: "http://127.0.0.1:31415/v1" };
+   expect(JSON.stringify(files.get("chat-providers"))).not.toContain("secret");
+   expect(store.get()).toEqual({ connected: [freellmapi], selected: { model: "auto", provider: "freellmapi" } });
 
-   await connection.update({ model: "model-a", url: "http://127.0.0.1:31415/v2" });
-   expect(await connection.getKey()).toBe("secret");
-   await connection.update({ url: "https://llm.example.com/v1" });
-   expect(connection.get()).toEqual({ hasKey: false, model: "auto", url: "https://llm.example.com/v1" });
+   fetchMock.mockImplementation(async () => models("auto"));
+   await providers.connect({ provider: "freellmapi", url: "http://127.0.0.1:31415/v2" });
+   expect(await store.getServer("freellmapi")).toEqual({ key: "secret", url: "http://127.0.0.1:31415/v2" });
 
+   fetchMock.mockClear();
+   expect(await providers.connect({ provider: "freellmapi", url: "https://llm.example.com/v1" })).toBe("unauthorized");
+   expect(fetchMock).not.toHaveBeenCalled();
+});
+
+test("a key goes only to the fixed address of its provider", async () => {
+   fetchMock.mockResolvedValueOnce(models("models/text-embedding-1", "models/gemini-pro", "models/gemini-flash-latest"));
+   await providers.connect({ key: "google", provider: "gemini", url: "https://evil.example.com" });
+   expect(fetchMock.mock.calls[0]?.[0]).toBe("https://generativelanguage.googleapis.com/v1beta/openai/models");
+   expect(store.get().selected).toEqual({ model: "gemini-flash-latest", provider: "gemini" });
+
+   fetchMock.mockResolvedValueOnce(new Response(event("Hi")));
+   await ended(chat.sendMessage({ content: "Hi" }));
+   expect(fetchMock.mock.calls[1]).toMatchObject([
+      "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      { headers: { Authorization: "Bearer google" } },
+   ]);
+});
+
+test("a provider that does not work is not saved", async () => {
+   fetchMock.mockResolvedValueOnce(new Response('{"error":{"message":"Please pass a valid API key"}}', { status: 400 }));
+   expect(await providers.connect({ key: "wrong", provider: "gemini" })).toBe("unauthorized");
+   fetchMock.mockRejectedValueOnce(new TypeError("fetch failed"));
+   expect(await providers.connect({ provider: "ollama" })).toBe("unreachable");
+   fetchMock.mockResolvedValueOnce(Response.json({ data: null }));
+   expect(await providers.connect({ provider: "ollama" })).toBe("noModels");
+   expect(store.get().connected.map(({ id }) => id)).toEqual(["freellmapi"]);
+});
+
+test("OpenRouter checks the key and offers only free models that write text", async () => {
+   const free = { completion: "0", prompt: "0" };
+   const text = { output_modalities: ["text"] };
+   const data = [
+      { architecture: text, id: "paid", pricing: { completion: "0.1", prompt: "0" } },
+      { architecture: { output_modalities: ["text", "audio"] }, id: "song", pricing: free },
+      { architecture: text, id: "free", pricing: free },
+   ];
+   fetchMock.mockResolvedValueOnce(Response.json({})).mockResolvedValueOnce(Response.json({ data }));
+   expect(await providers.connect({ key: "k", provider: "openrouter" })).toBeNull();
+   expect(fetchMock.mock.calls[0]?.[0]).toBe("https://openrouter.ai/api/v1/key");
+   expect(store.get().selected).toEqual({ model: "free", provider: "openrouter" });
+});
+
+test("disconnecting forgets the key and falls back to another provider", async () => {
+   fetchMock.mockImplementation(async () => models("local"));
+   await providers.connect({ provider: "ollama" });
+   await providers.disconnect("ollama");
+   expect(store.get().selected).toEqual({ model: "local", provider: "freellmapi" });
+
+   await providers.disconnect("freellmapi");
+   expect(store.get()).toEqual({ connected: [], selected: null });
+   expect(JSON.stringify(files.get("chat-providers"))).not.toContain("encryptedKey");
    const id = chat.sendMessage({ content: "Hi" });
    await ended(id);
-   expect((chat.getChat(id) as Chat).messages[1]?.failure).toBe("unauthorized");
-   expect(fetchMock).not.toHaveBeenCalled();
+   expect(chat.getChat(id)?.messages[1]?.failure).toBe("unauthorized");
 });

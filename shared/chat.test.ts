@@ -1,7 +1,12 @@
 import { expect, test } from "vitest";
-import { DEFAULT_CHAT_URL, isChatUrl } from "./chat";
+import { isChatUrl, PROVIDERS } from "./chat";
 
-test.each([DEFAULT_CHAT_URL, "http://localhost:3001/v1", "http://[::1]:3001/v1", "https://llm.example.com/v1"])("accepts %s", url => {
+test.each([
+   ...Object.values(PROVIDERS).flatMap(({ url }) => url || []),
+   "http://localhost:3001/v1",
+   "http://[::1]:3001/v1",
+   "https://llm.example.com/v1",
+])("accepts %s", url => {
    expect(isChatUrl(url)).toBe(true);
 });
 

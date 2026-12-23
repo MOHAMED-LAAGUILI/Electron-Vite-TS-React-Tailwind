@@ -61,7 +61,7 @@ function ChatRow({ chat: { id, title } }: { chat: ChatSummary }) {
       );
 
    return (
-      <li className={cn("group/chat relative rounded-xl transition-colors", active ? "bg-muted" : "hover:bg-muted/60")}>
+      <li className={cn("group/chat relative animate-page-in rounded-xl transition-colors", active ? "bg-muted" : "hover:bg-muted/60")}>
          <NavLink
             to={`/chat/${id}`}
             title={title}
@@ -75,7 +75,7 @@ function ChatRow({ chat: { id, title } }: { chat: ChatSummary }) {
                   variant="ghost"
                   size="icon-sm"
                   aria-label={t("chat.options", { title })}
-                  className="absolute end-1 top-1 opacity-0 group-hover/chat:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100"
+                  className="absolute end-1 top-1 opacity-0 transition-opacity duration-150 group-hover/chat:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100"
                >
                   <Ellipsis aria-hidden />
                </Button>
