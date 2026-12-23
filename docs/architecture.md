@@ -65,7 +65,7 @@ The profile is a name and an email stored on this computer. It is **not** authen
 - The user picks the primary color in the settings. To add one, extend `PRIMARY_COLORS` in `shared/schemas.ts`, `COLOR_OPTIONS` in `src/pages/settings.tsx`, `src/index.css` and the `color` texts.
 - `glass` (in `src/index.css`) is the frosted panel. `Backdrop` draws the colors it blurs. With reduced transparency switched on in the operating system, panels become solid.
 - `goo` melts nearby shapes into each other. It would melt text as well, so it goes on a separate layer behind the content, as in `GooIndicator` and `ActivityBar`.
-- `revealTheme` uncovers a new theme in a growing circle. The main process still switches it, so there is no `dark` class.
+- `revealTheme` uncovers a new theme in a growing circle. The main process still switches it, so there is no `dark` class. The native menus ask the main window to do it (`theme:requested`).
 - `ease-goo` is the spring used for movement. All motion stops when the operating system asks for reduced motion.
 - The activity bar is see-through but does not blur the desktop: CSS cannot see behind a window, and Windows turns its own blur off for windows without focus.
 

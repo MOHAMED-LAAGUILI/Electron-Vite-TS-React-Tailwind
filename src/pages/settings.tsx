@@ -53,7 +53,11 @@ export default function SettingsPage() {
                         label={t("theme.title")}
                         value={settings.theme}
                         options={THEME_OPTIONS.map(value => ({ icon: THEME_ICONS[value], label: t(`theme.${value}`), value }))}
-                        onChange={(theme, button) => theme !== settings.theme && revealTheme(button, () => update({ theme }))}
+                        onChange={(theme, button) => {
+                           const { height, left, top, width } = button.getBoundingClientRect();
+                           if (theme !== settings.theme)
+                              void revealTheme({ x: left + width / 2, y: top + height / 2 }, () => update({ theme }));
+                        }}
                      />
                   )}
                </Row>

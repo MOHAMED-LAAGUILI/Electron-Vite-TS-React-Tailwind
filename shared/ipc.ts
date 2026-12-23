@@ -1,5 +1,5 @@
 /** The single source of truth for what the renderer and the main process may say to each other. */
-import type { NewTodo, Settings, SettingsPatch, Todo, TodoPatch, User } from "./schemas";
+import type { NewTodo, Settings, SettingsPatch, Theme, Todo, TodoPatch, User } from "./schemas";
 
 export interface SystemInfo {
    cpu: { cores: number; model: string; speedMhz: number };
@@ -23,6 +23,13 @@ export interface TimerState {
    elapsedMs: number;
    /** When the current run began, in milliseconds since 1970. Null while paused or stopped. */
    startedAt: number | null;
+}
+
+/** A theme picked in a native menu, and the point of the page closest to that click. */
+interface ThemeRequest {
+   theme: Theme;
+   x: number;
+   y: number;
 }
 
 export type UpdateState =
@@ -63,6 +70,7 @@ export interface EventChannels {
    "settings:changed": Settings;
    "timer:changed": TimerState;
    "todos:changed": Todo[];
+   "theme:requested": ThemeRequest;
    "updates:changed": UpdateState;
 }
 
@@ -79,7 +87,12 @@ export interface AppApi {
    idle: { onChange: Subscribe<"idle:changed"> };
    image: { capture: Invoke<"image:capture">; pick: Invoke<"image:pick">; save: Invoke<"image:save"> };
    notifications: { test: Invoke<"notifications:test"> };
-   settings: { get: Invoke<"settings:get">; onChange: Subscribe<"settings:changed">; update: Invoke<"settings:update"> };
+   settings: {
+      get: Invoke<"settings:get">;
+      onChange: Subscribe<"settings:changed">;
+      onThemeRequested: Subscribe<"theme:requested">;
+      update: Invoke<"settings:update">;
+   };
    system: { getInfo: Invoke<"system:get-info"> };
    timer: {
       get: Invoke<"timer:get">;

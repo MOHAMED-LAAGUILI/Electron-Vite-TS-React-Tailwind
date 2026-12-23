@@ -5,18 +5,15 @@ const DURATION_MS = 500;
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 /**
- * Runs `apply`, which changes the theme, and uncovers the new look in a circle that grows from the center of `origin`.
+ * Runs `apply`, which changes the theme, and uncovers the new look in a circle that grows from a point of the page.
  * The effect is that of Magic UI's Animated Theme Toggler (MIT), for a theme that the main process switches.
  */
-export async function revealTheme(origin: Element, apply: () => Promise<unknown>): Promise<void> {
+export async function revealTheme({ x, y }: { x: number; y: number }, apply: () => Promise<unknown>): Promise<void> {
    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       await apply();
       return;
    }
 
-   const { height, left, top, width } = origin.getBoundingClientRect();
-   const x = left + width / 2;
-   const y = top + height / 2;
    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
    // Percentages, because Chromium misplaces pixel values here when Windows scales the display. Those of a radius refer to this size.
    const base = Math.hypot(innerWidth, innerHeight) / Math.SQRT2;

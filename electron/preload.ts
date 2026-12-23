@@ -22,7 +22,12 @@ const api: AppApi = {
    idle: { onChange: subscribe("idle:changed") },
    image: { capture: invoke("image:capture"), pick: invoke("image:pick"), save: invoke("image:save") },
    notifications: { test: invoke("notifications:test") },
-   settings: { get: invoke("settings:get"), onChange: subscribe("settings:changed"), update: invoke("settings:update") },
+   settings: {
+      get: invoke("settings:get"),
+      onChange: subscribe("settings:changed"),
+      onThemeRequested: subscribe("theme:requested"),
+      update: invoke("settings:update"),
+   },
    system: { getInfo: invoke("system:get-info") },
    timer: {
       get: invoke("timer:get"),

@@ -45,6 +45,7 @@ export function installFakeApi(initial: { todos?: Todo[]; update?: UpdateState }
       settings: {
          get: async () => settings,
          onChange: subscribeTo(settingsListeners),
+         onThemeRequested: () => () => undefined,
          update: vi.fn(async patch => {
             settings = { ...settings, ...patch };
             for (const listener of settingsListeners) listener(settings);
