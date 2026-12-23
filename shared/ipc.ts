@@ -1,5 +1,17 @@
 /** The single source of truth for what the renderer and the main process may say to each other. */
-import type { NewTodo, Settings, SettingsPatch, Theme, Todo, TodoPatch, User } from "./schemas";
+import type {
+   ChatConnectionPatch,
+   ChatInput,
+   ChatMessage,
+   NewTodo,
+   Settings,
+   SettingsPatch,
+   StoredChat,
+   Theme,
+   Todo,
+   TodoPatch,
+   User,
+} from "./schemas";
 
 export interface SystemInfo {
    cpu: { cores: number; model: string; speedMhz: number };
@@ -32,6 +44,22 @@ interface ThemeRequest {
    y: number;
 }
 
+export type ChatSummary = Pick<StoredChat, "id" | "title" | "updatedAt">;
+
+export interface Chat {
+   id: string;
+   messages: ChatMessage[];
+   /** True while the last message is still being written. */
+   streaming: boolean;
+}
+
+/** The key itself never leaves the main process. */
+export interface ChatConnection {
+   hasKey: boolean;
+   model: string;
+   url: string;
+}
+
 export type UpdateState =
    | { status: "none" }
    | { status: "available"; version: string }
@@ -44,6 +72,16 @@ export interface InvokeChannels {
    "auth:get-user": () => User | null;
    "auth:login": (user: User) => User;
    "auth:logout": () => void;
+   "chat:get": (id: string) => Chat | null;
+   "chat:get-connection": () => ChatConnection;
+   "chat:list": () => ChatSummary[];
+   "chat:list-models": () => string[];
+   "chat:remove": (id: string) => void;
+   "chat:rename": (id: string, title: string) => void;
+   "chat:retry": (id: string) => void;
+   "chat:send": (input: ChatInput) => string;
+   "chat:stop": (id: string) => void;
+   "chat:update-connection": (patch: ChatConnectionPatch) => void;
    "image:capture": () => ImageData;
    "image:pick": () => ImageData | null;
    "image:save": () => string | null;
@@ -66,6 +104,9 @@ export interface InvokeChannels {
 
 /** One-way channels: main tells every window that something changed. */
 export interface EventChannels {
+   "chat:changed": Chat;
+   "chat:connection-changed": ChatConnection;
+   "chat:list-changed": ChatSummary[];
    "idle:changed": boolean;
    "settings:changed": Settings;
    "timer:changed": TimerState;
@@ -84,6 +125,21 @@ type Subscribe<C extends EventChannel> = (listener: (payload: EventChannels[C]) 
 export interface AppApi {
    activityBar: { close: Invoke<"activity-bar:close"> };
    auth: { getUser: Invoke<"auth:get-user">; login: Invoke<"auth:login">; logout: Invoke<"auth:logout"> };
+   chat: {
+      get: Invoke<"chat:get">;
+      getConnection: Invoke<"chat:get-connection">;
+      list: Invoke<"chat:list">;
+      listModels: Invoke<"chat:list-models">;
+      onChange: Subscribe<"chat:changed">;
+      onConnectionChange: Subscribe<"chat:connection-changed">;
+      onListChange: Subscribe<"chat:list-changed">;
+      remove: Invoke<"chat:remove">;
+      rename: Invoke<"chat:rename">;
+      retry: Invoke<"chat:retry">;
+      send: Invoke<"chat:send">;
+      stop: Invoke<"chat:stop">;
+      updateConnection: Invoke<"chat:update-connection">;
+   };
    idle: { onChange: Subscribe<"idle:changed"> };
    image: { capture: Invoke<"image:capture">; pick: Invoke<"image:pick">; save: Invoke<"image:save"> };
    notifications: { test: Invoke<"notifications:test"> };

@@ -1,9 +1,26 @@
 import { vi } from "vitest";
-import type { AppApi, TimerState, UpdateState } from "../../shared/ipc";
+import { DEFAULT_CHAT_URL } from "../../shared/chat";
+import type { AppApi, Chat, ChatConnection, ChatSummary, TimerState, UpdateState } from "../../shared/ipc";
 import type { Settings, Todo } from "../../shared/schemas";
 
 /** An in-memory window.api that behaves like the main process, including its change events. */
-export function installFakeApi(initial: { todos?: Todo[]; update?: UpdateState } = {}) {
+export function installFakeApi(initial: { chats?: Chat[]; hasKey?: boolean; todos?: Todo[]; update?: UpdateState } = {}) {
+   let chats = initial.chats ?? [];
+   let connection: ChatConnection = { hasKey: initial.hasKey ?? true, model: "auto", url: DEFAULT_CHAT_URL };
+   const titles = new Map<string, string>();
+   const chatListeners = new Set<(chat: Chat) => void>();
+   const chatListListeners = new Set<(chats: ChatSummary[]) => void>();
+   const connectionListeners = new Set<(connection: ChatConnection) => void>();
+   const listChats = () => chats.map(({ id }) => ({ id, title: titles.get(id) ?? `Chat ${id}`, updatedAt: "" }));
+   const setChats = (next: Chat[]) => {
+      chats = next;
+      for (const listener of chatListListeners) listener(listChats());
+   };
+   const setChat = (chat: Chat) => {
+      setChats([...chats.filter(({ id }) => id !== chat.id), chat]);
+      for (const listener of chatListeners) listener(chat);
+   };
+
    let todos = initial.todos ?? [];
    let settings: Settings = {
       activityBar: true,
@@ -39,6 +56,31 @@ export function installFakeApi(initial: { todos?: Todo[]; update?: UpdateState }
    const api: AppApi = {
       activityBar: { close: vi.fn(async () => undefined) },
       auth: { getUser: vi.fn(async () => null), login: vi.fn(async user => user), logout: vi.fn(async () => undefined) },
+      chat: {
+         get: vi.fn(async id => chats.find(chat => chat.id === id) ?? null),
+         getConnection: async () => connection,
+         list: async () => listChats(),
+         listModels: vi.fn(async () => ["auto", "model-a"]),
+         onChange: subscribeTo(chatListeners),
+         onConnectionChange: subscribeTo(connectionListeners),
+         onListChange: subscribeTo(chatListListeners),
+         remove: vi.fn(async id => setChats(chats.filter(chat => chat.id !== id))),
+         rename: vi.fn(async (id, title) => {
+            titles.set(id, title);
+            setChats(chats);
+         }),
+         retry: vi.fn(async () => undefined),
+         send: vi.fn(async ({ chatId = "new", content }) => {
+            const messages = chats.find(({ id }) => id === chatId)?.messages ?? [];
+            setChat({ id: chatId, messages: [...messages, { content, id: `m${messages.length}`, role: "user" }], streaming: true });
+            return chatId;
+         }),
+         stop: vi.fn(async () => undefined),
+         updateConnection: vi.fn(async ({ key, ...patch }) => {
+            connection = { ...connection, ...patch, hasKey: connection.hasKey || !!key };
+            for (const listener of connectionListeners) listener(connection);
+         }),
+      },
       idle: { onChange: () => () => undefined },
       image: { capture: vi.fn(), pick: vi.fn(async () => null), save: vi.fn(async () => null) },
       notifications: { test: vi.fn(async () => true) },
@@ -79,7 +121,7 @@ export function installFakeApi(initial: { todos?: Todo[]; update?: UpdateState }
       },
    };
    vi.stubGlobal("api", api);
-   return api;
+   return { ...api, setChat };
 }
 
 export function makeTodo(overrides: Partial<Todo> = {}): Todo {

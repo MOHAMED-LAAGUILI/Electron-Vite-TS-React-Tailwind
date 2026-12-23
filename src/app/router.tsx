@@ -1,5 +1,5 @@
 import { createHashRouter } from "react-router";
-import { AppLayout } from "@/components/layout/app-layout";
+import { AppLayout, PageFrame } from "@/components/layout/app-layout";
 import { RouteError } from "@/components/route-error";
 import { requireUser, SESSION_ROUTE_ID } from "./session";
 
@@ -19,12 +19,18 @@ export const router = createHashRouter([
                   // Below the layout, so that navigation survives a page that crashes.
                   ErrorBoundary: RouteError,
                   children: [
-                     { index: true, lazy: page(() => import("@/pages/dashboard")) },
-                     { lazy: page(() => import("@/pages/todos")), path: "todos" },
-                     { lazy: page(() => import("@/pages/system")), path: "system" },
-                     { lazy: page(() => import("@/pages/buttons")), path: "components/buttons" },
-                     { lazy: page(() => import("@/pages/about")), path: "about" },
-                     { lazy: page(() => import("@/pages/not-found")), path: "*" },
+                     { lazy: page(() => import("@/pages/chat")), path: "chat/:chatId?" },
+                     {
+                        Component: PageFrame,
+                        children: [
+                           { index: true, lazy: page(() => import("@/pages/dashboard")) },
+                           { lazy: page(() => import("@/pages/todos")), path: "todos" },
+                           { lazy: page(() => import("@/pages/system")), path: "system" },
+                           { lazy: page(() => import("@/pages/buttons")), path: "components/buttons" },
+                           { lazy: page(() => import("@/pages/about")), path: "about" },
+                           { lazy: page(() => import("@/pages/not-found")), path: "*" },
+                        ],
+                     },
                   ],
                },
             ],

@@ -12,13 +12,13 @@ The renderer never sees Electron or Node.js. Everything it can do is listed in `
 
 ## Main process
 
-| Folder      | Responsibility                                                  |
-| ----------- | --------------------------------------------------------------- |
-| `core/`     | Paths, the `app://` protocol, security rules and translations   |
-| `ipc/`      | Registers every channel, in `index.ts`                          |
-| `services/` | Features: settings, menus, tray, images, idle reminder, updates |
-| `store/`    | Reads and writes JSON files in the user data folder             |
-| `windows/`  | The main window and the activity bar                            |
+| Folder      | Responsibility                                                        |
+| ----------- | --------------------------------------------------------------------- |
+| `core/`     | Paths, the `app://` protocol, security rules and translations         |
+| `ipc/`      | Registers every channel, in `index.ts`                                |
+| `services/` | Features: settings, menus, tray, images, idle reminder, updates, chat |
+| `store/`    | Reads and writes JSON files in the user data folder                   |
+| `windows/`  | The main window and the activity bar                                  |
 
 ## Data flow
 
@@ -45,13 +45,22 @@ Only one copy runs per user. `main.ts` takes a lock at startup; a second launch 
 
 It does nothing in an app that is not packaged. To test it, build two installers with different versions and a `generic` publish provider that points to a local web server.
 
+## Chat
+
+The chat talks to an OpenAI-compatible server, by default the FreeLLMAPI app on the same computer.
+
+- `services/chat-api.ts` makes the requests, and `services/chat.ts` runs the answers. An answer being written lives in memory and is broadcast as `chat:changed`; it is saved to `chats.json` once it ends.
+- The API key is entered by the user and stored encrypted with `safeStorage`. The page can replace it but never read it. Changing to another server removes it. Never put a key in the code: the repository and the installers are public.
+- `isChatUrl` in `shared/chat.ts` allows plain `http:` only for this computer.
+- `src/components/chat/markdown.tsx` shows answers. They are untrusted: no HTML, no images, and links open in the browser.
+
 ## Security
 
 | Rule                                                                                      | Where                      |
 | ----------------------------------------------------------------------------------------- | -------------------------- |
 | Sandbox, context isolation, no Node.js in pages                                           | `windows/load-renderer.ts` |
 | Navigation to other sites and new windows are blocked; `https:` links open in the browser | `core/security.ts`         |
-| All device permissions (camera, location and so on) are denied                            | `core/security.ts`         |
+| All permissions (camera, location and so on) but copying are denied                       | `core/security.ts`         |
 | IPC refuses unknown pages and invalid arguments                                           | `ipc/handle.ts`            |
 | Built pages are served from `app://renderer`, not `file://`                               | `core/app-protocol.ts`     |
 | Strict Content Security Policy in builds; no remote scripts, images or requests           | `vite.config.ts`           |
@@ -79,11 +88,11 @@ The profile is a name and an email stored on this computer. It is **not** authen
 
 TypeScript reports a missing preload entry and a schema that does not match the contract. It does **not** report a channel that was never registered in step 4.
 
-To load something from the internet, you also have to allow it in the Content Security Policy.
+To load something from the internet in a page, you also have to allow it in the Content Security Policy. Requests from the main process, like those of the chat, need no change there.
 
 ## Adding a page
 
-Create `src/pages/<name>.tsx` with a default export, add it to `src/app/router.tsx`, and add a link in `src/components/layout/sidebar.tsx` (`PAGES`, or `COMPONENTS` for the section that shows UI components). Each page is loaded on demand.
+Create `src/pages/<name>.tsx` with a default export, add it to `src/app/router.tsx` (below `PageFrame`, unless it fills the window like the chat), and add a link in `src/components/layout/sidebar.tsx` (`PAGES`, or `COMPONENTS` for the section that shows UI components). Each page is loaded on demand.
 
 ## Adding a translation
 

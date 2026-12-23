@@ -1,7 +1,8 @@
 import { gooeyToast } from "goey-toast";
-import { Bell, Monitor, Moon, Palette, Search, SlidersHorizontal, Sun, X } from "lucide-react";
+import { Bell, MessageCircle, Monitor, Moon, Palette, Search, SlidersHorizontal, Sun, X } from "lucide-react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ConnectionForm } from "@/components/chat/connection-form";
 import { Segmented } from "@/components/segmented";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -231,6 +232,22 @@ function getSections(t: ReturnType<typeof useTranslation>["t"], settings: Settin
             },
          ],
          title: t("settings.general"),
+      },
+      {
+         icon: MessageCircle,
+         id: "chat",
+         rows: [
+            {
+               control: () => (
+                  <div className="w-72 shrink-0">
+                     <ConnectionForm />
+                  </div>
+               ),
+               hint: t("chat.connection.hint"),
+               label: t("chat.connection.title"),
+            },
+         ],
+         title: t("nav.chat"),
       },
       {
          icon: Bell,

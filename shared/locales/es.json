@@ -32,6 +32,40 @@
     "send": "Enviar",
     "subtitle": "Los botones de la aplicación, listos para probar."
   },
+  "chat": {
+    "answering": "Escribiendo una respuesta…",
+    "autoModel": "Automático",
+    "connection": {
+      "hint": "Inicia FreeLLMAPI y pega aquí su clave de API. La clave se guarda cifrada en este equipo.",
+      "invalidUrl": "Usa una dirección https, o http en este equipo.",
+      "key": "Clave de API",
+      "keySaved": "Guardada. Escribe otra para reemplazarla.",
+      "saved": "Conexión guardada",
+      "title": "Conectar con FreeLLMAPI",
+      "url": "Dirección del servidor"
+    },
+    "copied": "Copiado",
+    "copy": "Copiar",
+    "delete": "Eliminar",
+    "deleteHint": "«{{title}}» se eliminará para siempre.",
+    "deleteTitle": "¿Eliminar este chat?",
+    "disclaimer": "La IA puede equivocarse. Comprueba las respuestas importantes.",
+    "failure": {
+      "busy": "Los modelos están ocupados o se agotó su límite gratuito. Inténtalo de nuevo en un momento.",
+      "other": "No se pudo obtener la respuesta. Inténtalo de nuevo o elige otro modelo.",
+      "unauthorized": "Falta la clave de API o fue rechazada. Compruébala en los ajustes, en Chat.",
+      "unreachable": "FreeLLMAPI no respondió. Comprueba que está en marcha y que la dirección de los ajustes es correcta."
+    },
+    "greeting": "¿En qué puedo ayudarte, {{name}}?",
+    "model": "Modelo",
+    "options": "Opciones de «{{title}}»",
+    "placeholder": "Escribe un mensaje…",
+    "recents": "Recientes",
+    "rename": "Cambiar nombre",
+    "retry": "Intentar de nuevo",
+    "send": "Enviar",
+    "stop": "Detener"
+  },
   "color": {
     "blue": "Azul",
     "clay": "Arcilla",
@@ -114,11 +148,13 @@
   "nav": {
     "about": "Acerca de",
     "buttons": "Botones",
+    "chat": "Chat",
     "collapse": "Contraer la barra lateral",
     "components": "Componentes",
     "dashboard": "Panel",
     "expand": "Expandir la barra lateral",
     "main": "Navegación principal",
+    "newChat": "Nuevo chat",
     "settings": "Ajustes",
     "signOut": "Cerrar sesión",
     "skip": "Saltar al contenido",

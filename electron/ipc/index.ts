@@ -1,5 +1,17 @@
-import { newTodoSchema, settingsPatchSchema, todoIdSchema, todoPatchSchema, todoSchema, userSchema } from "../../shared/schemas";
+import {
+   chatConnectionPatchSchema,
+   chatIdSchema,
+   chatInputSchema,
+   chatTitleSchema,
+   newTodoSchema,
+   settingsPatchSchema,
+   todoIdSchema,
+   todoPatchSchema,
+   todoSchema,
+   userSchema,
+} from "../../shared/schemas";
 import i18n from "../core/i18n";
+import * as chat from "../services/chat";
 import * as image from "../services/image";
 import { notify } from "../services/notifications";
 import { getSettings, updateSettings } from "../services/settings";
@@ -7,6 +19,8 @@ import { getSystemInfo } from "../services/system-info";
 import { getTimer, pauseTimer, startTimer, stopTimer } from "../services/timer";
 import { getUpdate, installUpdate } from "../services/updater";
 import { authStore } from "../store/auth-store";
+import { chatConnectionStore } from "../store/chat-connection-store";
+import { chatStore } from "../store/chat-store";
 import { todoStore } from "../store/todo-store";
 import { broadcast } from "./broadcast";
 import { handle } from "./handle";
@@ -35,6 +49,20 @@ export function registerIpcHandlers(): void {
       return user;
    });
    handle("auth:logout", [], authStore.clear);
+
+   handle("chat:list", [], chatStore.list);
+   handle("chat:get", [chatIdSchema], chat.getChat);
+   handle("chat:send", [chatInputSchema], chat.sendMessage);
+   handle("chat:retry", [chatIdSchema], chat.retryAnswer);
+   handle("chat:stop", [chatIdSchema], chat.stopAnswer);
+   handle("chat:rename", [chatIdSchema, chatTitleSchema], chat.renameChat);
+   handle("chat:remove", [chatIdSchema], chat.removeChat);
+   handle("chat:list-models", [], chat.listModels);
+   handle("chat:get-connection", [], chatConnectionStore.get);
+   handle("chat:update-connection", [chatConnectionPatchSchema], async patch => {
+      await chatConnectionStore.update(patch);
+      broadcast("chat:connection-changed", chatConnectionStore.get());
+   });
 
    handle("image:capture", [], image.capture);
    handle("image:pick", [], image.pick);

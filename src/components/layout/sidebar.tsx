@@ -9,11 +9,13 @@ import {
    PanelLeft,
    Settings,
    SquareMousePointer,
+   SquarePen,
 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { useUser } from "@/app/session";
+import { ChatList } from "@/components/chat/chat-list";
 import { GooIndicator } from "@/components/goo";
 import { SettingsDialog } from "@/components/settings-dialog";
 import { Button } from "@/components/ui/button";
@@ -28,6 +30,7 @@ import { SidebarTooltip } from "./sidebar-tooltip";
 import { UpdateButton } from "./update-button";
 
 const PAGES = [
+   { icon: SquarePen, label: "nav.newChat", to: "/chat" },
    { icon: LayoutDashboard, label: "nav.dashboard", to: "/" },
    { icon: ListTodo, label: "nav.todos", to: "/todos" },
    { icon: Cpu, label: "nav.system", to: "/system" },
@@ -140,6 +143,7 @@ export function Sidebar() {
                   items={COMPONENTS}
                   label={t("nav.components")}
                />
+               {!collapsed && <ChatList />}
             </nav>
             <div className="my-2">
                <UpdateButton collapsed={collapsed} />

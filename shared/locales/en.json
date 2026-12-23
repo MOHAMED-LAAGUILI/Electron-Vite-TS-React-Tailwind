@@ -32,6 +32,40 @@
     "send": "Send",
     "subtitle": "The buttons of the app, ready to try."
   },
+  "chat": {
+    "answering": "Writing an answer…",
+    "autoModel": "Automatic",
+    "connection": {
+      "hint": "Start FreeLLMAPI and paste its API key here. The key is stored encrypted on this computer.",
+      "invalidUrl": "Use an https address, or http on this computer.",
+      "key": "API key",
+      "keySaved": "Saved. Enter a new key to replace it.",
+      "saved": "Connection saved",
+      "title": "Connect to FreeLLMAPI",
+      "url": "Server address"
+    },
+    "copied": "Copied",
+    "copy": "Copy",
+    "delete": "Delete",
+    "deleteHint": "“{{title}}” will be deleted for good.",
+    "deleteTitle": "Delete this chat?",
+    "disclaimer": "AI can make mistakes. Please check important answers.",
+    "failure": {
+      "busy": "The models are busy or their free limit is used up. Try again in a moment.",
+      "other": "The answer failed. Try again or choose another model.",
+      "unauthorized": "The API key is missing or was refused. Check it in the settings, under Chat.",
+      "unreachable": "FreeLLMAPI did not answer. Check that it is running and that the address in the settings is right."
+    },
+    "greeting": "How can I help you, {{name}}?",
+    "model": "Model",
+    "options": "Options for “{{title}}”",
+    "placeholder": "Write a message…",
+    "recents": "Recents",
+    "rename": "Rename",
+    "retry": "Try again",
+    "send": "Send",
+    "stop": "Stop"
+  },
   "color": {
     "blue": "Blue",
     "clay": "Clay",
@@ -113,11 +147,13 @@
   "nav": {
     "about": "About",
     "buttons": "Buttons",
+    "chat": "Chat",
     "collapse": "Collapse sidebar",
     "components": "Components",
     "dashboard": "Dashboard",
     "expand": "Expand sidebar",
     "main": "Main navigation",
+    "newChat": "New chat",
     "settings": "Settings",
     "signOut": "Sign out",
     "skip": "Skip to content",

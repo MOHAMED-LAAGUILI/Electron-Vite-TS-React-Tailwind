@@ -32,6 +32,40 @@
     "send": "Envoyer",
     "subtitle": "Les boutons de l'application, prêts à essayer."
   },
+  "chat": {
+    "answering": "Rédaction d'une réponse…",
+    "autoModel": "Automatique",
+    "connection": {
+      "hint": "Démarrez FreeLLMAPI et collez sa clé d'API ici. La clé est enregistrée chiffrée sur cet ordinateur.",
+      "invalidUrl": "Utilisez une adresse https, ou http sur cet ordinateur.",
+      "key": "Clé d'API",
+      "keySaved": "Enregistrée. Saisissez-en une autre pour la remplacer.",
+      "saved": "Connexion enregistrée",
+      "title": "Se connecter à FreeLLMAPI",
+      "url": "Adresse du serveur"
+    },
+    "copied": "Copié",
+    "copy": "Copier",
+    "delete": "Supprimer",
+    "deleteHint": "« {{title}} » sera supprimée définitivement.",
+    "deleteTitle": "Supprimer cette discussion ?",
+    "disclaimer": "L'IA peut se tromper. Vérifiez les réponses importantes.",
+    "failure": {
+      "busy": "Les modèles sont occupés ou leur limite gratuite est atteinte. Réessayez dans un instant.",
+      "other": "La réponse a échoué. Réessayez ou choisissez un autre modèle.",
+      "unauthorized": "La clé d'API est absente ou refusée. Vérifiez-la dans les paramètres, sous Discussion.",
+      "unreachable": "FreeLLMAPI n'a pas répondu. Vérifiez qu'il est lancé et que l'adresse dans les paramètres est correcte."
+    },
+    "greeting": "Comment puis-je vous aider, {{name}} ?",
+    "model": "Modèle",
+    "options": "Options de « {{title}} »",
+    "placeholder": "Écrivez un message…",
+    "recents": "Récentes",
+    "rename": "Renommer",
+    "retry": "Réessayer",
+    "send": "Envoyer",
+    "stop": "Arrêter"
+  },
   "color": {
     "blue": "Bleu",
     "clay": "Argile",
@@ -114,11 +148,13 @@
   "nav": {
     "about": "À propos",
     "buttons": "Boutons",
+    "chat": "Discussion",
     "collapse": "Réduire la barre latérale",
     "components": "Composants",
     "dashboard": "Tableau de bord",
     "expand": "Développer la barre latérale",
     "main": "Navigation principale",
+    "newChat": "Nouvelle discussion",
     "settings": "Paramètres",
     "signOut": "Se déconnecter",
     "skip": "Aller au contenu",
