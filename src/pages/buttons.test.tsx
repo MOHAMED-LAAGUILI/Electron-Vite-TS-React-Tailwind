@@ -8,10 +8,10 @@ beforeAll(() => initI18n("en"));
 
 test("shows each button, and the ripple button works without WebGL", async () => {
    render(<ButtonsPage />);
-   for (const name of ["Primary button", "Ripple shader button", "Rainbow button", "Interactive hover button"])
+   for (const name of ["Primary button", "Ripple shader buttons", "Rainbow button", "Interactive hover button"])
       expect(screen.getByRole("region", { name })).toBeInTheDocument();
 
-   const [, ripple] = screen.getAllByRole("button", { name: "Click me" });
-   await userEvent.click(ripple as HTMLElement);
-   expect(ripple?.querySelector(".animate-rippling")).toBeInTheDocument();
+   const ripple = screen.getByRole("button", { name: "Send" });
+   await userEvent.click(ripple);
+   expect(ripple.querySelector(".animate-rippling")).toBeInTheDocument();
 });

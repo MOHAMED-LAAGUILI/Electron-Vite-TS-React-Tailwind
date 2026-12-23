@@ -14,16 +14,22 @@
     "timer": "Minuteur"
   },
   "buttons": {
+    "continue": "Continuer",
+    "deploy": "Déployer",
     "disabled": "Désactivé",
+    "getStarted": "Commencer",
     "hover": "Bouton interactif au survol",
     "hoverHint": "Survolez-le : le point remplit le bouton et une flèche apparaît.",
     "label": "Cliquez ici",
+    "pay": "Payer 49,00 $",
     "primary": "Bouton principal",
     "primaryHint": "L'action principale d'une page, dans la couleur choisie dans les paramètres.",
     "rainbow": "Bouton arc-en-ciel",
     "rainbowHint": "Un arc-en-ciel animé brille autour de lui.",
-    "ripple": "Bouton à ondes",
-    "rippleHint": "Cliquez pour envoyer une onde à sa surface.",
+    "ripple": "Boutons à ondes",
+    "rippleHint": "Cliquez sur un bouton pour envoyer une onde à sa surface.",
+    "runAgent": "Lancer l'agent",
+    "send": "Envoyer",
     "subtitle": "Les boutons de l'application, prêts à essayer."
   },
   "color": {

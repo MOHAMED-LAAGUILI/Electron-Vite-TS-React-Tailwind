@@ -14,16 +14,22 @@
     "timer": "Temporizador"
   },
   "buttons": {
+    "continue": "Continuar",
+    "deploy": "Publicar",
     "disabled": "Desactivado",
+    "getStarted": "Empezar",
     "hover": "Botón interactivo",
     "hoverHint": "Pasa el puntero por encima: el punto llena el botón y aparece una flecha.",
     "label": "Haz clic",
+    "pay": "Pagar 49,00 $",
     "primary": "Botón principal",
     "primaryHint": "La acción principal de una página, con el color elegido en los ajustes.",
     "rainbow": "Botón arcoíris",
     "rainbowHint": "Un arcoíris en movimiento brilla a su alrededor.",
-    "ripple": "Botón con ondas",
-    "rippleHint": "Haz clic para enviar una onda por su superficie.",
+    "ripple": "Botones con ondas",
+    "rippleHint": "Haz clic en uno para enviar una onda por su superficie.",
+    "runAgent": "Ejecutar",
+    "send": "Enviar",
     "subtitle": "Los botones de la aplicación, listos para probar."
   },
   "color": {

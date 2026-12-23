@@ -14,16 +14,22 @@
     "timer": "Timer"
   },
   "buttons": {
+    "continue": "Continue",
+    "deploy": "Deploy",
     "disabled": "Disabled",
+    "getStarted": "Get started",
     "hover": "Interactive hover button",
     "hoverHint": "Point at it: the dot fills the button and an arrow appears.",
     "label": "Click me",
+    "pay": "Pay $49.00",
     "primary": "Primary button",
     "primaryHint": "The main action of a page, in the color picked in the settings.",
     "rainbow": "Rainbow button",
     "rainbowHint": "A moving rainbow glows around it.",
-    "ripple": "Ripple shader button",
-    "rippleHint": "Click it to send a wave across its surface.",
+    "ripple": "Ripple shader buttons",
+    "rippleHint": "Click one to send a wave across its surface.",
+    "runAgent": "Run agent",
+    "send": "Send",
     "subtitle": "The buttons of the app, ready to try."
   },
   "color": {
