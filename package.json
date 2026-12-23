@@ -2,7 +2,7 @@
   "name": "vite-electron-app",
   "appName": "App Global Name",
   "private": true,
-  "version": "3.6.0",
+  "version": "3.7.0",
   "author": "MOHAMED-LAAGUILI",
   "description": "An Electron application built with Vite",
   "homepage": "https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind",
