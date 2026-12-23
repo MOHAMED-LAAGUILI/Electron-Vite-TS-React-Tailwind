@@ -1,9 +1,50 @@
-import "./preload/activityBarBridge";
-import "./preload/authBridge";
-import "./preload/ipcRendererBridge";
-import "./preload/netStatusBridge";
-import "./preload/screenShotBridge";
-import "./preload/systemBridge";
-import "./preload/themeBridge";
-import "./preload/todoBridge";
-import "./preload/translationBridge";
+import { contextBridge, ipcRenderer } from "electron";
+import type { AppApi, EventChannel, EventChannels, InvokeChannel, InvokeChannels } from "../shared/ipc";
+
+// Neither helper is exposed itself: the renderer only ever gets functions bound to one channel.
+function invoke<C extends InvokeChannel>(channel: C) {
+   return (...args: Parameters<InvokeChannels[C]>): Promise<ReturnType<InvokeChannels[C]>> => ipcRenderer.invoke(channel, ...args);
+}
+
+function subscribe<C extends EventChannel>(channel: C) {
+   return (listener: (payload: EventChannels[C]) => void): (() => void) => {
+      const handler = (_event: Electron.IpcRendererEvent, payload: EventChannels[C]) => listener(payload);
+      ipcRenderer.on(channel, handler);
+      return () => {
+         ipcRenderer.off(channel, handler);
+      };
+   };
+}
+
+const api: AppApi = {
+   activityBar: { close: invoke("activity-bar:close") },
+   auth: { getUser: invoke("auth:get-user"), login: invoke("auth:login"), logout: invoke("auth:logout") },
+   idle: { onChange: subscribe("idle:changed") },
+   image: { capture: invoke("image:capture"), pick: invoke("image:pick"), save: invoke("image:save") },
+   notifications: { test: invoke("notifications:test") },
+   settings: { get: invoke("settings:get"), onChange: subscribe("settings:changed"), update: invoke("settings:update") },
+   system: { getInfo: invoke("system:get-info") },
+   timer: {
+      get: invoke("timer:get"),
+      onChange: subscribe("timer:changed"),
+      pause: invoke("timer:pause"),
+      start: invoke("timer:start"),
+      stop: invoke("timer:stop"),
+   },
+   todos: {
+      add: invoke("todos:add"),
+      list: invoke("todos:list"),
+      onChange: subscribe("todos:changed"),
+      remove: invoke("todos:remove"),
+      restore: invoke("todos:restore"),
+      update: invoke("todos:update"),
+   },
+   updates: {
+      check: invoke("updates:check"),
+      get: invoke("updates:get"),
+      install: invoke("updates:install"),
+      onChange: subscribe("updates:changed"),
+   },
+};
+
+contextBridge.exposeInMainWorld("api", api);

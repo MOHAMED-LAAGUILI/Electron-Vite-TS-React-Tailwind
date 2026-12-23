@@ -1,67 +1,47 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-
-  "assist": {
-    "actions": {
-      "source": {
-        "organizeImports": "on",
-        "useSortedKeys": "on"
-      }
-    },
-    "enabled": true,
-    "includes": ["**/*.{ts,tsx,json,js,jsx}"]
-  },
-
-  "files": {
-    "ignoreUnknown": true,
-    "includes": ["src/**/*.{ts,tsx,js,jsx,json}", "electron/**/*.{ts,tsx,js,jsx}", "global/**/*.{ts,tsx,js,jsx}"]
-  },
-
+  "vcs": { "clientKind": "git", "enabled": true, "useIgnoreFile": true },
+  "files": { "includes": ["**", "!bun.lock"] },
   "formatter": {
     "attributePosition": "multiline",
-    "enabled": true,
-    "formatWithErrors": true,
     "indentStyle": "space",
     "indentWidth": 3,
     "lineEnding": "lf",
-    "lineWidth": 140,
-    "useEditorconfig": false
+    "lineWidth": 140
   },
-
   "javascript": {
-    "formatter": {
-      "arrowParentheses": "asNeeded",
-      "attributePosition": "multiline",
-      "bracketSameLine": false,
-      "bracketSpacing": true,
-      "enabled": true,
-      "jsxQuoteStyle": "double",
-      "quoteProperties": "preserve",
-      "quoteStyle": "double",
-      "semicolons": "always",
-      "trailingCommas": "es5"
-    },
-    "linter": {
-      "enabled": false
-    }
+    "formatter": { "arrowParentheses": "asNeeded", "trailingCommas": "es5" }
   },
-
-  "json": {
-    "formatter": {
-      "enabled": true,
-      "indentWidth": 2
-    }
+  "json": { "formatter": { "indentWidth": 2 } },
+  "css": {
+    "formatter": { "indentWidth": 2 },
+    "parser": { "tailwindDirectives": true }
   },
-
+  "assist": {
+    "actions": { "source": { "organizeImports": "on" } }
+  },
   "linter": {
-    "enabled": false,
-    "rules": {
-      "recommended": true
-    }
+    "domains": { "react": "recommended", "test": "recommended" },
+    "rules": { "preset": "recommended" }
   },
-  "vcs": {
-    "clientKind": "git",
-    "enabled": true,
-    "useIgnoreFile": true
-  }
+  "overrides": [
+    {
+      "includes": ["src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "electron": "The renderer has no Node.js or Electron access. Use window.api.",
+                  "zod": "Import types from shared/schemas instead, to keep zod out of the renderer bundle."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

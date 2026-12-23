@@ -1,80 +1,46 @@
-import "./polyfills";
+import { app, nativeTheme } from "electron";
+import log from "electron-log/main";
+import { handleAppScheme, registerAppScheme } from "./core/app-protocol";
+import { initI18n } from "./core/i18n";
+import { hardenApp } from "./core/security";
+import { setWindowsIdentity } from "./core/windows-identity";
+import { registerIpcHandlers } from "./ipc";
+import { createAppMenu } from "./services/app-menu";
+import { startIdleMonitor } from "./services/idle";
+import { createTray } from "./services/tray";
+import { startUpdater } from "./services/updater";
+import { settingsStore } from "./store/settings-store";
+import { setActivityBarOpen } from "./windows/activity-bar-window";
+import { registerMainWindowEvents, showMainWindow } from "./windows/main-window";
 
-import { optimizer } from "@electron-toolkit/utils";
-import { app, BrowserWindow } from "electron";
-import log from "electron-log";
-import { APP_INFO } from "../global/app-info";
-import { createActivityBarWindow } from "./config/activity-bar-window";
-import { IdleReminder } from "./config/idle-reminder";
-import { createApplicationMenu } from "./config/menu-manager";
-import { showNotification } from "./config/notification";
-import { createTrayShortcut } from "./config/tray-shortcut";
-import { initUpdater } from "./config/update-manager";
-import { closeMainWindow, createWindow } from "./config/window-manager";
-import { registerActivityBarIpcHandlers } from "./ipc/activity-bar-ipc";
-import { registerAuthIpcHandlers } from "./ipc/auth-ipc";
-import { registerLanguageIpcHandlers } from "./ipc/lang-ipc";
-import { registerNetworkIpcHandlers } from "./ipc/network-ipc";
-import { registerScreenShotIpcHandlers } from "./ipc/screenshot-ipc";
-import { registerSystemIpcHandlers } from "./ipc/system-ipc";
-import { registerThemeIpcHandlers } from "./ipc/theme-ipc";
-import { registerTodoIpcHandlers } from "./ipc/todo-ipc";
+async function start(): Promise<void> {
+   await app.whenReady();
+   hardenApp();
+   handleAppScheme();
+   await initI18n();
 
-app.setAppUserModelId(`${APP_INFO.appName} - ${APP_INFO.version}`);
+   const { activityBar, theme } = settingsStore.get();
+   nativeTheme.themeSource = theme;
 
-app.on("window-all-closed", () => {
-   if (process.platform !== "darwin") {
-      closeMainWindow();
-      app.quit();
-   }
-});
+   registerIpcHandlers();
+   createAppMenu();
+   showMainWindow();
+   setActivityBarOpen(activityBar);
+   createTray();
+   startIdleMonitor();
+   startUpdater();
+}
 
-app.on("activate", () => {
-   if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow();
-   }
-});
+log.errorHandler.startCatching({ showDialog: false });
 
-app.on("before-quit", () => {});
-
-process.on('unhandledRejection', () => {
-  process.exit(1)
-})
-
-process.on("uncaughtException", err => {
-   console.log("uncaughtException: ", err);
-   log.info(`uncaughtException: ${err}`);
-});
-
-app.whenReady().then(() => {
-   //IPC handlers
-   registerActivityBarIpcHandlers();
-   registerTodoIpcHandlers();
-   registerAuthIpcHandlers();
-   registerThemeIpcHandlers();
-   registerNetworkIpcHandlers();
-   registerSystemIpcHandlers();
-   registerLanguageIpcHandlers();
-   registerScreenShotIpcHandlers();
-
-   optimizer.registerFramelessWindowIpc();
-
-   // main processes
-   createWindow();
-   createActivityBarWindow();
-   createApplicationMenu();
-   createTrayShortcut();
-   IdleReminder();
-   initUpdater();
-
-   /*
-   //logs
-   Logger({
-      appName: `${APP_INFO.appName}`,
-      version: `v ${APP_INFO.version}.`,
+if (app.requestSingleInstanceLock()) {
+   setWindowsIdentity();
+   registerAppScheme();
+   registerMainWindowEvents();
+   start().catch(error => {
+      log.error("Startup failed", error);
+      app.exit(1);
    });
-   */
-
-   // notification
-   showNotification("App is ready & running!");
-});
+} else {
+   app.quit();
+}

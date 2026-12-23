@@ -1,0 +1,210 @@
+TECH COMPANIES IN MOROCCO - PUBLISHED EMAILS
+Collected: 2026-12-23
+40 companies. This is a selection, not an official ranking.
+Emails were seen on the page listed as the source. No test emails were sent.
+
+[JOBS]    = recruitment address
+[GENERAL] = general contact, sales or support address
+(*)       = see the note under the entry
+
+
+A. COMPANIES YOU NAMED
+----------------------
+1. Capgemini Maroc
+   [JOBS] recrutementmaroc.ma@capgemini.com
+   [JOBS] careers.inmorocco.ma@capgemini.com
+   Source: https://www.capgemini.com/ma-en/contact-us/
+
+2. Oracle (*)
+   [GENERAL] contact_ww@oracle.com
+   [GENERAL] contact@oracle.com
+   Note: from Oracle's Africa offices page, not specific to Morocco.
+   Source: https://www.oracle.com/africa-fr/corporate/contact/field-offices/
+
+3. Brome Consulting & Technology
+   [GENERAL] info@brome.ma
+   Source: https://brome.consulting/en/contact/
+
+4. VISEO (*)
+   [GENERAL] contact@viseo.com
+   Note: group address in France, not specific to Morocco.
+   Source: https://www.viseo.com/legal/
+
+5. Wafa Assurance
+   [JOBS] rejoignez-nous@wafaassurance.co.ma
+   Source: https://www.wafaassurance.ma/fr/compagnie-assurance-maroc/emploi-recrutement
+
+6. CIH Bank (*)
+   [JOBS] candidatures.externes@cihbank.ma
+   Note: from a job board (dreamjob.ma), not confirmed on CIH's own site.
+   Official jobs site: https://recrutement.cihbank.ma/
+
+
+B. IT SERVICES, SOFTWARE AND CYBERSECURITY
+------------------------------------------
+7. HPS (Hightech Payment Systems)
+   [JOBS] careers@hps-worldwide.com
+   [GENERAL] sales@hps-worldwide.com
+   Source: https://www.hps-worldwide.com/contact-us
+
+8. Involys
+   [GENERAL] contact@involys.com
+   Source: https://involys.com/nous-contacter/
+
+9. Dataprotect
+   [JOBS] recrutement@dataprotect.ma
+   [GENERAL] contact@dataprotect.ma
+   Source: https://www.dataprotect.ma/carriere.html
+
+10. S2M
+   [GENERAL] contact@s2m.ma
+   Source: https://s2mworldwide.com/contact/
+
+11. M2M Group
+   [GENERAL] info@m2mgroup.com
+   Source: https://m2mgroup.com/
+
+12. Munisys
+   [GENERAL] contact@munisys.ma
+   Source: https://www.munisys.net.ma/en/legal
+
+13. Finatech Group
+   [GENERAL] contact@finatech.com
+   Source: https://www.finatech.com/contact/
+
+14. Adria Business & Technology
+   [JOBS] recrutement@adria-bt.com
+   [GENERAL] contact@adria-bt.com
+   Source: https://adria-bt.com/contact/
+
+15. Medtech
+   [JOBS] jobs@medtech.ma
+   Source: https://medtech.ma/carrieres/
+
+16. LMPS Group
+   [GENERAL] contact@lmps-group.com
+   Source: https://www.lmps-group.com/fr/annexes/contact/
+
+17. PowerM
+   [GENERAL] contact@powerm.ma
+   Source: https://powerm.ma/
+
+18. Gemadec
+   [GENERAL] gemadec@gemadec.com
+   Source: https://www.gemadec.com/contact/
+
+19. AGIRH
+   [GENERAL] contact@e-agirh.com
+   Source: https://agirh.net/contact.html
+
+20. Berger-Levrault Maroc (*)
+   [GENERAL] courrier@berger-levrault.com
+   Note: address on the Morocco site's legal page; may reach the group.
+   Source: https://www.berger-levrault.com/ma/mentions-legales/
+
+21. AIOX Labs
+   [GENERAL] start@aiox-labs.com
+   Source: https://www.aiox-labs.com/
+
+22. Nextronic
+   [GENERAL] contact@nextronic.io
+   Source: https://nextronic.io/en/contact
+
+23. Void
+   [GENERAL] casa@void.ma
+   Source: https://void.ma/contact/
+
+24. ETAFAT
+   [GENERAL] etafat@etafat.ma
+   Source: https://etafat.ma/contact/
+
+25. Inetum Maroc (*)
+   [JOBS] job.maroc@inetum.com
+   [JOBS] recrutement-maroc@inetum.com
+   Note: from third-party sites, not confirmed on Inetum's own site.
+   Source: https://www.dreamjob.ma/emploi/inetum-ouvre-plus-de-20-postes-a-saisir-dans-le-numerique/
+   Source: https://nearcasashore.com/gfi-maroc/
+
+26. ALTEN Maroc (*)
+   [GENERAL] communication.maroc@alten.com
+   Note: from the ALTEN Maroc Facebook page; not a jobs address.
+   Source: https://www.facebook.com/altenmaroc/
+
+
+C. TELECOM, HOSTING, DATA CENTERS AND IT DISTRIBUTION
+-----------------------------------------------------
+27. inwi (*)
+   [JOBS] recrutement@inwi.ma
+   Note: from an old LinkedIn post by inwi; may no longer be active.
+   Source: https://www.linkedin.com/posts/inwi_bonjour-dans-le-cadre-du-renforcement-de-activity-6451075649456218112-SgyF
+
+28. N+ONE Datacenters
+   [JOBS] hiring@nplusone.africa
+   [GENERAL] contact@nplusone.africa
+   Source: https://nplusone.africa/career/
+
+29. Genious Communications
+   [GENERAL] contact@genious.net
+   [GENERAL] sales@genious.net
+   Source: https://www.genious.net/en/company/contact-us
+
+30. Disway
+   [JOBS] emploi@disway.com
+   [GENERAL] serviceclients@disway.com
+   Source: https://www.disway.com/carri%C3%A8res-chez-disway
+
+31. Cires Technologies
+   [GENERAL] c.support@cirestechnologies.ma
+   Source: https://www.cirestechnologies.com/contact/
+
+
+D. FINTECH, PAYMENTS AND STARTUPS
+---------------------------------
+32. CMI (Centre Monetique Interbancaire)
+   [GENERAL] helpdesk@cmi.co.ma
+   Source: https://www.cmi.co.ma/fr/contact
+
+33. Naps
+   [JOBS] careers@naps.ma
+   [GENERAL] contact@naps.ma
+   Source: https://naps.ma/carrieres/
+
+34. Cash Plus
+   [GENERAL] contact@cashplus.ma
+   Source: https://www.cashplus.ma/service-client/nous-contacter
+
+35. Chari
+   [GENERAL] support@chari.ma
+   Source: https://www.chari.com/fr/contact
+
+36. YouCan
+   [GENERAL] support@youcan.shop
+   Source: https://youcan.shop/fr/privacy
+
+37. Agenz
+   [GENERAL] contact@agenz.ma
+   Source: https://agenz.ma/fr/contact
+
+
+E. CONSULTING AND BANKING
+-------------------------
+38. PwC Maroc
+   [JOBS] recrutement-maroc@ma.pwc.com
+   Source: https://pwcmaroc.pwc.fr/fr/pwc-au-maroc/carrieres.html
+
+39. Forvis Mazars Maroc
+   [GENERAL] info@mazars.ma
+   Source: https://www.forvismazars.com/ma/fr/contacts/nos-bureaux
+
+40. Attijariwafa bank
+   [GENERAL] crc@attijariwafa.com
+   Source: https://www.attijariwafabank.com/fr/contact-groupe
+
+
+NAMED BY YOU, BUT NO COMPANY EMAIL FOUND (not counted in the 40)
+----------------------------------------------------------------
+Only individual employees' addresses, or none, turned up. Use these pages:
+- Deloitte:  https://www.deloitte.com/ma/fr.html
+- SQLI:      https://www.sqli.com/ma-fr
+- CGI:       https://www.cgi.com/maroc/fr
+- BCG:       https://careers.bcg.com/locations/morocco

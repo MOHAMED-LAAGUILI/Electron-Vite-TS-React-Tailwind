@@ -15,6 +15,7 @@ out
 dist-ssr
 *.local
 release
+coverage
 .env
 
 # Editor directories and files

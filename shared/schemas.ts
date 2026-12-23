@@ -1,0 +1,47 @@
+/**
+ * Runtime schemas for everything that crosses the IPC boundary or is read from disk.
+ * The renderer must import types only from this file, so that zod stays out of its bundle.
+ */
+import { z } from "zod";
+import { LANGUAGES } from "./i18n";
+
+export const THEMES = ["system", "light", "dark"] as const;
+
+const id = z.string().min(1).max(100);
+const title = z.string().trim().min(1).max(200);
+const description = z.string().trim().max(2000);
+
+export const todoSchema = z.object({
+   completed: z.boolean(),
+   createdAt: z.string(),
+   description: z.string().optional(),
+   id,
+   title: z.string(),
+   updatedAt: z.string(),
+});
+export const todoIdSchema = id;
+export const newTodoSchema = z.object({ description: description.optional(), title });
+export const todoPatchSchema = z.object({ completed: z.boolean(), description, title }).partial();
+
+export const userSchema = z.object({
+   email: z.email().max(254),
+   name: z.string().trim().min(1).max(100),
+});
+
+export const settingsPatchSchema = z
+   .object({
+      activityBar: z.boolean(),
+      language: z.enum(LANGUAGES),
+      launchAtLogin: z.boolean(),
+      sidebarCollapsed: z.boolean(),
+      theme: z.enum(THEMES),
+   })
+   .partial();
+
+export type Theme = (typeof THEMES)[number];
+export type Todo = z.infer<typeof todoSchema>;
+export type NewTodo = z.infer<typeof newTodoSchema>;
+export type TodoPatch = z.infer<typeof todoPatchSchema>;
+export type User = z.infer<typeof userSchema>;
+export type SettingsPatch = z.infer<typeof settingsPatchSchema>;
+export type Settings = Required<SettingsPatch>;
