@@ -27,9 +27,9 @@
     "viewAll": "View all todos"
   },
   "error": {
-    "action": "Something went wrong. Please try again.",
     "description": "The page stopped working. Reloading usually fixes it.",
     "reload": "Reload",
+    "retry": "Please try again.",
     "title": "Something went wrong"
   },
   "idle": {
@@ -44,7 +44,7 @@
     "open": "Open image",
     "preview": "Preview of the current image",
     "save": "Save as…",
-    "saved": "Saved to {{path}}",
+    "saved": "Image saved",
     "title": "Screenshot"
   },
   "login": {
@@ -86,7 +86,6 @@
     "dashboard": "Dashboard",
     "expand": "Expand sidebar",
     "main": "Main navigation",
-    "profile": "Profile",
     "settings": "Settings",
     "signOut": "Sign out",
     "skip": "Skip to content",
@@ -100,11 +99,7 @@
   },
   "notifications": {
     "test": "Notifications are working.",
-    "unsupported": "Notifications are not available on this system."
-  },
-  "profile": {
-    "saved": "Profile saved",
-    "subtitle": "Stored only on this computer."
+    "unsupported": "Notifications are not available on this system"
   },
   "settings": {
     "activityBar": "Activity bar",
@@ -171,13 +166,17 @@
   "update": {
     "available": "Version {{version}} is available. Click to install it and restart.",
     "check": "Check for updates",
+    "checking": "Checking…",
+    "description": "The app closes to install the update and opens again by itself.",
     "downloading": "Downloading… {{percent}}%",
     "failed": "The update could not be installed. Try again later.",
     "hint": "Downloads and installs the update, then restarts the app",
     "install": "Update to {{version}}",
     "installing": "Installing…",
-    "latest": "You have the latest version.",
-    "unreachable": "Could not check for updates. Check your connection and try again.",
-    "unsupported": "Updates work only in the installed app."
+    "latest": "You have the latest version",
+    "title": "Updating to {{version}}",
+    "unreachable": "Could not check for updates",
+    "unreachableHint": "Check your connection and try again.",
+    "unsupported": "Updates work only in the installed app"
   }
 }

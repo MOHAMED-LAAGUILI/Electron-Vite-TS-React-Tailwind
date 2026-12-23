@@ -41,7 +41,7 @@ Only one copy runs per user. `main.ts` takes a lock at startup; a second launch 
 
 ## Updates
 
-`services/updater.ts` holds the state: `none`, `available`, `downloading` or `installing`. It announces each new version once. Nothing is downloaded until the user asks for it; after that it installs silently and restarts the app. A failure returns it to `available`, so the user can try again.
+`services/updater.ts` holds the state: `none`, `available`, `downloading` or `installing`. It announces each new version once. Nothing is downloaded until the user asks for it; after that a dialog and the taskbar button show the progress, and the app installs it silently and restarts. A failure returns it to `available`, so the user can try again.
 
 It does nothing in an app that is not packaged. To test it, build two installers with different versions and a `generic` publish provider that points to a local web server.
 

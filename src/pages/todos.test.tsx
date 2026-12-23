@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Toaster } from "sonner";
 import { beforeAll, expect, test, vi } from "vitest";
+import { Toaster } from "@/components/toaster";
 import { initI18n } from "@/lib/i18n";
 import { installFakeApi, makeTodo } from "@/test/fake-api";
 import type { Todo } from "../../shared/schemas";
@@ -62,7 +62,7 @@ test("a deleted todo can be brought back", async () => {
 
    await user.click(await screen.findByRole("button", { name: "Undo" }));
    expect(api.todos.restore).toHaveBeenCalledWith(makeTodo());
-   expect(await screen.findByText("Write tests")).toBeInTheDocument();
+   expect(await screen.findByRole("checkbox", { name: "Mark “Write tests” as done" })).toBeInTheDocument();
 });
 
 test("keeps what was typed and says so when saving fails", async () => {
@@ -73,6 +73,6 @@ test("keeps what was typed and says so when saving fails", async () => {
    await user.type(screen.getByLabelText("Title"), "Buy milk");
    await user.click(screen.getByRole("button", { name: "Add todo" }));
 
-   expect(await screen.findByText("Something went wrong. Please try again.")).toBeInTheDocument();
+   expect(await screen.findByText("Something went wrong")).toBeInTheDocument();
    expect(screen.getByLabelText("Title")).toHaveValue("Buy milk");
 });

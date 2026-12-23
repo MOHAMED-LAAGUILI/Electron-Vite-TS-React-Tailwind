@@ -161,3 +161,27 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Toasts: the app's colors, and a place next to the sidebar instead of on top of it. */
+.gooey-wrapper {
+  --gooey-fill: var(--popover);
+  --gooey-border: var(--border);
+  --gooey-border-width: 1px;
+  --gooey-title-text: var(--popover-foreground);
+  --gooey-description: var(--muted-foreground);
+  --gooey-title-default: var(--primary);
+  --gooey-title-info: var(--primary);
+  --gooey-title-error: var(--destructive);
+  --gooey-action-default-bg: var(--primary);
+  --gooey-action-default-bg-hover: var(--primary);
+  --gooey-action-default-bg-active: var(--primary);
+  --gooey-action-default-fg: var(--primary-foreground);
+  --gooey-progress-track: var(--muted);
+  --gooey-progress-default: var(--primary);
+  --gooey-progress-info: var(--primary);
+  --gooey-progress-error: var(--destructive);
+}
+section [data-sonner-toaster][data-x-position="left"] {
+  left: 15.5rem;
+  font-family: var(--font-sans);
+}

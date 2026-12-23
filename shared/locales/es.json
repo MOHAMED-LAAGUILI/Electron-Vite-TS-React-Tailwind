@@ -28,9 +28,9 @@
     "viewAll": "Ver todas las tareas"
   },
   "error": {
-    "action": "Algo salió mal. Inténtalo de nuevo.",
     "description": "La página dejó de funcionar. Recargarla suele solucionarlo.",
     "reload": "Recargar",
+    "retry": "Inténtalo de nuevo.",
     "title": "Algo salió mal"
   },
   "idle": {
@@ -45,7 +45,7 @@
     "open": "Abrir imagen",
     "preview": "Vista previa de la imagen actual",
     "save": "Guardar como…",
-    "saved": "Guardado en {{path}}",
+    "saved": "Imagen guardada",
     "title": "Captura de pantalla"
   },
   "login": {
@@ -87,7 +87,6 @@
     "dashboard": "Panel",
     "expand": "Expandir la barra lateral",
     "main": "Navegación principal",
-    "profile": "Perfil",
     "settings": "Ajustes",
     "signOut": "Cerrar sesión",
     "skip": "Saltar al contenido",
@@ -101,11 +100,7 @@
   },
   "notifications": {
     "test": "Las notificaciones funcionan.",
-    "unsupported": "Las notificaciones no están disponibles en este sistema."
-  },
-  "profile": {
-    "saved": "Perfil guardado",
-    "subtitle": "Se guarda solo en este equipo."
+    "unsupported": "Las notificaciones no están disponibles en este sistema"
   },
   "settings": {
     "activityBar": "Barra de actividad",
@@ -172,13 +167,17 @@
   "update": {
     "available": "La versión {{version}} está disponible. Haz clic para instalarla y reiniciar.",
     "check": "Buscar actualizaciones",
+    "checking": "Buscando…",
+    "description": "La aplicación se cerrará para instalar la actualización y se abrirá de nuevo sola.",
     "downloading": "Descargando… {{percent}} %",
     "failed": "No se pudo instalar la actualización. Inténtalo más tarde.",
     "hint": "Descarga e instala la actualización y reinicia la aplicación",
     "install": "Actualizar a {{version}}",
     "installing": "Instalando…",
-    "latest": "Tienes la última versión.",
-    "unreachable": "No se pudieron buscar actualizaciones. Comprueba tu conexión e inténtalo de nuevo.",
-    "unsupported": "Las actualizaciones solo funcionan en la aplicación instalada."
+    "latest": "Tienes la última versión",
+    "title": "Actualizando a {{version}}",
+    "unreachable": "No se pudieron buscar actualizaciones",
+    "unreachableHint": "Comprueba tu conexión e inténtalo de nuevo.",
+    "unsupported": "Las actualizaciones solo funcionan en la aplicación instalada"
   }
 }

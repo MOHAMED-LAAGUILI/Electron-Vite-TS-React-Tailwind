@@ -39,6 +39,12 @@ export function showMainWindow(): void {
    window.focus();
 }
 
+/** Shows progress on the taskbar button: from 0 to 1, "busy" when the end is unknown, or null for none. */
+export function setTaskbarProgress(progress: number | "busy" | null): void {
+   // Electron reads a value above 1 as busy, and a negative one as none.
+   window?.setProgressBar(progress === "busy" ? 2 : (progress ?? -1));
+}
+
 export function getMainWindow(): BrowserWindow | null {
    return window;
 }

@@ -1,4 +1,4 @@
-import { ChevronLeft, Cpu, Info, LayoutDashboard, ListTodo, LogOut, type LucideIcon, Settings, UserRound } from "lucide-react";
+import { ChevronLeft, Cpu, Info, LayoutDashboard, ListTodo, LogOut, type LucideIcon, Settings } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation, useNavigate } from "react-router";
@@ -18,7 +18,6 @@ const LINKS = [
    { icon: LayoutDashboard, label: "nav.dashboard", to: "/" },
    { icon: ListTodo, label: "nav.todos", to: "/todos" },
    { icon: Cpu, label: "nav.system", to: "/system" },
-   { icon: UserRound, label: "nav.profile", to: "/profile" },
    { icon: Settings, label: "nav.settings", to: "/settings" },
    { icon: Info, label: "nav.about", to: "/about" },
 ] as const satisfies { icon: LucideIcon; label: string; to: string }[];

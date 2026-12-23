@@ -1,6 +1,6 @@
+import { gooeyToast } from "goey-toast";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -20,7 +20,7 @@ export default function SettingsPage() {
 
    const testNotification = () =>
       attempt(async () => {
-         if (!(await window.api.notifications.test())) toast.error(t("notifications.unsupported"));
+         if (!(await window.api.notifications.test())) gooeyToast.error(t("notifications.unsupported"));
       });
 
    return (

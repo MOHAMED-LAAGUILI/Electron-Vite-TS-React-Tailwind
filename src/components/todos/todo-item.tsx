@@ -1,7 +1,7 @@
+import { gooeyToast } from "goey-toast";
 import { Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { attempt } from "@/lib/attempt";
@@ -20,7 +20,8 @@ export function TodoItem({ todo }: { todo: Todo }) {
    const remove = () =>
       attempt(async () => {
          await window.api.todos.remove(id);
-         toast(t("todos.deleted"), {
+         gooeyToast(t("todos.deleted"), {
+            description: title,
             action: { label: t("todos.undo"), onClick: () => void attempt(() => window.api.todos.restore(todo)) },
          });
       });

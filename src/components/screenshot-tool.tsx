@@ -1,6 +1,6 @@
+import { gooeyToast } from "goey-toast";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { Section } from "@/components/section";
 import { Button } from "@/components/ui/button";
 import { attempt } from "@/lib/attempt";
@@ -24,7 +24,7 @@ export function ScreenshotTool() {
    const save = () =>
       attempt(async () => {
          const path = await window.api.image.save();
-         if (path) toast.success(t("image.saved", { path }));
+         if (path) gooeyToast.success(t("image.saved"), { description: path });
       });
 
    return (

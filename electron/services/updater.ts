@@ -1,13 +1,17 @@
 import { EventEmitter } from "node:events";
+import { setTimeout as wait } from "node:timers/promises";
 import { app } from "electron";
 import log from "electron-log/main";
 import electronUpdater from "electron-updater";
 import type { UpdateCheck, UpdateState } from "../../shared/ipc";
 import i18n from "../core/i18n";
 import { broadcast } from "../ipc/broadcast";
+import { setTaskbarProgress, showMainWindow } from "../windows/main-window";
 import { notify } from "./notifications";
 
 const CHECK_INTERVAL_MS = 60 * 60 * 1000;
+/** Long enough to read that the app is about to close and restart. */
+const RESTART_NOTICE_MS = 2000;
 
 const changes = new EventEmitter<{ changed: [] }>();
 let state: UpdateState = { status: "none" };
@@ -25,6 +29,8 @@ function setState(next: UpdateState): void {
    state = next;
    broadcast("updates:changed", state);
    changes.emit("changed");
+   if (state.status === "downloading") setTaskbarProgress(state.percent / 100);
+   else setTaskbarProgress(state.status === "installing" ? "busy" : null);
 }
 
 /** Looks for a newer release, and announces each new version once. */
@@ -44,21 +50,24 @@ export async function checkForUpdate(): Promise<UpdateCheck> {
    return "available";
 }
 
-/** Downloads the update, installs it without questions and starts the new version. */
+/** Downloads the update, installs it without questions and starts the new version. The window shows the progress. */
 export async function installUpdate(): Promise<void> {
    if (state.status !== "available") return;
    const { version } = state;
    const { autoUpdater } = electronUpdater;
 
+   // The click may have come from the tray or a notification.
+   showMainWindow();
    setState({ percent: 0, status: "downloading", version });
    try {
       await autoUpdater.downloadUpdate();
       setState({ status: "installing", version });
+      await wait(RESTART_NOTICE_MS);
       autoUpdater.quitAndInstall(true, true);
    } catch (error) {
       log.error("Update failed", error);
       setState({ status: "available", version });
-      // A notification, because the click may have come from the tray or a notification with no window open.
+      // A notification, because the user may have switched to another app during the download.
       notify(i18n.t("update.failed"));
    }
 }
