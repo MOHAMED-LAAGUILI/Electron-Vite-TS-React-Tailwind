@@ -6,6 +6,7 @@ import { hardenApp } from "./core/security";
 import { setWindowsIdentity } from "./core/windows-identity";
 import { registerIpcHandlers } from "./ipc";
 import { createAppMenu } from "./services/app-menu";
+import { enableContextMenu } from "./services/context-menu";
 import { startIdleMonitor } from "./services/idle";
 import { createTray } from "./services/tray";
 import { startUpdater } from "./services/updater";
@@ -24,6 +25,7 @@ async function start(): Promise<void> {
 
    registerIpcHandlers();
    createAppMenu();
+   enableContextMenu();
    showMainWindow();
    setActivityBarOpen(activityBar);
    createTray();
