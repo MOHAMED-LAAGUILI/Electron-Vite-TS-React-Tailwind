@@ -48,6 +48,7 @@
     "title": "Screenshot"
   },
   "login": {
+    "demo": "Or try the app with a demo profile",
     "description": "Your name and email stay on this computer. There is no account or password.",
     "email": "Email",
     "name": "Name",

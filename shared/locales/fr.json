@@ -49,6 +49,7 @@
     "title": "Capture d'écran"
   },
   "login": {
+    "demo": "Ou essayez l'application avec un profil de démonstration",
     "description": "Votre nom et votre e-mail restent sur cet ordinateur. Il n'y a ni compte ni mot de passe.",
     "email": "E-mail",
     "name": "Nom",

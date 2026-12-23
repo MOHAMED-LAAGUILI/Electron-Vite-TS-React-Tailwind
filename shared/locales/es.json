@@ -49,6 +49,7 @@
     "title": "Captura de pantalla"
   },
   "login": {
+    "demo": "O prueba la aplicación con un perfil de demostración",
     "description": "Tu nombre y tu correo se quedan en este equipo. No hay cuenta ni contraseña.",
     "email": "Correo electrónico",
     "name": "Nombre",
