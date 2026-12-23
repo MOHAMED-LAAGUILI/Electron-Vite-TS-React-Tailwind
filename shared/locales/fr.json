@@ -43,6 +43,7 @@
   },
   "common": {
     "cancel": "Annuler",
+    "close": "Fermer",
     "save": "Enregistrer"
   },
   "dashboard": {
@@ -136,14 +137,18 @@
   "settings": {
     "activityBar": "Barre d'activité",
     "activityBarHint": "Une petite barre toujours visible qui affiche votre prochaine tâche.",
+    "appearance": "Apparence",
     "colorHint": "Pour les boutons, les éléments actifs et la barre d'activité.",
+    "general": "Général",
     "languageHint": "Change aussi les menus et la zone de notification.",
     "launchAtLogin": "Lancer à l'ouverture de session",
     "launchAtLoginHint": "Démarre l'application quand vous ouvrez votre session.",
+    "noResults": "Aucun paramètre trouvé.",
     "notifications": "Notifications",
     "notificationsHint": "Vérifiez que les notifications système vous parviennent.",
+    "notificationsSystem": "Notifications système",
     "notificationsTest": "Envoyer un test",
-    "subtitle": "Les changements s'appliquent immédiatement.",
+    "search": "Rechercher",
     "themeHint": "Système suit votre système d'exploitation."
   },
   "status": {

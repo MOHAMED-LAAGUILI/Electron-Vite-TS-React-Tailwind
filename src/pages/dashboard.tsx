@@ -24,7 +24,7 @@ export default function DashboardPage() {
             title={t("dashboard.title", { name })}
             subtitle={t("dashboard.subtitle")}
          />
-         <div className="grid items-start gap-4 lg:grid-cols-2 lg:*:last:col-span-2">
+         <div className="grid gap-4 lg:grid-cols-2 lg:*:last:col-span-2">
             {openTodos && (
                <Section title={t("dashboard.openTodos", { count: openTodos.length })}>
                   {openTodos.length === 0 ? (

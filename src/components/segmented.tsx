@@ -21,7 +21,7 @@ export function Segmented<T extends string>({ label, onChange, options, value, .
    return (
       <fieldset
          {...props}
-         className="w-fit shrink-0 rounded-2xl glass p-1"
+         className="w-fit shrink-0 rounded-2xl bg-muted/50 p-0.5"
       >
          <legend className="sr-only">{label}</legend>
          <div className="relative isolate grid auto-cols-fr grid-flow-col">
@@ -39,9 +39,10 @@ export function Segmented<T extends string>({ label, onChange, options, value, .
                   aria-pressed={option.value === value}
                   title={Icon && option.label}
                   className={cn(
-                     "relative grid h-9 place-items-center rounded-xl text-sm font-medium text-muted-foreground outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring",
-                     Icon ? "w-9 hover:text-primary-foreground" : "px-5 hover:text-foreground",
-                     option.value === value && "text-primary-foreground hover:text-primary-foreground"
+                     "relative grid h-8 place-items-center rounded-xl text-sm font-medium text-muted-foreground outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring",
+                     "hover:text-foreground",
+                     Icon ? "w-9" : "px-4",
+                     option.value === value && "text-foreground"
                   )}
                   onClick={event => onChange(option.value, event.currentTarget)}
                   onPointerEnter={() => setHovered(index)}

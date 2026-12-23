@@ -23,7 +23,6 @@ export const router = createHashRouter([
                      { lazy: page(() => import("@/pages/todos")), path: "todos" },
                      { lazy: page(() => import("@/pages/system")), path: "system" },
                      { lazy: page(() => import("@/pages/buttons")), path: "components/buttons" },
-                     { lazy: page(() => import("@/pages/settings")), path: "settings" },
                      { lazy: page(() => import("@/pages/about")), path: "about" },
                      { lazy: page(() => import("@/pages/not-found")), path: "*" },
                   ],

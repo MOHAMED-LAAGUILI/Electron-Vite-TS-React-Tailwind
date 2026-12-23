@@ -31,7 +31,7 @@ The main process owns all state.
 
 Because of step 4, components do not update their own copy after a change.
 
-Settings work the same way. `updateSettings()` is the only place that changes one, whether the change comes from the settings page, the menu or the tray.
+Settings work the same way. `updateSettings()` is the only place that changes one, whether the change comes from the settings dialog, the menu or the tray.
 
 The theme needs no code in the renderer: the main process sets `nativeTheme.themeSource`, which changes `prefers-color-scheme`, and the CSS follows.
 
@@ -62,8 +62,9 @@ The profile is a name and an email stored on this computer. It is **not** authen
 ## Look and motion
 
 - The colors follow the look of Claude: warm ivory and charcoal with a clay accent, and serif headings (`font-heading`). Avoid cool grays.
-- The user picks the primary color in the settings. To add one, extend `PRIMARY_COLORS` in `shared/schemas.ts`, `COLOR_OPTIONS` in `src/pages/settings.tsx`, `src/index.css` and the `color` texts.
-- `glass` (in `src/index.css`) is the frosted panel. `Backdrop` draws the colors it blurs. With reduced transparency switched on in the operating system, panels become solid.
+- The user picks the primary color in the settings. To add one, extend `PRIMARY_COLORS` in `shared/schemas.ts`, `COLOR_OPTIONS` in `src/components/settings-dialog.tsx`, `src/index.css` and the `color` texts.
+- `panel` (in `src/index.css`) is a card: flat, with a thin border and barely a shadow. Dialogs and menus use `bg-popover`, a border and a larger shadow.
+- The settings are a dialog, `src/components/settings-dialog.tsx`. Add a row to a section in `getSections`; the search finds it by its label and hint.
 - `goo` melts nearby shapes into each other. It would melt text as well, so it goes on a separate layer behind the content, as in `GooIndicator` and `ActivityBar`.
 - `revealTheme` uncovers a new theme in a growing circle. The main process still switches it, so there is no `dark` class. The native menus ask the main window to do it (`theme:requested`).
 - `ease-goo` is the spring used for movement. All motion stops when the operating system asks for reduced motion.

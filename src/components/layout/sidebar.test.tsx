@@ -42,3 +42,11 @@ test("the components group opens to show its pages, and closes again", async () 
    await userEvent.click(group);
    expect(screen.queryByRole("link", { name: "Buttons" })).not.toBeInTheDocument();
 });
+
+test("opens the settings over the page", async () => {
+   renderSidebar();
+   await userEvent.click(await screen.findByRole("button", { name: "Settings" }));
+   expect(await screen.findByRole("dialog", { name: "Settings" })).toBeInTheDocument();
+   await userEvent.click(screen.getByRole("button", { name: "Close" }));
+   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});

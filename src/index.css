@@ -13,12 +13,6 @@
 /* Warm neutrals after the look of Claude: ivory and charcoal, never pure gray or blue. */
 :root {
   color-scheme: light dark;
-  --glow-1: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 30%, transparent), transparent);
-  --glow-2: radial-gradient(closest-side, #e3dacc, transparent);
-  --glow-3: radial-gradient(closest-side, #eadfc9, transparent);
-  --glass: rgb(255 255 255 / 62%);
-  --glass-edge: rgb(255 255 255 / 80%);
-  --glass-shadow: rgb(61 61 58 / 18%);
   --background: #faf9f5;
   --sidebar: #f5f4ed;
   --foreground: #141413;
@@ -49,12 +43,6 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --glow-1: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 38%, transparent), transparent);
-    --glow-2: radial-gradient(closest-side, #3d3a33, transparent);
-    --glow-3: radial-gradient(closest-side, #3a302a, transparent);
-    --glass: rgb(48 48 46 / 60%);
-    --glass-edge: rgb(250 249 245 / 10%);
-    --glass-shadow: rgb(0 0 0 / 45%);
     --background: #1f1e1d;
     --sidebar: #1a1918;
     --foreground: #faf9f5;
@@ -112,16 +100,11 @@
   }
 }
 
-@utility glass {
-  border: 1px solid var(--glass-edge);
-  background: var(--glass);
-  box-shadow: 0 12px 32px -16px var(--glass-shadow);
-  backdrop-filter: blur(28px) saturate(1.6);
-
-  @media (prefers-reduced-transparency: reduce) {
-    background: var(--popover);
-    backdrop-filter: none;
-  }
+/* A card: flat, with a thin border and barely a shadow. */
+@utility panel {
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
 }
 
 /* Needs <GooFilter /> in the page. Put only plain shapes inside, because text would melt too. */

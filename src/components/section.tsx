@@ -11,7 +11,7 @@ export function Section({ children, description, title }: SectionProps) {
    return (
       <section
          aria-labelledby={headingId}
-         className="rounded-3xl glass p-6"
+         className="rounded-2xl panel p-6"
       >
          <h2
             id={headingId}

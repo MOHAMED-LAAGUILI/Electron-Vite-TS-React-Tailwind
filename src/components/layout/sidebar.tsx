@@ -15,7 +15,9 @@ import { useTranslation } from "react-i18next";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { useUser } from "@/app/session";
 import { GooIndicator } from "@/components/goo";
+import { SettingsDialog } from "@/components/settings-dialog";
 import { Button } from "@/components/ui/button";
+import { DialogTrigger } from "@/components/ui/dialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useOnline } from "@/hooks/use-online";
 import { useSettings } from "@/hooks/use-settings";
@@ -29,11 +31,13 @@ const PAGES = [
    { icon: LayoutDashboard, label: "nav.dashboard", to: "/" },
    { icon: ListTodo, label: "nav.todos", to: "/todos" },
    { icon: Cpu, label: "nav.system", to: "/system" },
-   { icon: Settings, label: "nav.settings", to: "/settings" },
    { icon: Info, label: "nav.about", to: "/about" },
 ] as const satisfies NavItem[];
 
 const COMPONENTS = [{ icon: SquareMousePointer, label: "nav.buttons", to: "/components/buttons" }] as const satisfies NavItem[];
+
+const ROW =
+   "relative flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset";
 
 interface NavItem {
    icon: LucideIcon;
@@ -117,6 +121,20 @@ export function Sidebar() {
                   collapsed={collapsed}
                   items={PAGES}
                />
+               <SettingsDialog>
+                  <SidebarTooltip
+                     enabled={collapsed}
+                     label={t("nav.settings")}
+                  >
+                     <DialogTrigger className={cn(ROW, "hover:bg-muted/60")}>
+                        <RowContent
+                           collapsed={collapsed}
+                           icon={Settings}
+                           label={t("nav.settings")}
+                        />
+                     </DialogTrigger>
+                  </SidebarTooltip>
+               </SettingsDialog>
                <NavSection
                   collapsed={collapsed}
                   items={COMPONENTS}
@@ -179,10 +197,9 @@ function NavList({ collapsed, items }: NavListProps) {
                axis="y"
                active={items.findIndex(({ to }) => to === pathname)}
                count={items.length}
-               tone="neutral"
             />
          </li>
-         {items.map(({ icon: Icon, label, to }) => (
+         {items.map(({ icon, label, to }) => (
             <li key={to}>
                <SidebarTooltip
                   enabled={collapsed}
@@ -191,22 +208,31 @@ function NavList({ collapsed, items }: NavListProps) {
                   <NavLink
                      to={to}
                      end
-                     className={cn(
-                        "relative flex h-9 items-center gap-3 rounded-xl px-2.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-                        to !== pathname && "hover:bg-muted/60"
-                     )}
+                     className={cn(ROW, to !== pathname && "hover:bg-muted/60")}
                   >
-                     <Icon
-                        aria-hidden
-                        className="size-4 shrink-0"
+                     <RowContent
+                        collapsed={collapsed}
+                        icon={icon}
+                        label={t(label)}
                      />
-                     {/* Only fades out, so that screen readers still get it. */}
-                     <span className={cn("truncate transition-opacity duration-300", collapsed && "opacity-0")}>{t(label)}</span>
                   </NavLink>
                </SidebarTooltip>
             </li>
          ))}
       </ul>
+   );
+}
+
+function RowContent({ collapsed, icon: Icon, label }: { collapsed: boolean; icon: LucideIcon; label: string }) {
+   return (
+      <>
+         <Icon
+            aria-hidden
+            className="size-4 shrink-0"
+         />
+         {/* Only fades out, so that screen readers still get it. */}
+         <span className={cn("truncate transition-opacity duration-300", collapsed && "opacity-0")}>{label}</span>
+      </>
    );
 }
 

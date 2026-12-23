@@ -43,6 +43,7 @@
   },
   "common": {
     "cancel": "Cancel",
+    "close": "Close",
     "save": "Save"
   },
   "dashboard": {
@@ -135,14 +136,18 @@
   "settings": {
     "activityBar": "Activity bar",
     "activityBarHint": "A small always-on-top bar that shows your next todo.",
+    "appearance": "Appearance",
     "colorHint": "Used for buttons, highlights and the activity bar.",
+    "general": "General",
     "languageHint": "Also changes the menus and the tray.",
     "launchAtLogin": "Launch at login",
     "launchAtLoginHint": "Start the app when you sign in to your computer.",
+    "noResults": "No settings found.",
     "notifications": "Notifications",
     "notificationsHint": "Check that system notifications reach you.",
+    "notificationsSystem": "System notifications",
     "notificationsTest": "Send a test",
-    "subtitle": "Changes apply immediately.",
+    "search": "Search",
     "themeHint": "System follows your operating system."
   },
   "status": {

@@ -17,7 +17,7 @@ Electron desktop app: Vite, React, TypeScript, Tailwind. Use Bun, not npm. Read 
 - Change settings only with `updateSettings()`.
 - Wrap user actions in `attempt()` so that failures reach the user.
 - All visible text is translated: add keys to `en`, `es` and `fr` in `shared/locales/`.
-- Style with the color tokens in `src/index.css` (`bg-card`, `text-muted-foreground`), not fixed colors. Panels use `glass`; `goo` goes only on layers without text (see "Look and motion" in the architecture doc). Icon-only buttons need an `aria-label`.
+- Style with the color tokens in `src/index.css` (`bg-card`, `text-muted-foreground`), not fixed colors. Cards use `panel`; `goo` goes only on layers without text (see "Look and motion" in the architecture doc). Icon-only buttons need an `aria-label`.
 - `src/components/ui/` comes from shadcn/ui; add more with `bunx shadcn@latest add <name>`, then remove what it adds beyond the component.
 - Everything is bundled, so all packages are `devDependencies`. A package with native code would need changes in `electron-builder.yml`.
 

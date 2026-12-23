@@ -29,7 +29,7 @@ export default function TodosPage() {
             title={t("nav.todos")}
             subtitle={todos && t("todos.progress", { done: todos.filter(FILTERS.done).length, total: todos.length })}
          />
-         <div className="rounded-3xl glass p-6">
+         <div className="rounded-2xl panel p-6">
             <TodoForm
                submitLabel={t("todos.add")}
                onSubmit={todo => attempt(() => window.api.todos.add(todo))}
@@ -44,7 +44,7 @@ export default function TodosPage() {
             />
          </div>
          {visible?.length === 0 && (
-            <Empty className="rounded-3xl glass">
+            <Empty className="rounded-2xl panel">
                <EmptyHeader>
                   <EmptyTitle>{t("todos.empty")}</EmptyTitle>
                   {filter === "all" && <EmptyDescription>{t("todos.emptyHint")}</EmptyDescription>}
@@ -52,7 +52,7 @@ export default function TodosPage() {
             </Empty>
          )}
          {!!visible?.length && (
-            <ul className="divide-y rounded-3xl glass">
+            <ul className="divide-y rounded-2xl panel">
                {visible.map(todo => (
                   <TodoItem
                      key={todo.id}
