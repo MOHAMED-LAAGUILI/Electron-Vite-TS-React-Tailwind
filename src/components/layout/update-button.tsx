@@ -27,7 +27,7 @@ export function UpdateButton({ collapsed }: { collapsed: boolean }) {
             size="lg"
             disabled={!isAvailable}
             title={collapsed ? undefined : t("update.hint")}
-            className="w-full animate-page-in justify-start gap-3 px-[11px] disabled:opacity-100"
+            className="w-full animate-page-in justify-start gap-3 px-[9px] disabled:opacity-100"
             onClick={() => attempt(window.api.updates.install)}
          >
             {update.status === "downloading" && (

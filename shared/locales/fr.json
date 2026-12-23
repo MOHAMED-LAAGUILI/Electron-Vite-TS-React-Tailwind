@@ -13,6 +13,19 @@
     "stop": "Arrêter le minuteur",
     "timer": "Minuteur"
   },
+  "buttons": {
+    "disabled": "Désactivé",
+    "hover": "Bouton interactif au survol",
+    "hoverHint": "Survolez-le : le point remplit le bouton et une flèche apparaît.",
+    "label": "Cliquez ici",
+    "primary": "Bouton principal",
+    "primaryHint": "L'action principale d'une page, dans la couleur choisie dans les paramètres.",
+    "rainbow": "Bouton arc-en-ciel",
+    "rainbowHint": "Un arc-en-ciel animé brille autour de lui.",
+    "ripple": "Bouton à ondes",
+    "rippleHint": "Cliquez pour envoyer une onde à sa surface.",
+    "subtitle": "Les boutons de l'application, prêts à essayer."
+  },
   "color": {
     "blue": "Bleu",
     "clay": "Argile",
@@ -93,7 +106,9 @@
   },
   "nav": {
     "about": "À propos",
+    "buttons": "Boutons",
     "collapse": "Réduire la barre latérale",
+    "components": "Composants",
     "dashboard": "Tableau de bord",
     "expand": "Développer la barre latérale",
     "main": "Navigation principale",

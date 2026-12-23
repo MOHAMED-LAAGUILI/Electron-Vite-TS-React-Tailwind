@@ -29,10 +29,12 @@ interface GooIndicatorProps {
    count: number;
    /** Position of the item under the pointer, or null for none. A droplet flows to it from the selected item. Leave it out for no droplet. */
    hovered?: number | null;
+   /** The primary color, or a quiet gray. */
+   tone?: "primary" | "neutral";
 }
 
 /** Marks the selected item in a row or column of equally sized items. Two shapes move at different speeds, which stretches it like a liquid. */
-export function GooIndicator({ active, axis, count, hovered }: GooIndicatorProps) {
+export function GooIndicator({ active, axis, count, hovered, tone = "primary" }: GooIndicatorProps) {
    const cell = (index: number): React.CSSProperties => ({
       [axis === "x" ? "width" : "height"]: `${100 / count}%`,
       transform: `translate${axis.toUpperCase()}(${Math.max(index, 0) * 100}%)`,
@@ -43,19 +45,23 @@ export function GooIndicator({ active, axis, count, hovered }: GooIndicatorProps
    return (
       <div
          aria-hidden
-         className={cn("pointer-events-none absolute inset-0 goo transition-opacity", active < 0 && "opacity-0")}
+         className={cn(
+            "pointer-events-none absolute inset-0 goo transition-opacity",
+            tone === "primary" ? "text-primary" : "text-muted",
+            active < 0 && "opacity-0"
+         )}
       >
          <div
             className={cn(cellClass, "duration-300 ease-out")}
             style={cell(active)}
          >
-            <div className="size-full rounded-xl bg-primary" />
+            <div className="size-full rounded-xl bg-current" />
          </div>
          <div
             className={cn(cellClass, "duration-450 ease-out")}
             style={cell(active)}
          >
-            <div className="size-full scale-x-95 rounded-2xl bg-primary" />
+            <div className="size-full scale-x-95 rounded-2xl bg-current" />
          </div>
          {hovered !== undefined && (
             <div
@@ -64,7 +70,7 @@ export function GooIndicator({ active, axis, count, hovered }: GooIndicatorProps
             >
                <div
                   className={cn(
-                     "aspect-square h-full rounded-full bg-primary transition-transform duration-300",
+                     "aspect-square h-full rounded-full bg-current transition-transform duration-300",
                      showDroplet ? "scale-100" : "scale-0"
                   )}
                />

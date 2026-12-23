@@ -1,4 +1,15 @@
-import { ChevronLeft, Cpu, Info, LayoutDashboard, ListTodo, LogOut, type LucideIcon, Settings } from "lucide-react";
+import {
+   ChevronDown,
+   Cpu,
+   Info,
+   LayoutDashboard,
+   ListTodo,
+   LogOut,
+   type LucideIcon,
+   PanelLeft,
+   Settings,
+   SquareMousePointer,
+} from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useLocation, useNavigate } from "react-router";
@@ -14,21 +25,26 @@ import { APP_INFO } from "../../../shared/app-info";
 import { SidebarTooltip } from "./sidebar-tooltip";
 import { UpdateButton } from "./update-button";
 
-const LINKS = [
+const PAGES = [
    { icon: LayoutDashboard, label: "nav.dashboard", to: "/" },
    { icon: ListTodo, label: "nav.todos", to: "/todos" },
    { icon: Cpu, label: "nav.system", to: "/system" },
    { icon: Settings, label: "nav.settings", to: "/settings" },
    { icon: Info, label: "nav.about", to: "/about" },
-] as const satisfies { icon: LucideIcon; label: string; to: string }[];
+] as const satisfies NavItem[];
+
+const COMPONENTS = [{ icon: SquareMousePointer, label: "nav.buttons", to: "/components/buttons" }] as const satisfies NavItem[];
+
+interface NavItem {
+   icon: LucideIcon;
+   label: string;
+   to: string;
+}
 
 export function Sidebar() {
    const { t } = useTranslation();
    const navigate = useNavigate();
-   const { pathname } = useLocation();
    const user = useUser();
-   const [hovered, setHovered] = useState<number | null>(null);
-
    const settings = useSettings();
 
    const signOut = () =>
@@ -42,8 +58,6 @@ export function Sidebar() {
 
    const collapsed = settings.sidebarCollapsed;
    const toggleLabel = t(collapsed ? "nav.expand" : "nav.collapse");
-   // Labels only fade out, so that screen readers still get them.
-   const labelClass = cn("truncate transition-opacity duration-300", collapsed && "opacity-0");
 
    return (
       // Not hoverable, because reaching for a tooltip would block the ones of the items next to it.
@@ -53,24 +67,11 @@ export function Sidebar() {
       >
          <aside
             className={cn(
-               "relative my-3 ms-3 flex shrink-0 flex-col rounded-2xl glass p-2 transition-[width] duration-300 ease-out",
-               // Exactly one square navigation item plus the padding and border.
-               collapsed ? "w-[calc(3.5rem+2px)]" : "w-52"
+               "flex shrink-0 flex-col overflow-hidden border-e bg-sidebar p-2 transition-[width] duration-300 ease-out",
+               // Exactly one square item plus the padding and border.
+               collapsed ? "w-[calc(3.25rem+1px)]" : "w-60"
             )}
          >
-            <button
-               type="button"
-               aria-expanded={!collapsed}
-               aria-label={toggleLabel}
-               title={toggleLabel}
-               className="absolute -end-3 top-4 z-10 grid size-6 place-items-center rounded-full border border-muted-foreground/40 bg-popover shadow-sm outline-none transition duration-500 ease-goo hover:scale-115 hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-90"
-               onClick={() => attempt(() => window.api.settings.update({ sidebarCollapsed: !collapsed }))}
-            >
-               <ChevronLeft
-                  aria-hidden
-                  className={cn("size-3.5 transition-transform duration-500 ease-goo", collapsed && "rotate-180")}
-               />
-            </button>
             {/* A button, because a "#content" link would be taken for a route by the hash router. */}
             <div className="sr-only focus-within:not-sr-only">
                <Button
@@ -80,67 +81,65 @@ export function Sidebar() {
                   {t("nav.skip")}
                </Button>
             </div>
-            <div className="flex items-center gap-2 p-2 pb-3">
-               <img
-                  src="/icons/256x256.png"
-                  alt=""
-                  className="size-6 shrink-0"
-               />
-               <p className={cn("text-sm font-semibold tracking-tight", labelClass)}>{APP_INFO.name}</p>
-            </div>
-            <nav aria-label={t("nav.main")}>
-               <ul
-                  className="relative isolate"
-                  onPointerLeave={() => setHovered(null)}
-               >
-                  <li
-                     aria-hidden
-                     className="contents"
-                  >
-                     <GooIndicator
-                        axis="y"
-                        active={LINKS.findIndex(({ to }) => to === pathname)}
-                        count={LINKS.length}
-                        hovered={hovered}
+            <div className="mb-3 flex h-9 items-center">
+               {!collapsed && (
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5 ps-2">
+                     <img
+                        src="/icons/256x256.png"
+                        alt=""
+                        className="size-5 shrink-0"
                      />
-                  </li>
-                  {LINKS.map(({ icon: Icon, label, to }, index) => (
-                     <li
-                        key={to}
-                        onPointerEnter={() => setHovered(index)}
-                     >
-                        <SidebarTooltip
-                           enabled={collapsed}
-                           label={t(label)}
-                        >
-                           <NavLink
-                              to={to}
-                              end
-                              className={cn(
-                                 "group relative flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring",
-                                 to === pathname ? "text-primary-foreground" : "text-foreground"
-                              )}
-                           >
-                              <Icon
-                                 aria-hidden
-                                 className="size-4 shrink-0 transition duration-300 group-hover:scale-110 group-hover:text-primary-foreground"
-                              />
-                              <span className={labelClass}>{t(label)}</span>
-                           </NavLink>
-                        </SidebarTooltip>
-                     </li>
-                  ))}
-               </ul>
+                     <p className="truncate text-sm font-semibold tracking-tight">{APP_INFO.name}</p>
+                  </div>
+               )}
+               <SidebarTooltip
+                  enabled={collapsed}
+                  label={toggleLabel}
+               >
+                  <Button
+                     variant="ghost"
+                     size="icon-lg"
+                     aria-expanded={!collapsed}
+                     aria-label={toggleLabel}
+                     title={collapsed ? undefined : toggleLabel}
+                     className="aria-expanded:bg-transparent"
+                     onClick={() => attempt(() => window.api.settings.update({ sidebarCollapsed: !collapsed }))}
+                  >
+                     <PanelLeft aria-hidden />
+                  </Button>
+               </SidebarTooltip>
+            </div>
+            <nav
+               aria-label={t("nav.main")}
+               className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto [scrollbar-width:thin]"
+            >
+               <NavList
+                  collapsed={collapsed}
+                  items={PAGES}
+               />
+               <NavSection
+                  collapsed={collapsed}
+                  items={COMPONENTS}
+                  label={t("nav.components")}
+               />
             </nav>
-            <div className="mt-auto mb-2">
+            <div className="my-2">
                <UpdateButton collapsed={collapsed} />
             </div>
-            <div className="flex items-center gap-1 border-t pt-2">
+            <div className="-mx-2 flex items-center gap-2.5 border-t px-2 pt-2">
                {!collapsed && (
-                  <div className="min-w-0 flex-1 ps-2">
-                     <p className="truncate text-sm font-medium">{user.name}</p>
-                     <NetworkStatus email={user.email} />
-                  </div>
+                  <>
+                     <span
+                        aria-hidden
+                        className="ms-1 grid size-7 shrink-0 place-items-center rounded-full bg-foreground text-xs font-semibold text-background uppercase"
+                     >
+                        {user.name.charAt(0)}
+                     </span>
+                     <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium">{user.name}</p>
+                        <NetworkStatus email={user.email} />
+                     </div>
+                  </>
                )}
                <SidebarTooltip
                   enabled={collapsed}
@@ -151,7 +150,6 @@ export function Sidebar() {
                      size="icon-lg"
                      aria-label={t("nav.signOut")}
                      title={collapsed ? undefined : t("nav.signOut")}
-                     className="size-10"
                      onClick={signOut}
                   >
                      <LogOut aria-hidden />
@@ -160,6 +158,92 @@ export function Sidebar() {
             </div>
          </aside>
       </TooltipProvider>
+   );
+}
+
+interface NavListProps {
+   collapsed: boolean;
+   items: typeof PAGES | typeof COMPONENTS;
+}
+
+function NavList({ collapsed, items }: NavListProps) {
+   const { t } = useTranslation();
+   const { pathname } = useLocation();
+   return (
+      <ul className="relative isolate">
+         <li
+            aria-hidden
+            className="contents"
+         >
+            <GooIndicator
+               axis="y"
+               active={items.findIndex(({ to }) => to === pathname)}
+               count={items.length}
+               tone="neutral"
+            />
+         </li>
+         {items.map(({ icon: Icon, label, to }) => (
+            <li key={to}>
+               <SidebarTooltip
+                  enabled={collapsed}
+                  label={t(label)}
+               >
+                  <NavLink
+                     to={to}
+                     end
+                     className={cn(
+                        "relative flex h-9 items-center gap-3 rounded-xl px-2.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                        to !== pathname && "hover:bg-muted/60"
+                     )}
+                  >
+                     <Icon
+                        aria-hidden
+                        className="size-4 shrink-0"
+                     />
+                     {/* Only fades out, so that screen readers still get it. */}
+                     <span className={cn("truncate transition-opacity duration-300", collapsed && "opacity-0")}>{t(label)}</span>
+                  </NavLink>
+               </SidebarTooltip>
+            </li>
+         ))}
+      </ul>
+   );
+}
+
+/** Pages under a small heading that shows and hides them. */
+function NavSection({ label, ...list }: NavListProps & { label: string }) {
+   const { pathname } = useLocation();
+   const [open, setOpen] = useState(() => list.items.some(({ to }) => to === pathname));
+   return (
+      <div className="mt-5">
+         <SidebarTooltip
+            enabled={list.collapsed}
+            label={label}
+         >
+            <button
+               type="button"
+               aria-expanded={open}
+               aria-label={label}
+               className="flex h-8 w-full items-center gap-1.5 rounded-xl px-2.5 text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+               onClick={() => setOpen(!open)}
+            >
+               {!list.collapsed && <span className="truncate">{label}</span>}
+               <ChevronDown
+                  aria-hidden
+                  className={cn(
+                     "size-3.5 shrink-0 transition-transform duration-300 ease-goo",
+                     list.collapsed && "mx-px",
+                     !open && "-rotate-90"
+                  )}
+               />
+            </button>
+         </SidebarTooltip>
+         {open && (
+            <div className="animate-page-in">
+               <NavList {...list} />
+            </div>
+         )}
+      </div>
    );
 }
 

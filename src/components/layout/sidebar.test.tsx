@@ -9,18 +9,36 @@ import { Sidebar } from "./sidebar";
 
 beforeAll(() => initI18n("en"));
 
-test("the button collapses the sidebar, whose items then show their names as tooltips", async () => {
+function renderSidebar() {
    installFakeApi();
    const loader = () => ({ email: "ada@example.com", name: "Ada" });
    render(
       <RouterProvider
-         router={createMemoryRouter([{ element: <Sidebar />, id: SESSION_ROUTE_ID, HydrateFallback: () => null, loader, path: "/" }])}
+         router={createMemoryRouter([{ element: <Sidebar />, id: SESSION_ROUTE_ID, HydrateFallback: () => null, loader, path: "/*" }])}
       />
    );
+}
+
+test("the button collapses the sidebar, whose items then show their names as tooltips", async () => {
+   renderSidebar();
 
    await userEvent.click(await screen.findByRole("button", { name: "Collapse sidebar" }));
    expect(await screen.findByRole("button", { name: "Expand sidebar" })).toBeInTheDocument();
 
    await userEvent.hover(screen.getByRole("link", { name: "Todos" }));
    expect(await screen.findByRole("tooltip")).toHaveTextContent("Todos");
+});
+
+test("the components group opens to show its pages, and closes again", async () => {
+   renderSidebar();
+   const group = await screen.findByRole("button", { name: "Components" });
+   expect(group).toHaveAttribute("aria-expanded", "false");
+   expect(screen.queryByRole("link", { name: "Buttons" })).not.toBeInTheDocument();
+
+   await userEvent.click(group);
+   await userEvent.click(screen.getByRole("link", { name: "Buttons" }));
+   expect(await screen.findByRole("link", { current: "page", name: "Buttons" })).toBeInTheDocument();
+
+   await userEvent.click(group);
+   expect(screen.queryByRole("link", { name: "Buttons" })).not.toBeInTheDocument();
 });

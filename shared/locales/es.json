@@ -13,6 +13,19 @@
     "stop": "Detener el temporizador",
     "timer": "Temporizador"
   },
+  "buttons": {
+    "disabled": "Desactivado",
+    "hover": "Botón interactivo",
+    "hoverHint": "Pasa el puntero por encima: el punto llena el botón y aparece una flecha.",
+    "label": "Haz clic",
+    "primary": "Botón principal",
+    "primaryHint": "La acción principal de una página, con el color elegido en los ajustes.",
+    "rainbow": "Botón arcoíris",
+    "rainbowHint": "Un arcoíris en movimiento brilla a su alrededor.",
+    "ripple": "Botón con ondas",
+    "rippleHint": "Haz clic para enviar una onda por su superficie.",
+    "subtitle": "Los botones de la aplicación, listos para probar."
+  },
   "color": {
     "blue": "Azul",
     "clay": "Arcilla",
@@ -93,7 +106,9 @@
   },
   "nav": {
     "about": "Acerca de",
+    "buttons": "Botones",
     "collapse": "Contraer la barra lateral",
+    "components": "Componentes",
     "dashboard": "Panel",
     "expand": "Expandir la barra lateral",
     "main": "Navegación principal",

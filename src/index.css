@@ -20,6 +20,7 @@
   --glass-edge: rgb(255 255 255 / 80%);
   --glass-shadow: rgb(61 61 58 / 18%);
   --background: #faf9f5;
+  --sidebar: #f5f4ed;
   --foreground: #141413;
   --card: #ffffff;
   --popover: #ffffff;
@@ -38,6 +39,12 @@
   --primary-foreground: #ffffff;
   --destructive-foreground: var(--color-red-700);
   --radius: 0.45rem;
+  /* The rainbow button. */
+  --color-1: oklch(66.2% 0.225 25.9);
+  --color-2: oklch(60.4% 0.26 302);
+  --color-3: oklch(69.6% 0.165 251);
+  --color-4: oklch(80.2% 0.134 225);
+  --color-5: oklch(90.7% 0.231 133);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -49,6 +56,7 @@
     --glass-edge: rgb(250 249 245 / 10%);
     --glass-shadow: rgb(0 0 0 / 45%);
     --background: #1f1e1d;
+    --sidebar: #1a1918;
     --foreground: #faf9f5;
     --card: #262624;
     --popover: #30302e;
@@ -154,6 +162,27 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-sidebar: var(--sidebar);
+  --animate-rippling: rippling var(--duration) ease-out;
+  --animate-rainbow: rainbow var(--speed, 2s) infinite linear;
+
+  @keyframes rippling {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+  @keyframes rainbow {
+    0% {
+      background-position: 0%;
+    }
+    100% {
+      background-position: 200%;
+    }
+  }
 }
 
 @layer base {
@@ -212,6 +241,6 @@
   --gooey-progress-error: var(--destructive);
 }
 section [data-sonner-toaster][data-x-position="left"] {
-  left: 15.5rem;
+  left: 16rem;
   font-family: var(--font-sans);
 }

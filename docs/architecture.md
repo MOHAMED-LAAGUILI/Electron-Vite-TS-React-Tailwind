@@ -82,7 +82,7 @@ To load something from the internet, you also have to allow it in the Content Se
 
 ## Adding a page
 
-Create `src/pages/<name>.tsx` with a default export, add it to `src/app/router.tsx`, and add a link in `src/components/layout/sidebar.tsx`. Each page is loaded on demand.
+Create `src/pages/<name>.tsx` with a default export, add it to `src/app/router.tsx`, and add a link in `src/components/layout/sidebar.tsx` (`PAGES`, or `COMPONENTS` for the section that shows UI components). Each page is loaded on demand.
 
 ## Adding a translation
 

@@ -13,6 +13,19 @@
     "stop": "Stop timer",
     "timer": "Timer"
   },
+  "buttons": {
+    "disabled": "Disabled",
+    "hover": "Interactive hover button",
+    "hoverHint": "Point at it: the dot fills the button and an arrow appears.",
+    "label": "Click me",
+    "primary": "Primary button",
+    "primaryHint": "The main action of a page, in the color picked in the settings.",
+    "rainbow": "Rainbow button",
+    "rainbowHint": "A moving rainbow glows around it.",
+    "ripple": "Ripple shader button",
+    "rippleHint": "Click it to send a wave across its surface.",
+    "subtitle": "The buttons of the app, ready to try."
+  },
   "color": {
     "blue": "Blue",
     "clay": "Clay",
@@ -92,7 +105,9 @@
   },
   "nav": {
     "about": "About",
+    "buttons": "Buttons",
     "collapse": "Collapse sidebar",
+    "components": "Components",
     "dashboard": "Dashboard",
     "expand": "Expand sidebar",
     "main": "Main navigation",
