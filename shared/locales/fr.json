@@ -1,0 +1,183 @@
+{
+  "about": {
+    "author": "Auteur",
+    "license": "Licence",
+    "subtitle": "Version et détails techniques.",
+    "version": "Version"
+  },
+  "activityBar": {
+    "close": "Masquer la barre d'activité",
+    "idle": "Aucune tâche en cours",
+    "pause": "Mettre le minuteur en pause",
+    "start": "Démarrer le minuteur",
+    "stop": "Arrêter le minuteur",
+    "timer": "Minuteur"
+  },
+  "common": {
+    "cancel": "Annuler",
+    "save": "Enregistrer"
+  },
+  "dashboard": {
+    "allDone": "Il ne reste rien à faire.",
+    "memory": "Mémoire utilisée",
+    "openTodos_one": "{{count}} tâche en cours",
+    "openTodos_many": "{{count}} de tâches en cours",
+    "openTodos_other": "{{count}} tâches en cours",
+    "subtitle": "Voici où vous en êtes.",
+    "title": "Bonjour {{name}}",
+    "viewAll": "Voir toutes les tâches"
+  },
+  "error": {
+    "action": "Une erreur s'est produite. Réessayez.",
+    "description": "La page a cessé de fonctionner. La recharger suffit en général.",
+    "reload": "Recharger",
+    "title": "Une erreur s'est produite"
+  },
+  "idle": {
+    "action": "Me revoilà",
+    "description": "Vous êtes inactif depuis 5 minutes. Une pause, ou on continue ?",
+    "title": "Toujours là ?"
+  },
+  "image": {
+    "capture": "Capturer la fenêtre",
+    "description": "Capturez cette fenêtre ou ouvrez une image, puis enregistrez une copie.",
+    "fileType": "Images",
+    "open": "Ouvrir une image",
+    "preview": "Aperçu de l'image actuelle",
+    "save": "Enregistrer sous…",
+    "saved": "Enregistré dans {{path}}",
+    "title": "Capture d'écran"
+  },
+  "login": {
+    "description": "Votre nom et votre e-mail restent sur cet ordinateur. Il n'y a ni compte ni mot de passe.",
+    "email": "E-mail",
+    "name": "Nom",
+    "submit": "Continuer",
+    "title": "Créez votre profil"
+  },
+  "menu": {
+    "close": "Fermer la fenêtre",
+    "copy": "Copier",
+    "cut": "Couper",
+    "edit": "Édition",
+    "file": "Fichier",
+    "forceReload": "Forcer le rechargement",
+    "help": "Aide",
+    "language": "Langue",
+    "minimize": "Réduire",
+    "open": "Ouvrir {{app}}",
+    "paste": "Coller",
+    "quit": "Quitter",
+    "redo": "Rétablir",
+    "reload": "Recharger",
+    "reportIssue": "Signaler un problème",
+    "resetZoom": "Taille réelle",
+    "selectAll": "Tout sélectionner",
+    "sourceCode": "Code source",
+    "toggleDevTools": "Afficher ou masquer les outils de développement",
+    "toggleFullscreen": "Activer ou désactiver le plein écran",
+    "undo": "Annuler",
+    "view": "Affichage",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière"
+  },
+  "nav": {
+    "about": "À propos",
+    "collapse": "Réduire la barre latérale",
+    "dashboard": "Tableau de bord",
+    "expand": "Développer la barre latérale",
+    "main": "Navigation principale",
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "signOut": "Se déconnecter",
+    "skip": "Aller au contenu",
+    "system": "Système",
+    "todos": "Tâches"
+  },
+  "notFound": {
+    "action": "Aller au tableau de bord",
+    "description": "Cette page n'existe pas ou a été déplacée.",
+    "title": "Page introuvable"
+  },
+  "notifications": {
+    "test": "Les notifications fonctionnent.",
+    "unsupported": "Les notifications ne sont pas disponibles sur ce système."
+  },
+  "profile": {
+    "saved": "Profil enregistré",
+    "subtitle": "Conservé uniquement sur cet ordinateur."
+  },
+  "settings": {
+    "activityBar": "Barre d'activité",
+    "activityBarHint": "Une petite barre toujours visible qui affiche votre prochaine tâche.",
+    "languageHint": "Change aussi les menus et la zone de notification.",
+    "launchAtLogin": "Lancer à l'ouverture de session",
+    "launchAtLoginHint": "Démarre l'application quand vous ouvrez votre session.",
+    "notifications": "Notifications",
+    "notificationsHint": "Vérifiez que les notifications système vous parviennent.",
+    "notificationsTest": "Envoyer un test",
+    "subtitle": "Les changements s'appliquent immédiatement.",
+    "themeHint": "Système suit votre système d'exploitation."
+  },
+  "status": {
+    "offline": "Hors ligne",
+    "online": "En ligne"
+  },
+  "system": {
+    "arch": "Architecture",
+    "cores": "Cœurs logiques",
+    "cpu": "Processeur",
+    "homedir": "Dossier personnel",
+    "host": "Système d'exploitation",
+    "hostname": "Nom de l'ordinateur",
+    "loadAverage": "Charge (1, 5, 15 min)",
+    "memory": "Mémoire",
+    "memoryUsage": "{{used}} sur {{total}} utilisés",
+    "model": "Modèle",
+    "name": "Nom",
+    "network": "Réseau",
+    "release": "Version",
+    "shell": "Shell",
+    "speed": "Fréquence",
+    "subtitle": "Informations en direct sur cet ordinateur.",
+    "uptime": "Temps d'activité",
+    "user": "Utilisateur",
+    "username": "Nom d'utilisateur"
+  },
+  "theme": {
+    "dark": "Sombre",
+    "light": "Clair",
+    "system": "Système",
+    "title": "Thème"
+  },
+  "todos": {
+    "add": "Ajouter une tâche",
+    "all": "Toutes",
+    "delete": "Supprimer « {{title}} »",
+    "deleted": "Tâche supprimée",
+    "description": "Description",
+    "descriptionPlaceholder": "Détails (facultatif)",
+    "done": "Terminées",
+    "edit": "Modifier « {{title}} »",
+    "empty": "Aucune tâche ici",
+    "emptyHint": "Ajoutez-en une avec le formulaire ci-dessus.",
+    "filter": "Filtrer les tâches",
+    "open": "En cours",
+    "progress": "{{done}} sur {{total}} terminées",
+    "title": "Titre",
+    "titlePlaceholder": "Que faut-il faire ?",
+    "toggle": "Marquer « {{title}} » comme terminée",
+    "undo": "Annuler"
+  },
+  "update": {
+    "available": "La version {{version}} est disponible. Cliquez pour l'installer et redémarrer.",
+    "check": "Rechercher des mises à jour",
+    "downloading": "Téléchargement… {{percent}} %",
+    "failed": "La mise à jour n'a pas pu être installée. Réessayez plus tard.",
+    "hint": "Télécharge et installe la mise à jour, puis redémarre l'application",
+    "install": "Mettre à jour vers {{version}}",
+    "installing": "Installation…",
+    "latest": "Vous avez la dernière version.",
+    "unsupported": "Les mises à jour ne fonctionnent que dans l'application installée."
+  }
+}

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json
+appId: com.mohamedlaaguili.viteelectronapp # Same as APP_ID in electron/main.ts
+productName: App Global Name
+
+directories:
+   buildResources: build
+   output: release
+
+# Everything is bundled by Vite, so node_modules is not shipped.
+files:
+   - dist/**
+   - dist-electron/**
+   - package.json
+
+# Chromium's own strings (context menus, dialogs), only for the languages the app has.
+electronLanguages: [en-US, es, fr]
+
+electronFuses:
+   runAsNode: false
+   enableCookieEncryption: true
+   enableNodeOptionsEnvironmentVariable: false
+   enableNodeCliInspectArguments: false
+   enableEmbeddedAsarIntegrityValidation: true
+   onlyLoadAppFromAsar: true
+   grantFileProtocolExtraPrivileges: false # The renderer is served from app://
+
+win:
+   target: nsis
+   artifactName: ${name}-setup-${version}.${ext} # No spaces: GitHub renames files that have them, and the updater would miss them
+nsis:
+   oneClick: false
+   allowToChangeInstallationDirectory: true
+   installerLanguages: [en_US, es_ES, fr_FR]
+   license: LICENSE
+
+mac:
+   target: [dmg, zip] # The updater needs the zip
+   category: public.app-category.productivity
+   electronLanguages: [en, es, fr]
+
+linux:
+   target: [AppImage, deb]
+   category: Utility
+   icon: build/icons
+
+publish:
+   provider: github
+   releaseType: release # Installed apps cannot see drafts

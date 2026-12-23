@@ -1,0 +1,182 @@
+{
+  "about": {
+    "author": "Author",
+    "license": "License",
+    "subtitle": "Version and technical details.",
+    "version": "Version"
+  },
+  "activityBar": {
+    "close": "Hide activity bar",
+    "idle": "No open todos",
+    "pause": "Pause timer",
+    "start": "Start timer",
+    "stop": "Stop timer",
+    "timer": "Timer"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "dashboard": {
+    "allDone": "Nothing left to do.",
+    "memory": "Memory in use",
+    "openTodos_one": "{{count}} open todo",
+    "openTodos_other": "{{count}} open todos",
+    "subtitle": "Here is where things stand.",
+    "title": "Hello, {{name}}",
+    "viewAll": "View all todos"
+  },
+  "error": {
+    "action": "Something went wrong. Please try again.",
+    "description": "The page stopped working. Reloading usually fixes it.",
+    "reload": "Reload",
+    "title": "Something went wrong"
+  },
+  "idle": {
+    "action": "I'm back",
+    "description": "You have been inactive for 5 minutes. Time for a break, or ready to continue?",
+    "title": "Still there?"
+  },
+  "image": {
+    "capture": "Capture window",
+    "description": "Capture this window or open an image, then save a copy.",
+    "fileType": "Images",
+    "open": "Open image",
+    "preview": "Preview of the current image",
+    "save": "Save as…",
+    "saved": "Saved to {{path}}",
+    "title": "Screenshot"
+  },
+  "login": {
+    "description": "Your name and email stay on this computer. There is no account or password.",
+    "email": "Email",
+    "name": "Name",
+    "submit": "Continue",
+    "title": "Set up your profile"
+  },
+  "menu": {
+    "close": "Close window",
+    "copy": "Copy",
+    "cut": "Cut",
+    "edit": "Edit",
+    "file": "File",
+    "forceReload": "Force reload",
+    "help": "Help",
+    "language": "Language",
+    "minimize": "Minimize",
+    "open": "Open {{app}}",
+    "paste": "Paste",
+    "quit": "Quit",
+    "redo": "Redo",
+    "reload": "Reload",
+    "reportIssue": "Report an issue",
+    "resetZoom": "Actual size",
+    "selectAll": "Select all",
+    "sourceCode": "Source code",
+    "toggleDevTools": "Toggle developer tools",
+    "toggleFullscreen": "Toggle full screen",
+    "undo": "Undo",
+    "view": "View",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "nav": {
+    "about": "About",
+    "collapse": "Collapse sidebar",
+    "dashboard": "Dashboard",
+    "expand": "Expand sidebar",
+    "main": "Main navigation",
+    "profile": "Profile",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "skip": "Skip to content",
+    "system": "System",
+    "todos": "Todos"
+  },
+  "notFound": {
+    "action": "Go to dashboard",
+    "description": "This page does not exist or has moved.",
+    "title": "Page not found"
+  },
+  "notifications": {
+    "test": "Notifications are working.",
+    "unsupported": "Notifications are not available on this system."
+  },
+  "profile": {
+    "saved": "Profile saved",
+    "subtitle": "Stored only on this computer."
+  },
+  "settings": {
+    "activityBar": "Activity bar",
+    "activityBarHint": "A small always-on-top bar that shows your next todo.",
+    "languageHint": "Also changes the menus and the tray.",
+    "launchAtLogin": "Launch at login",
+    "launchAtLoginHint": "Start the app when you sign in to your computer.",
+    "notifications": "Notifications",
+    "notificationsHint": "Check that system notifications reach you.",
+    "notificationsTest": "Send a test",
+    "subtitle": "Changes apply immediately.",
+    "themeHint": "System follows your operating system."
+  },
+  "status": {
+    "offline": "Offline",
+    "online": "Online"
+  },
+  "system": {
+    "arch": "Architecture",
+    "cores": "Logical cores",
+    "cpu": "Processor",
+    "homedir": "Home folder",
+    "host": "Operating system",
+    "hostname": "Computer name",
+    "loadAverage": "Load (1, 5, 15 min)",
+    "memory": "Memory",
+    "memoryUsage": "{{used}} of {{total}} in use",
+    "model": "Model",
+    "name": "Name",
+    "network": "Network",
+    "release": "Release",
+    "shell": "Shell",
+    "speed": "Speed",
+    "subtitle": "Live information about this computer.",
+    "uptime": "Uptime",
+    "user": "User",
+    "username": "Username"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System",
+    "title": "Theme"
+  },
+  "todos": {
+    "add": "Add todo",
+    "all": "All",
+    "delete": "Delete “{{title}}”",
+    "deleted": "Todo deleted",
+    "description": "Description",
+    "descriptionPlaceholder": "Details (optional)",
+    "done": "Done",
+    "edit": "Edit “{{title}}”",
+    "empty": "No todos here",
+    "emptyHint": "Add one with the form above.",
+    "filter": "Filter todos",
+    "open": "Open",
+    "progress": "{{done}} of {{total}} done",
+    "title": "Title",
+    "titlePlaceholder": "What needs doing?",
+    "toggle": "Mark “{{title}}” as done",
+    "undo": "Undo"
+  },
+  "update": {
+    "available": "Version {{version}} is available. Click to install it and restart.",
+    "check": "Check for updates",
+    "downloading": "Downloading… {{percent}}%",
+    "failed": "The update could not be installed. Try again later.",
+    "hint": "Downloads and installs the update, then restarts the app",
+    "install": "Update to {{version}}",
+    "installing": "Installing…",
+    "latest": "You have the latest version.",
+    "unsupported": "Updates work only in the installed app."
+  }
+}

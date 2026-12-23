@@ -1,48 +1,24 @@
-//import "ldrs/react/Ring2.css";
 import "./index.css";
 
-import React, { Suspense } from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter } from "react-router-dom";
-import App from "./App.tsx";
-import Spinner from "./components/layout/Spinner.tsx";
-import { TooltipProvider } from "./components/ui/tooltip.tsx";
-import i18n from "./i18n";
-import { NetworkProvider } from "./lib/network-context.tsx";
-import ActivityBarPage from "./pages/ActivityBarPage.tsx";
+import i18n, { initI18n } from "./lib/i18n";
 
-const isActivityBar = window.location.hash.includes("activity-bar");
+/** The main process opens two windows on this page and tells them apart by the URL hash. */
+const loadRoot = () => (window.location.hash === "#activity-bar" ? import("./app/activity-bar") : import("./app/app"));
 
-if (isActivityBar) {
-   createRoot(document.getElementById("root")!).render(
-      <React.StrictMode>
-         <ActivityBarPage />
-      </React.StrictMode>
+async function start(container: HTMLElement): Promise<void> {
+   const [{ default: Root }, { language }] = await Promise.all([loadRoot(), window.api.settings.get()]);
+   await initI18n(language);
+   window.api.settings.onChange(settings => void i18n.changeLanguage(settings.language));
+
+   createRoot(container).render(
+      <StrictMode>
+         <Root />
+      </StrictMode>
    );
-} else {
-   // Listen for language changes from the Electron main/menu and update i18n
-   if (window.translationAPI?.onLanguageChanged) {
-      window.translationAPI.onLanguageChanged((lng: string) => {
-         i18n.changeLanguage(lng);
-      });
-   }
-
-   createRoot(document.getElementById("root")!).render(
-      <React.StrictMode>
-         <HashRouter>
-            <NetworkProvider>
-               <Suspense fallback={<Spinner />}>
-                  <TooltipProvider>
-                     <App />
-                  </TooltipProvider>
-               </Suspense>
-            </NetworkProvider>
-         </HashRouter>
-      </React.StrictMode>
-   );
-
-   // Use contextBridge
-   window.ipcRenderer.on("main-process-message", (_event, message) => {
-      console.log(message);
-   });
 }
+
+const container = document.getElementById("root");
+if (!container) throw new Error("index.html has no #root element");
+void start(container);

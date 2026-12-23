@@ -1,0 +1,59 @@
+import { beforeEach, expect, test, vi } from "vitest";
+
+const { autoUpdater, notify } = vi.hoisted(() => ({
+   autoUpdater: { checkForUpdates: vi.fn(), downloadUpdate: vi.fn(), quitAndInstall: vi.fn() },
+   notify: vi.fn(),
+}));
+vi.mock("electron", () => ({ app: { isPackaged: true }, BrowserWindow: { getAllWindows: () => [] } }));
+vi.mock("electron-log/main", () => ({ default: { error: vi.fn() } }));
+vi.mock("electron-updater", () => ({ default: { autoUpdater } }));
+vi.mock("../core/i18n", () => ({ default: { t: (key: string) => key } }));
+vi.mock("./notifications", () => ({ notify }));
+
+const found = (version: string) => ({ isUpdateAvailable: true, updateInfo: { version } });
+
+beforeEach(() => {
+   vi.resetModules();
+   vi.resetAllMocks();
+});
+
+test("announces each new version once", async () => {
+   const { checkForUpdate, getUpdate } = await import("./updater");
+   autoUpdater.checkForUpdates.mockResolvedValue(found("4.0.0"));
+   await checkForUpdate();
+   await checkForUpdate();
+   expect(notify).toHaveBeenCalledTimes(1);
+   expect(getUpdate()).toEqual({ status: "available", version: "4.0.0" });
+
+   autoUpdater.checkForUpdates.mockResolvedValue(found("4.0.1"));
+   await checkForUpdate();
+   expect(notify).toHaveBeenCalledTimes(2);
+});
+
+test("stays quiet when there is nothing newer", async () => {
+   const { checkForUpdate, getUpdate } = await import("./updater");
+   autoUpdater.checkForUpdates.mockResolvedValue({ isUpdateAvailable: false, updateInfo: { version: "3.1.0" } });
+   expect(await checkForUpdate()).toBe("latest");
+   expect(notify).not.toHaveBeenCalled();
+   expect(getUpdate()).toEqual({ status: "none" });
+});
+
+test("installs silently and restarts, once, however often it is clicked", async () => {
+   const { checkForUpdate, installUpdate } = await import("./updater");
+   autoUpdater.checkForUpdates.mockResolvedValue(found("4.0.0"));
+   await checkForUpdate();
+   await Promise.all([installUpdate(), installUpdate()]);
+   expect(autoUpdater.downloadUpdate).toHaveBeenCalledTimes(1);
+   expect(autoUpdater.quitAndInstall).toHaveBeenCalledExactlyOnceWith(true, true);
+});
+
+test("a failed download is reported and can be tried again", async () => {
+   const { checkForUpdate, getUpdate, installUpdate } = await import("./updater");
+   autoUpdater.checkForUpdates.mockResolvedValue(found("4.0.0"));
+   await checkForUpdate();
+   autoUpdater.downloadUpdate.mockRejectedValueOnce(new Error("offline"));
+   await installUpdate();
+   expect(notify).toHaveBeenLastCalledWith("update.failed");
+   expect(getUpdate()).toEqual({ status: "available", version: "4.0.0" });
+   expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled();
+});

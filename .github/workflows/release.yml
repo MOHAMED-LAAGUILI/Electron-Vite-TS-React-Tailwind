@@ -1,0 +1,53 @@
+# Publishes a Windows installer whenever main has a version that is higher than the latest release.
+# Start one with "bun run release". Installed apps find it within an hour.
+name: Release
+
+on:
+   push:
+      branches: [main]
+
+permissions:
+   contents: read
+
+concurrency: release
+
+jobs:
+   version:
+      runs-on: ubuntu-latest
+      outputs:
+         is-new: ${{ steps.compare.outputs.is-new }}
+      steps:
+         - uses: actions/checkout@v4
+         - id: compare
+           env:
+              GH_TOKEN: ${{ github.token }}
+           run: |
+              version="v$(jq -r .version package.json)"
+              latest="$(gh release list --exclude-drafts --limit 100 --json tagName --jq '.[].tagName' | sort -V | tail -n 1)"
+              highest="$(printf '%s\n%s\n' "$latest" "$version" | sort -V | tail -n 1)"
+              if [ "$version" != "$latest" ] && [ "$version" = "$highest" ]; then new=true; else new=false; fi
+              echo "package.json: $version, latest release: ${latest:-none}, release now: $new"
+              echo "is-new=$new" >> "$GITHUB_OUTPUT"
+
+   check:
+      needs: version
+      if: needs.version.outputs.is-new == 'true'
+      uses: ./.github/workflows/ci.yml
+
+   publish:
+      needs: check
+      runs-on: windows-latest
+      permissions:
+         contents: write
+      steps:
+         - uses: actions/checkout@v4
+         - uses: actions/setup-node@v4
+           with:
+              node-version: 24
+         - uses: oven-sh/setup-bun@v2
+           with:
+              bun-version-file: package.json
+         - run: bun install --frozen-lockfile
+         - run: bun run publish
+           env:
+              GH_TOKEN: ${{ github.token }}

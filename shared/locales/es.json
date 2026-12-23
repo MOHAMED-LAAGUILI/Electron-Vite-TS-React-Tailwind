@@ -1,0 +1,183 @@
+{
+  "about": {
+    "author": "Autor",
+    "license": "Licencia",
+    "subtitle": "Versión y detalles técnicos.",
+    "version": "Versión"
+  },
+  "activityBar": {
+    "close": "Ocultar la barra de actividad",
+    "idle": "No hay tareas pendientes",
+    "pause": "Pausar el temporizador",
+    "start": "Iniciar el temporizador",
+    "stop": "Detener el temporizador",
+    "timer": "Temporizador"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Guardar"
+  },
+  "dashboard": {
+    "allDone": "No queda nada por hacer.",
+    "memory": "Memoria en uso",
+    "openTodos_one": "{{count}} tarea pendiente",
+    "openTodos_many": "{{count}} de tareas pendientes",
+    "openTodos_other": "{{count}} tareas pendientes",
+    "subtitle": "Así están las cosas.",
+    "title": "Hola, {{name}}",
+    "viewAll": "Ver todas las tareas"
+  },
+  "error": {
+    "action": "Algo salió mal. Inténtalo de nuevo.",
+    "description": "La página dejó de funcionar. Recargarla suele solucionarlo.",
+    "reload": "Recargar",
+    "title": "Algo salió mal"
+  },
+  "idle": {
+    "action": "Ya volví",
+    "description": "Llevas 5 minutos sin actividad. ¿Un descanso o seguimos?",
+    "title": "¿Sigues ahí?"
+  },
+  "image": {
+    "capture": "Capturar la ventana",
+    "description": "Captura esta ventana o abre una imagen y guarda una copia.",
+    "fileType": "Imágenes",
+    "open": "Abrir imagen",
+    "preview": "Vista previa de la imagen actual",
+    "save": "Guardar como…",
+    "saved": "Guardado en {{path}}",
+    "title": "Captura de pantalla"
+  },
+  "login": {
+    "description": "Tu nombre y tu correo se quedan en este equipo. No hay cuenta ni contraseña.",
+    "email": "Correo electrónico",
+    "name": "Nombre",
+    "submit": "Continuar",
+    "title": "Configura tu perfil"
+  },
+  "menu": {
+    "close": "Cerrar ventana",
+    "copy": "Copiar",
+    "cut": "Cortar",
+    "edit": "Editar",
+    "file": "Archivo",
+    "forceReload": "Forzar recarga",
+    "help": "Ayuda",
+    "language": "Idioma",
+    "minimize": "Minimizar",
+    "open": "Abrir {{app}}",
+    "paste": "Pegar",
+    "quit": "Salir",
+    "redo": "Rehacer",
+    "reload": "Recargar",
+    "reportIssue": "Informar de un problema",
+    "resetZoom": "Tamaño real",
+    "selectAll": "Seleccionar todo",
+    "sourceCode": "Código fuente",
+    "toggleDevTools": "Mostrar u ocultar herramientas de desarrollo",
+    "toggleFullscreen": "Alternar pantalla completa",
+    "undo": "Deshacer",
+    "view": "Ver",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
+  },
+  "nav": {
+    "about": "Acerca de",
+    "collapse": "Contraer la barra lateral",
+    "dashboard": "Panel",
+    "expand": "Expandir la barra lateral",
+    "main": "Navegación principal",
+    "profile": "Perfil",
+    "settings": "Ajustes",
+    "signOut": "Cerrar sesión",
+    "skip": "Saltar al contenido",
+    "system": "Sistema",
+    "todos": "Tareas"
+  },
+  "notFound": {
+    "action": "Ir al panel",
+    "description": "Esta página no existe o se ha movido.",
+    "title": "Página no encontrada"
+  },
+  "notifications": {
+    "test": "Las notificaciones funcionan.",
+    "unsupported": "Las notificaciones no están disponibles en este sistema."
+  },
+  "profile": {
+    "saved": "Perfil guardado",
+    "subtitle": "Se guarda solo en este equipo."
+  },
+  "settings": {
+    "activityBar": "Barra de actividad",
+    "activityBarHint": "Una barra pequeña, siempre visible, con tu próxima tarea.",
+    "languageHint": "También cambia los menús y la bandeja.",
+    "launchAtLogin": "Abrir al iniciar sesión",
+    "launchAtLoginHint": "Inicia la aplicación cuando entras en tu equipo.",
+    "notifications": "Notificaciones",
+    "notificationsHint": "Comprueba que te llegan las notificaciones del sistema.",
+    "notificationsTest": "Enviar una prueba",
+    "subtitle": "Los cambios se aplican al instante.",
+    "themeHint": "Sistema sigue a tu sistema operativo."
+  },
+  "status": {
+    "offline": "Sin conexión",
+    "online": "En línea"
+  },
+  "system": {
+    "arch": "Arquitectura",
+    "cores": "Núcleos lógicos",
+    "cpu": "Procesador",
+    "homedir": "Carpeta personal",
+    "host": "Sistema operativo",
+    "hostname": "Nombre del equipo",
+    "loadAverage": "Carga (1, 5, 15 min)",
+    "memory": "Memoria",
+    "memoryUsage": "{{used}} de {{total}} en uso",
+    "model": "Modelo",
+    "name": "Nombre",
+    "network": "Red",
+    "release": "Versión",
+    "shell": "Shell",
+    "speed": "Velocidad",
+    "subtitle": "Información en directo sobre este equipo.",
+    "uptime": "Tiempo activo",
+    "user": "Usuario",
+    "username": "Nombre de usuario"
+  },
+  "theme": {
+    "dark": "Oscuro",
+    "light": "Claro",
+    "system": "Sistema",
+    "title": "Tema"
+  },
+  "todos": {
+    "add": "Añadir tarea",
+    "all": "Todas",
+    "delete": "Eliminar «{{title}}»",
+    "deleted": "Tarea eliminada",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Detalles (opcional)",
+    "done": "Hechas",
+    "edit": "Editar «{{title}}»",
+    "empty": "No hay tareas aquí",
+    "emptyHint": "Añade una con el formulario de arriba.",
+    "filter": "Filtrar tareas",
+    "open": "Pendientes",
+    "progress": "{{done}} de {{total}} hechas",
+    "title": "Título",
+    "titlePlaceholder": "¿Qué hay que hacer?",
+    "toggle": "Marcar «{{title}}» como hecha",
+    "undo": "Deshacer"
+  },
+  "update": {
+    "available": "La versión {{version}} está disponible. Haz clic para instalarla y reiniciar.",
+    "check": "Buscar actualizaciones",
+    "downloading": "Descargando… {{percent}} %",
+    "failed": "No se pudo instalar la actualización. Inténtalo más tarde.",
+    "hint": "Descarga e instala la actualización y reinicia la aplicación",
+    "install": "Actualizar a {{version}}",
+    "installing": "Instalando…",
+    "latest": "Tienes la última versión.",
+    "unsupported": "Las actualizaciones solo funcionan en la aplicación instalada."
+  }
+}
