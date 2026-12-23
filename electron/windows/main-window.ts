@@ -6,10 +6,12 @@ import { loadRenderer, webPreferences } from "./load-renderer";
 
 let window: BrowserWindow | null = null;
 
+/** Matches --background in src/index.css. It shows before the first paint, and as a thin line below the menu bar on scaled displays. */
+const backgroundColor = () => (nativeTheme.shouldUseDarkColors ? "#1f1e1d" : "#faf9f5");
+
 function createMainWindow(): BrowserWindow {
    const created = new BrowserWindow({
-      // Matches --background in src/index.css, so that the first paint does not flash.
-      backgroundColor: nativeTheme.shouldUseDarkColors ? "#1f1e1d" : "#faf9f5",
+      backgroundColor: backgroundColor(),
       height: 800,
       icon: publicFile("icons", "256x256.png"),
       minHeight: 600,
@@ -51,6 +53,7 @@ export function getMainWindow(): BrowserWindow | null {
 
 export function registerMainWindowEvents(): void {
    app.on("activate", showMainWindow);
+   nativeTheme.on("updated", () => window?.setBackgroundColor(backgroundColor()));
    app.on("second-instance", showMainWindow);
    app.on("window-all-closed", () => {
       if (process.platform !== "darwin") app.quit();
