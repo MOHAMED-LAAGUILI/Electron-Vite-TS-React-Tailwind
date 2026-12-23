@@ -52,7 +52,7 @@ The command runs the checks, raises the version and pushes it. GitHub then build
 
 ### What users see
 
-Installed apps look for a new release at startup and every hour. When there is one:
+Installed apps look for a new release at startup and every five minutes. When there is one:
 
 1. A Windows notification announces it, and an update button appears in the sidebar, the activity bar and the tray menu.
 2. One click on any of them downloads the update, installs it and restarts the app.

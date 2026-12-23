@@ -176,18 +176,12 @@
   },
   "update": {
     "available": "Version {{version}} is available. Click to install it and restart.",
-    "check": "Check for updates",
-    "checking": "Checking…",
     "description": "The app closes to install the update and opens again by itself.",
     "downloading": "Downloading… {{percent}}%",
     "failed": "The update could not be installed. Try again later.",
     "hint": "Downloads and installs the update, then restarts the app",
     "install": "Update to {{version}}",
     "installing": "Installing…",
-    "latest": "You have the latest version",
-    "title": "Updating to {{version}}",
-    "unreachable": "Could not check for updates",
-    "unreachableHint": "Check your connection and try again.",
-    "unsupported": "Updates work only in the installed app"
+    "title": "Updating to {{version}}"
   }
 }

@@ -72,7 +72,6 @@ export function installFakeApi(initial: { todos?: Todo[]; update?: UpdateState }
          update: vi.fn(async (id, patch) => setTodos(todos.map(todo => (todo.id === id ? { ...todo, ...patch } : todo)))),
       },
       updates: {
-         check: vi.fn(async () => "latest" as const),
          get: async () => initial.update ?? { status: "none" },
          install: vi.fn(async () => undefined),
          onChange: () => () => undefined,

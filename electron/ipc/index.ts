@@ -5,7 +5,7 @@ import { notify } from "../services/notifications";
 import { getSettings, updateSettings } from "../services/settings";
 import { getSystemInfo } from "../services/system-info";
 import { getTimer, pauseTimer, startTimer, stopTimer } from "../services/timer";
-import { checkForUpdate, getUpdate, installUpdate } from "../services/updater";
+import { getUpdate, installUpdate } from "../services/updater";
 import { authStore } from "../store/auth-store";
 import { todoStore } from "../store/todo-store";
 import { broadcast } from "./broadcast";
@@ -72,6 +72,5 @@ export function registerIpcHandlers(): void {
    });
 
    handle("updates:get", [], getUpdate);
-   handle("updates:check", [], checkForUpdate);
    handle("updates:install", [], installUpdate);
 }

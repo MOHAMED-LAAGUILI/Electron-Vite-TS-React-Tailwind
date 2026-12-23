@@ -177,18 +177,12 @@
   },
   "update": {
     "available": "La versión {{version}} está disponible. Haz clic para instalarla y reiniciar.",
-    "check": "Buscar actualizaciones",
-    "checking": "Buscando…",
     "description": "La aplicación se cerrará para instalar la actualización y se abrirá de nuevo sola.",
     "downloading": "Descargando… {{percent}} %",
     "failed": "No se pudo instalar la actualización. Inténtalo más tarde.",
     "hint": "Descarga e instala la actualización y reinicia la aplicación",
     "install": "Actualizar a {{version}}",
     "installing": "Instalando…",
-    "latest": "Tienes la última versión",
-    "title": "Actualizando a {{version}}",
-    "unreachable": "No se pudieron buscar actualizaciones",
-    "unreachableHint": "Comprueba tu conexión e inténtalo de nuevo.",
-    "unsupported": "Las actualizaciones solo funcionan en la aplicación instalada"
+    "title": "Actualizando a {{version}}"
   }
 }

@@ -1,12 +1,13 @@
 import { beforeEach, expect, test, vi } from "vitest";
 
-const { autoUpdater, mainWindow, notify } = vi.hoisted(() => ({
+const { autoUpdater, mainWindow, net, notify } = vi.hoisted(() => ({
    autoUpdater: { checkForUpdates: vi.fn(), downloadUpdate: vi.fn(), quitAndInstall: vi.fn() },
    mainWindow: { setTaskbarProgress: vi.fn(), showMainWindow: vi.fn() },
+   net: { isOnline: vi.fn() },
    notify: vi.fn(),
 }));
 vi.mock("node:timers/promises", () => ({ setTimeout: vi.fn() }));
-vi.mock("electron", () => ({ app: { isPackaged: true }, BrowserWindow: { getAllWindows: () => [] } }));
+vi.mock("electron", () => ({ app: { isPackaged: true }, BrowserWindow: { getAllWindows: () => [] }, net }));
 vi.mock("electron-log/main", () => ({ default: { error: vi.fn() } }));
 vi.mock("electron-updater", () => ({ default: { autoUpdater } }));
 vi.mock("../core/i18n", () => ({ default: { t: (key: string) => key } }));
@@ -18,6 +19,7 @@ const found = (version: string) => ({ isUpdateAvailable: true, updateInfo: { ver
 beforeEach(() => {
    vi.resetModules();
    vi.resetAllMocks();
+   net.isOnline.mockReturnValue(true);
 });
 
 test("announces each new version once", async () => {
@@ -36,7 +38,7 @@ test("announces each new version once", async () => {
 test("stays quiet when there is nothing newer", async () => {
    const { checkForUpdate, getUpdate } = await import("./updater");
    autoUpdater.checkForUpdates.mockResolvedValue({ isUpdateAvailable: false, updateInfo: { version: "3.1.0" } });
-   expect(await checkForUpdate()).toBe("latest");
+   await checkForUpdate();
    expect(notify).not.toHaveBeenCalled();
    expect(getUpdate()).toEqual({ status: "none" });
 });
@@ -63,9 +65,27 @@ test("a failed download is reported and can be tried again", async () => {
    expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled();
 });
 
-test("a check that cannot reach the releases says so", async () => {
+test("a failed check stays quiet, and none is made while offline", async () => {
    const { checkForUpdate, getUpdate } = await import("./updater");
-   autoUpdater.checkForUpdates.mockRejectedValue(new Error("offline"));
-   expect(await checkForUpdate()).toBe("unreachable");
+   autoUpdater.checkForUpdates.mockRejectedValue(new Error("no answer"));
+   await checkForUpdate();
+   net.isOnline.mockReturnValue(false);
+   await checkForUpdate();
+   expect(autoUpdater.checkForUpdates).toHaveBeenCalledTimes(1);
+   expect(notify).not.toHaveBeenCalled();
    expect(getUpdate()).toEqual({ status: "none" });
+});
+
+test("a check that ends during the installation does not disturb it", async () => {
+   const { checkForUpdate, getUpdate, installUpdate } = await import("./updater");
+   autoUpdater.checkForUpdates.mockResolvedValue(found("4.0.0"));
+   await checkForUpdate();
+
+   const late = Promise.withResolvers<ReturnType<typeof found>>();
+   autoUpdater.checkForUpdates.mockReturnValue(late.promise);
+   const check = checkForUpdate();
+   await installUpdate();
+   late.resolve(found("4.0.1"));
+   await check;
+   expect(getUpdate()).toEqual({ status: "installing", version: "4.0.0" });
 });

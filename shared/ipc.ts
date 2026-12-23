@@ -31,12 +31,6 @@ export type UpdateState =
    | { percent: number; status: "downloading"; version: string }
    | { status: "installing"; version: string };
 
-/**
- * Result of looking for an update. "unreachable" means that the releases could not be read, for example while offline,
- * and "unsupported" that this is not an installed app.
- */
-export type UpdateCheck = "available" | "latest" | "unreachable" | "unsupported";
-
 /** Request/response channels: renderer calls, main answers. */
 export interface InvokeChannels {
    "activity-bar:close": () => void;
@@ -59,7 +53,6 @@ export interface InvokeChannels {
    "todos:remove": (id: string) => void;
    "todos:restore": (todo: Todo) => void;
    "todos:update": (id: string, patch: TodoPatch) => void;
-   "updates:check": () => UpdateCheck;
    "updates:get": () => UpdateState;
    "updates:install": () => void;
 }
@@ -104,7 +97,6 @@ export interface AppApi {
       update: Invoke<"todos:update">;
    };
    updates: {
-      check: Invoke<"updates:check">;
       get: Invoke<"updates:get">;
       install: Invoke<"updates:install">;
       onChange: Subscribe<"updates:changed">;

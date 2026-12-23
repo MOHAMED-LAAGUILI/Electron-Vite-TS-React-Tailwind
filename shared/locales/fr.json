@@ -177,18 +177,12 @@
   },
   "update": {
     "available": "La version {{version}} est disponible. Cliquez pour l'installer et redémarrer.",
-    "check": "Rechercher des mises à jour",
-    "checking": "Recherche…",
     "description": "L'application se ferme pour installer la mise à jour, puis se rouvre toute seule.",
     "downloading": "Téléchargement… {{percent}} %",
     "failed": "La mise à jour n'a pas pu être installée. Réessayez plus tard.",
     "hint": "Télécharge et installe la mise à jour, puis redémarre l'application",
     "install": "Mettre à jour vers {{version}}",
     "installing": "Installation…",
-    "latest": "Vous avez la dernière version",
-    "title": "Mise à jour vers {{version}}",
-    "unreachable": "Impossible de rechercher des mises à jour",
-    "unreachableHint": "Vérifiez votre connexion et réessayez.",
-    "unsupported": "Les mises à jour ne fonctionnent que dans l'application installée"
+    "title": "Mise à jour vers {{version}}"
   }
 }

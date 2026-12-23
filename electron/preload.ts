@@ -40,7 +40,6 @@ const api: AppApi = {
       update: invoke("todos:update"),
    },
    updates: {
-      check: invoke("updates:check"),
       get: invoke("updates:get"),
       install: invoke("updates:install"),
       onChange: subscribe("updates:changed"),

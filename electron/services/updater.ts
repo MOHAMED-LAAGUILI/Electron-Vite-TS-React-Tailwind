@@ -1,15 +1,16 @@
 import { EventEmitter } from "node:events";
 import { setTimeout as wait } from "node:timers/promises";
-import { app } from "electron";
+import { app, net } from "electron";
 import log from "electron-log/main";
 import electronUpdater from "electron-updater";
-import type { UpdateCheck, UpdateState } from "../../shared/ipc";
+import type { UpdateState } from "../../shared/ipc";
 import i18n from "../core/i18n";
 import { broadcast } from "../ipc/broadcast";
 import { setTaskbarProgress, showMainWindow } from "../windows/main-window";
 import { notify } from "./notifications";
 
-const CHECK_INTERVAL_MS = 60 * 60 * 1000;
+/** The user cannot ask for a check, so a new version should show up soon after its release. */
+const CHECK_INTERVAL_MS = 5 * 60 * 1000;
 /** Long enough to read that the app is about to close and restart. */
 const RESTART_NOTICE_MS = 2000;
 
@@ -33,21 +34,21 @@ function setState(next: UpdateState): void {
    else setTaskbarProgress(state.status === "installing" ? "busy" : null);
 }
 
-/** Looks for a newer release, and announces each new version once. */
-export async function checkForUpdate(): Promise<UpdateCheck> {
-   if (!app.isPackaged) return "unsupported";
-   if (state.status === "downloading" || state.status === "installing") return "available";
+const isInstalling = () => state.status === "downloading" || state.status === "installing";
 
-   // The updater logs why a check failed.
-   const result = await electronUpdater.autoUpdater.checkForUpdates().catch(() => "unreachable" as const);
-   if (result === "unreachable") return result;
-   if (!result?.isUpdateAvailable) return "latest";
+/** Looks for a newer release, and announces each new version once. */
+export async function checkForUpdate(): Promise<void> {
+   if (isInstalling() || !net.isOnline()) return;
+
+   // The updater logs why a check failed. The next one is never far away.
+   const result = await electronUpdater.autoUpdater.checkForUpdates().catch(() => null);
+   // The user may have started to install during the check.
+   if (!result?.isUpdateAvailable || isInstalling()) return;
 
    const { version } = result.updateInfo;
-   const isNew = state.status === "none" || state.version !== version;
+   if (state.status === "available" && state.version === version) return;
    setState({ status: "available", version });
-   if (isNew) notify(i18n.t("update.available", { version }), () => void installUpdate());
-   return "available";
+   notify(i18n.t("update.available", { version }), () => void installUpdate());
 }
 
 /** Downloads the update, installs it without questions and starts the new version. The window shows the progress. */
@@ -72,7 +73,7 @@ export async function installUpdate(): Promise<void> {
    }
 }
 
-/** Checks now and then every hour. Does nothing in development, where there is no installed app to replace. */
+/** Checks now and then every few minutes. Does nothing in development, where there is no installed app to replace. */
 export function startUpdater(): void {
    if (!app.isPackaged) return;
 
