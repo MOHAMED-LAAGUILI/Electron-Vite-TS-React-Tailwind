@@ -27,18 +27,18 @@ interface GooIndicatorProps {
    active: number;
    axis: "x" | "y";
    count: number;
-   /** Position of the item under the pointer. A droplet flows to it from the selected item. */
+   /** Position of the item under the pointer, or null for none. A droplet flows to it from the selected item. Leave it out for no droplet. */
    hovered?: number | null;
 }
 
 /** Marks the selected item in a row or column of equally sized items. Two shapes move at different speeds, which stretches it like a liquid. */
-export function GooIndicator({ active, axis, count, hovered = null }: GooIndicatorProps) {
+export function GooIndicator({ active, axis, count, hovered }: GooIndicatorProps) {
    const cell = (index: number): React.CSSProperties => ({
       [axis === "x" ? "width" : "height"]: `${100 / count}%`,
       transform: `translate${axis.toUpperCase()}(${Math.max(index, 0) * 100}%)`,
    });
    const cellClass = cn("absolute start-0 top-0 p-0.5 transition-transform", axis === "x" ? "h-full" : "w-full");
-   const showDroplet = hovered !== null && hovered !== active;
+   const showDroplet = typeof hovered === "number" && hovered !== active;
 
    return (
       <div
@@ -57,7 +57,7 @@ export function GooIndicator({ active, axis, count, hovered = null }: GooIndicat
          >
             <div className="size-full scale-x-95 rounded-2xl bg-primary" />
          </div>
-         {axis === "y" && (
+         {hovered !== undefined && (
             <div
                className={cn(cellClass, "duration-500 ease-goo")}
                style={cell(showDroplet ? hovered : active)}

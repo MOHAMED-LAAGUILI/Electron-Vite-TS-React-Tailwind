@@ -185,6 +185,13 @@
   }
 }
 
+/* src/lib/theme-reveal.ts animates the change of theme itself, instead of the cross-fade of the browser. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* Toasts: the app's colors, and a place next to the sidebar instead of on top of it. */
 .gooey-wrapper {
   --gooey-fill: var(--popover);

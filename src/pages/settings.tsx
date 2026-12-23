@@ -1,15 +1,19 @@
 import { gooeyToast } from "goey-toast";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/page-header";
+import { Segmented } from "@/components/segmented";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { useSettings } from "@/hooks/use-settings";
 import { attempt } from "@/lib/attempt";
+import { revealTheme } from "@/lib/theme-reveal";
 import { LANGUAGE_NAMES, LANGUAGES } from "../../shared/i18n";
 import type { PrimaryColor, SettingsPatch, Theme } from "../../shared/schemas";
 
+const THEME_ICONS = { dark: Moon, light: Sun, system: Monitor };
 const THEME_OPTIONS: readonly Theme[] = ["system", "light", "dark"];
 const COLOR_OPTIONS: readonly PrimaryColor[] = ["clay", "blue", "green", "plum", "rose", "graphite"];
 
@@ -39,13 +43,20 @@ export default function SettingsPage() {
                   options={LANGUAGES.map(value => ({ label: LANGUAGE_NAMES[value], value }))}
                   onChange={language => update({ language })}
                />
-               <ChoiceRow
+               <Row
                   label={t("theme.title")}
                   hint={t("settings.themeHint")}
-                  value={settings.theme}
-                  options={THEME_OPTIONS.map(value => ({ label: t(`theme.${value}`), value }))}
-                  onChange={theme => update({ theme })}
-               />
+               >
+                  {aria => (
+                     <Segmented
+                        aria-describedby={aria["aria-describedby"]}
+                        label={t("theme.title")}
+                        value={settings.theme}
+                        options={THEME_OPTIONS.map(value => ({ icon: THEME_ICONS[value], label: t(`theme.${value}`), value }))}
+                        onChange={(theme, button) => theme !== settings.theme && revealTheme(button, () => update({ theme }))}
+                     />
+                  )}
+               </Row>
                <ColorRow
                   label={t("color.title")}
                   hint={t("settings.colorHint")}

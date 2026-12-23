@@ -27,3 +27,11 @@ test("changes the primary color", async () => {
    expect(api.settings.update).toHaveBeenCalledWith({ primaryColor: "blue" });
    expect(screen.getByRole("radio", { name: "Blue" })).toBeChecked();
 });
+
+test("changes the theme", async () => {
+   const api = installFakeApi();
+   render(<SettingsPage />);
+   await userEvent.click(await screen.findByRole("button", { name: "Dark" }));
+   expect(api.settings.update).toHaveBeenCalledWith({ theme: "dark" });
+   expect(screen.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
+});
