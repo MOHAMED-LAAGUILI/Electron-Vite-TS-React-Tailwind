@@ -2,7 +2,7 @@
  * Starts a release: raises the version in package.json, commits it and pushes it to main.
  * The release workflow on GitHub then builds the installer and publishes it.
  *
- * Usage: bun run release [patch|minor|major] [--dry-run]
+ * Usage: bun run release [patch|minor|major] [--dry-run] [--allow-unmerged]
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -38,6 +38,12 @@ if (read("git", "branch", "--show-current") !== "main") fail("Releases are made 
 if (read("git", "status", "--porcelain")) fail("Commit or stash your changes first.");
 run("git", "fetch", "origin", "main");
 if (read("git", "rev-list", "HEAD..origin/main")) fail("main is behind GitHub. Run git pull first.");
+// Work left on a branch would be missing from the installed app after the update.
+const unmerged = read("git", "branch", "--no-merged", "HEAD", "--format=%(refname:short)");
+if (unmerged && !args.includes("--allow-unmerged"))
+   fail(
+      `These branches have changes that the release would miss:\n${unmerged}\nMerge them first, or add --allow-unmerged to leave them out.`
+   );
 run("bun", "run", "check");
 
 fs.writeFileSync(PACKAGE_FILE, source.replace(`"version": "${current}"`, `"version": "${next}"`));

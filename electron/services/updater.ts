@@ -36,32 +36,47 @@ function setState(next: UpdateState): void {
 
 const isInstalling = () => state.status === "downloading" || state.status === "installing";
 
+/** The newest version that is newer than this one, or null for none. The updater logs why a check failed. */
+async function findNewerVersion(): Promise<string | null> {
+   const result = await electronUpdater.autoUpdater.checkForUpdates().catch(() => null);
+   return result?.isUpdateAvailable ? result.updateInfo.version : null;
+}
+
 /** Looks for a newer release, and announces each new version once. */
 export async function checkForUpdate(): Promise<void> {
    if (isInstalling() || !net.isOnline()) return;
 
-   // The updater logs why a check failed. The next one is never far away.
-   const result = await electronUpdater.autoUpdater.checkForUpdates().catch(() => null);
+   const version = await findNewerVersion();
    // The user may have started to install during the check.
-   if (!result?.isUpdateAvailable || isInstalling()) return;
+   if (!version || isInstalling()) return;
 
-   const { version } = result.updateInfo;
    if (state.status === "available" && state.version === version) return;
    setState({ status: "available", version });
    notify(i18n.t("update.available", { version }), () => void installUpdate());
 }
 
-/** Downloads the update, installs it without questions and starts the new version. The window shows the progress. */
+/**
+ * Downloads the update, installs it without questions and starts the new version. The window shows the progress.
+ * It asks for the newest version before and after the download, so that the app never restarts into one that is already old.
+ */
 export async function installUpdate(): Promise<void> {
    if (state.status !== "available") return;
-   const { version } = state;
+   let { version } = state;
    const { autoUpdater } = electronUpdater;
 
    // The click may have come from the tray or a notification.
    showMainWindow();
    setState({ percent: 0, status: "downloading", version });
    try {
-      await autoUpdater.downloadUpdate();
+      let downloaded: string | undefined;
+      // A failed check keeps the version that is already known.
+      version = (await findNewerVersion()) ?? version;
+      while (downloaded !== version) {
+         setState({ percent: 0, status: "downloading", version });
+         await autoUpdater.downloadUpdate();
+         downloaded = version;
+         version = (await findNewerVersion()) ?? version;
+      }
       setState({ status: "installing", version });
       await wait(RESTART_NOTICE_MS);
       autoUpdater.quitAndInstall(true, true);

@@ -48,6 +48,8 @@ bun run release minor
 
 Use `patch` for fixes, `minor` for features and `major` for breaking changes. Add `--dry-run` to see the new version without releasing it.
 
+It stops when a local branch has changes that are not on `main`, because installed apps would miss them. Add `--allow-unmerged` to release without them.
+
 The command runs the checks, raises the version and pushes it. GitHub then builds the Windows installer and publishes it as a release. Follow it with `gh run watch`.
 
 ### What users see
