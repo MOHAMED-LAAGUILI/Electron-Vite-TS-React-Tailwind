@@ -27,12 +27,14 @@ function setState(next: UpdateState): void {
    changes.emit("changed");
 }
 
-/** Looks for a newer release, and announces each new version once. Rejects when the releases cannot be read. */
+/** Looks for a newer release, and announces each new version once. */
 export async function checkForUpdate(): Promise<UpdateCheck> {
    if (!app.isPackaged) return "unsupported";
    if (state.status === "downloading" || state.status === "installing") return "available";
 
-   const result = await electronUpdater.autoUpdater.checkForUpdates();
+   // The updater logs why a check failed.
+   const result = await electronUpdater.autoUpdater.checkForUpdates().catch(() => "unreachable" as const);
+   if (result === "unreachable") return result;
    if (!result?.isUpdateAvailable) return "latest";
 
    const { version } = result.updateInfo;
@@ -75,8 +77,6 @@ export function startUpdater(): void {
       if (state.status === "downloading" && state.percent !== percent) setState({ ...state, percent });
    });
 
-   // The updater logs why a check failed; being offline is normal and needs no message.
-   const check = () => void checkForUpdate().catch(() => undefined);
-   check();
-   setInterval(check, CHECK_INTERVAL_MS);
+   void checkForUpdate();
+   setInterval(checkForUpdate, CHECK_INTERVAL_MS);
 }

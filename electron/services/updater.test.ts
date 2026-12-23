@@ -57,3 +57,10 @@ test("a failed download is reported and can be tried again", async () => {
    expect(getUpdate()).toEqual({ status: "available", version: "4.0.0" });
    expect(autoUpdater.quitAndInstall).not.toHaveBeenCalled();
 });
+
+test("a check that cannot reach the releases says so", async () => {
+   const { checkForUpdate, getUpdate } = await import("./updater");
+   autoUpdater.checkForUpdates.mockRejectedValue(new Error("offline"));
+   expect(await checkForUpdate()).toBe("unreachable");
+   expect(getUpdate()).toEqual({ status: "none" });
+});

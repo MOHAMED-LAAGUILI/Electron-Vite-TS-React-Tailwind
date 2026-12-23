@@ -178,6 +178,7 @@
     "install": "Actualizar a {{version}}",
     "installing": "Instalando…",
     "latest": "Tienes la última versión.",
+    "unreachable": "No se pudieron buscar actualizaciones. Comprueba tu conexión e inténtalo de nuevo.",
     "unsupported": "Las actualizaciones solo funcionan en la aplicación instalada."
   }
 }

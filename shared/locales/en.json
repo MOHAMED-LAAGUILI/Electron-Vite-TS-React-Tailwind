@@ -177,6 +177,7 @@
     "install": "Update to {{version}}",
     "installing": "Installing…",
     "latest": "You have the latest version.",
+    "unreachable": "Could not check for updates. Check your connection and try again.",
     "unsupported": "Updates work only in the installed app."
   }
 }

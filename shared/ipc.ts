@@ -31,8 +31,11 @@ export type UpdateState =
    | { percent: number; status: "downloading"; version: string }
    | { status: "installing"; version: string };
 
-/** Result of looking for an update. "unsupported" means that this is not an installed app. */
-export type UpdateCheck = "available" | "latest" | "unsupported";
+/**
+ * Result of looking for an update. "unreachable" means that the releases could not be read, for example while offline,
+ * and "unsupported" that this is not an installed app.
+ */
+export type UpdateCheck = "available" | "latest" | "unreachable" | "unsupported";
 
 /** Request/response channels: renderer calls, main answers. */
 export interface InvokeChannels {
