@@ -10,7 +10,7 @@ export function PageHeader({ subtitle, title }: PageHeaderProps) {
    return (
       <header className="mb-6">
          <title>{`${title} – ${APP_INFO.name}`}</title>
-         <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+         <h1 className="font-heading text-4xl font-medium tracking-tight">{title}</h1>
          {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
       </header>
    );

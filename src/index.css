@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
 
 /* The main process sets nativeTheme.themeSource, which drives prefers-color-scheme. No theme class is needed. */
 
@@ -9,64 +10,86 @@
 @custom-variant data-closed (&:where([data-state="closed"]));
 @custom-variant data-checked (&:where([data-state="checked"]));
 
+/* Warm neutrals after the look of Claude: ivory and charcoal, never pure gray or blue. */
 :root {
   color-scheme: light dark;
-  --background: oklch(0.965 0.008 235);
-  --glow-1: radial-gradient(closest-side, oklch(0.83 0.09 235), transparent);
-  --glow-2: radial-gradient(closest-side, oklch(0.87 0.08 185), transparent);
-  --glow-3: radial-gradient(closest-side, oklch(0.9 0.07 70), transparent);
-  --glass: oklch(1 0 0 / 62%);
-  --glass-edge: oklch(1 0 0 / 75%);
-  --glass-shadow: oklch(0.4 0.05 240 / 18%);
-  --foreground: oklch(0.153 0.006 107.1);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.153 0.006 107.1);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.153 0.006 107.1);
-  --primary: oklch(0.5 0.134 242.749);
-  --primary-foreground: oklch(0.977 0.013 236.62);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.9 0.012 240);
-  --muted-foreground: oklch(0.47 0.02 240);
-  --accent: oklch(0.93 0.015 240);
-  --accent-foreground: oklch(0.228 0.013 107.4);
-  --destructive: oklch(0.55 0.235 27.325);
-  --border: oklch(0.93 0.007 106.5);
-  --input: oklch(0.93 0.007 106.5);
-  --ring: oklch(0.6 0.031 107.3);
-  --radius: 0.45rem;
+  --glow-1: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 30%, transparent), transparent);
+  --glow-2: radial-gradient(closest-side, #e3dacc, transparent);
+  --glow-3: radial-gradient(closest-side, #eadfc9, transparent);
+  --glass: rgb(255 255 255 / 62%);
+  --glass-edge: rgb(255 255 255 / 80%);
+  --glass-shadow: rgb(61 61 58 / 18%);
+  --background: #faf9f5;
+  --foreground: #141413;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --secondary: #f0eee6;
+  --muted: #e8e6dc;
+  --accent: #f0eee6;
+  --destructive: #b53333;
+  --border: #e8e6dc;
+  --input: #d1cfc5;
+  --ring: #87867f;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --muted-foreground: #5e5d59;
+  --primary-foreground: #ffffff;
   --destructive-foreground: var(--color-red-700);
+  --radius: 0.45rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.17 0.015 245);
-    --glow-1: radial-gradient(closest-side, oklch(0.42 0.11 240), transparent);
-    --glow-2: radial-gradient(closest-side, oklch(0.38 0.075 190), transparent);
-    --glow-3: radial-gradient(closest-side, oklch(0.33 0.07 225), transparent);
-    --glass: oklch(0.26 0.02 245 / 55%);
-    --glass-edge: oklch(1 0 0 / 12%);
-    --glass-shadow: oklch(0 0 0 / 45%);
-    --foreground: oklch(0.988 0.003 106.5);
-    --card: oklch(0.228 0.013 107.4);
-    --card-foreground: oklch(0.988 0.003 106.5);
-    --popover: oklch(0.27 0.02 245);
-    --popover-foreground: oklch(0.988 0.003 106.5);
-    --primary: oklch(0.54 0.125 240.79);
-    --primary-foreground: oklch(0.977 0.013 236.62);
-    --secondary: oklch(53.127% 0.09213 210.702);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.36 0.02 245);
-    --muted-foreground: oklch(0.78 0.015 240);
-    --accent: oklch(0.36 0.02 245);
-    --accent-foreground: oklch(0.988 0.003 106.5);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.58 0.031 107.3);
+    --glow-1: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 38%, transparent), transparent);
+    --glow-2: radial-gradient(closest-side, #3d3a33, transparent);
+    --glow-3: radial-gradient(closest-side, #3a302a, transparent);
+    --glass: rgb(48 48 46 / 60%);
+    --glass-edge: rgb(250 249 245 / 10%);
+    --glass-shadow: rgb(0 0 0 / 45%);
+    --background: #1f1e1d;
+    --foreground: #faf9f5;
+    --card: #262624;
+    --popover: #30302e;
+    --secondary: #3d3d3a;
+    --muted: #3d3d3a;
+    --accent: #3d3d3a;
+    --destructive: #f08a7c;
+    --border: rgb(250 249 245 / 10%);
+    --input: rgb(250 249 245 / 16%);
+    --ring: #87867f;
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --muted-foreground: #b0aea5;
     --destructive-foreground: var(--color-red-400);
   }
+}
+
+/*
+ * The primary colors to choose from in the settings. The attribute is on <html>, and on each swatch to show its color.
+ * Each one has a contrast of at least 4.5 with white text and 3 with the light and the dark background.
+ */
+:root,
+[data-primary="clay"] {
+  --primary: #b5532f;
+}
+[data-primary="blue"] {
+  --primary: #2f6fa8;
+}
+[data-primary="green"] {
+  --primary: #5b713f;
+}
+[data-primary="plum"] {
+  --primary: #85609a;
+}
+[data-primary="rose"] {
+  --primary: #b34a68;
+}
+[data-primary="graphite"] {
+  --primary: #6b6a65;
 }
 
 /* A spring that overshoots a little and settles. */
@@ -104,7 +127,7 @@
 
 @theme inline {
   --font-sans: "Inter Variable", sans-serif;
-  --font-heading: var(--font-sans);
+  --font-heading: "Source Serif 4 Variable", Georgia, serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);

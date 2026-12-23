@@ -13,6 +13,15 @@
     "stop": "Arrêter le minuteur",
     "timer": "Minuteur"
   },
+  "color": {
+    "blue": "Bleu",
+    "clay": "Argile",
+    "graphite": "Graphite",
+    "green": "Vert",
+    "plum": "Prune",
+    "rose": "Rose",
+    "title": "Couleur principale"
+  },
   "common": {
     "cancel": "Annuler",
     "save": "Enregistrer"
@@ -106,6 +115,7 @@
   "settings": {
     "activityBar": "Barre d'activité",
     "activityBarHint": "Une petite barre toujours visible qui affiche votre prochaine tâche.",
+    "colorHint": "Pour les boutons, les éléments actifs et la barre d'activité.",
     "languageHint": "Change aussi les menus et la zone de notification.",
     "launchAtLogin": "Lancer à l'ouverture de session",
     "launchAtLoginHint": "Démarre l'application quand vous ouvrez votre session.",

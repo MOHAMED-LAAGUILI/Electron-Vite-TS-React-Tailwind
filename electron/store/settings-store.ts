@@ -7,13 +7,14 @@ import { type Settings, settingsPatchSchema } from "../../shared/schemas";
 export type StoredSettings = Omit<Settings, "launchAtLogin">;
 
 const store = new Store<Record<string, unknown>>({ name: "settings" });
-const { activityBar, language, sidebarCollapsed, theme } = settingsPatchSchema.shape;
+const { activityBar, language, primaryColor, sidebarCollapsed, theme } = settingsPatchSchema.shape;
 
 export const settingsStore = {
    get(): StoredSettings {
       return {
          activityBar: activityBar.safeParse(store.get("activityBar")).data ?? true,
          language: language.safeParse(store.get("language")).data ?? toLanguage(app.getLocale()),
+         primaryColor: primaryColor.safeParse(store.get("primaryColor")).data ?? "clay",
          sidebarCollapsed: sidebarCollapsed.safeParse(store.get("sidebarCollapsed")).data ?? false,
          theme: theme.safeParse(store.get("theme")).data ?? "system",
       };

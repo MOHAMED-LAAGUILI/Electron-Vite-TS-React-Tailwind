@@ -13,6 +13,15 @@
     "stop": "Stop timer",
     "timer": "Timer"
   },
+  "color": {
+    "blue": "Blue",
+    "clay": "Clay",
+    "graphite": "Graphite",
+    "green": "Green",
+    "plum": "Plum",
+    "rose": "Rose",
+    "title": "Primary color"
+  },
   "common": {
     "cancel": "Cancel",
     "save": "Save"
@@ -105,6 +114,7 @@
   "settings": {
     "activityBar": "Activity bar",
     "activityBarHint": "A small always-on-top bar that shows your next todo.",
+    "colorHint": "Used for buttons, highlights and the activity bar.",
     "languageHint": "Also changes the menus and the tray.",
     "launchAtLogin": "Launch at login",
     "launchAtLoginHint": "Start the app when you sign in to your computer.",

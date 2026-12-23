@@ -8,9 +8,10 @@ import { Switch } from "@/components/ui/switch";
 import { useSettings } from "@/hooks/use-settings";
 import { attempt } from "@/lib/attempt";
 import { LANGUAGE_NAMES, LANGUAGES } from "../../shared/i18n";
-import type { SettingsPatch, Theme } from "../../shared/schemas";
+import type { PrimaryColor, SettingsPatch, Theme } from "../../shared/schemas";
 
 const THEME_OPTIONS: readonly Theme[] = ["system", "light", "dark"];
+const COLOR_OPTIONS: readonly PrimaryColor[] = ["clay", "blue", "green", "plum", "rose", "graphite"];
 
 const update = (patch: SettingsPatch) => attempt(() => window.api.settings.update(patch));
 
@@ -44,6 +45,12 @@ export default function SettingsPage() {
                   value={settings.theme}
                   options={THEME_OPTIONS.map(value => ({ label: t(`theme.${value}`), value }))}
                   onChange={theme => update({ theme })}
+               />
+               <ColorRow
+                  label={t("color.title")}
+                  hint={t("settings.colorHint")}
+                  value={settings.primaryColor}
+                  onChange={primaryColor => update({ primaryColor })}
                />
                <SwitchRow
                   label={t("settings.launchAtLogin")}
@@ -120,6 +127,36 @@ function SwitchRow({ checked, onChange, ...row }: RowProps & { checked: boolean;
                checked={checked}
                onCheckedChange={onChange}
             />
+         )}
+      </Row>
+   );
+}
+
+function ColorRow({ onChange, value, ...row }: RowProps & { onChange: (value: PrimaryColor) => void; value: PrimaryColor }) {
+   const { t } = useTranslation();
+   const name = useId();
+   return (
+      <Row {...row}>
+         {aria => (
+            <div
+               {...aria}
+               role="radiogroup"
+               className="flex shrink-0 gap-3"
+            >
+               {COLOR_OPTIONS.map(color => (
+                  <input
+                     key={color}
+                     type="radio"
+                     name={name}
+                     data-primary={color}
+                     aria-label={t(`color.${color}`)}
+                     title={t(`color.${color}`)}
+                     checked={color === value}
+                     className="size-7 cursor-pointer appearance-none rounded-full bg-primary outline-offset-2 outline-primary transition duration-300 ease-goo checked:outline-2 hover:scale-115 focus-visible:ring-4 focus-visible:ring-ring/60"
+                     onChange={() => onChange(color)}
+                  />
+               ))}
+            </div>
          )}
       </Row>
    );

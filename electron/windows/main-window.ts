@@ -9,7 +9,7 @@ let window: BrowserWindow | null = null;
 function createMainWindow(): BrowserWindow {
    const created = new BrowserWindow({
       // Matches --background in src/index.css, so that the first paint does not flash.
-      backgroundColor: nativeTheme.shouldUseDarkColors ? "#0a1016" : "#eff4f8",
+      backgroundColor: nativeTheme.shouldUseDarkColors ? "#1f1e1d" : "#faf9f5",
       height: 800,
       icon: publicFile("icons", "256x256.png"),
       minHeight: 600,

@@ -17,3 +17,13 @@ test("a switch saves its setting and shows the stored value", async () => {
    expect(api.settings.update).toHaveBeenCalledWith({ activityBar: false });
    expect(toggle).not.toBeChecked();
 });
+
+test("changes the primary color", async () => {
+   const api = installFakeApi();
+   render(<SettingsPage />);
+   expect(await screen.findByRole("radio", { name: "Clay" })).toBeChecked();
+
+   await userEvent.click(screen.getByRole("radio", { name: "Blue" }));
+   expect(api.settings.update).toHaveBeenCalledWith({ primaryColor: "blue" });
+   expect(screen.getByRole("radio", { name: "Blue" })).toBeChecked();
+});

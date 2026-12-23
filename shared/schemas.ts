@@ -6,6 +6,8 @@ import { z } from "zod";
 import { LANGUAGES } from "./i18n";
 
 export const THEMES = ["system", "light", "dark"] as const;
+/** The colors themselves are in src/index.css. */
+const PRIMARY_COLORS = ["clay", "blue", "green", "plum", "rose", "graphite"] as const;
 
 const id = z.string().min(1).max(100);
 const title = z.string().trim().min(1).max(200);
@@ -33,12 +35,14 @@ export const settingsPatchSchema = z
       activityBar: z.boolean(),
       language: z.enum(LANGUAGES),
       launchAtLogin: z.boolean(),
+      primaryColor: z.enum(PRIMARY_COLORS),
       sidebarCollapsed: z.boolean(),
       theme: z.enum(THEMES),
    })
    .partial();
 
 export type Theme = (typeof THEMES)[number];
+export type PrimaryColor = (typeof PRIMARY_COLORS)[number];
 export type Todo = z.infer<typeof todoSchema>;
 export type NewTodo = z.infer<typeof newTodoSchema>;
 export type TodoPatch = z.infer<typeof todoPatchSchema>;

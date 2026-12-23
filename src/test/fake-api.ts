@@ -5,7 +5,14 @@ import type { Settings, Todo } from "../../shared/schemas";
 /** An in-memory window.api that behaves like the main process, including its change events. */
 export function installFakeApi(initial: { todos?: Todo[]; update?: UpdateState } = {}) {
    let todos = initial.todos ?? [];
-   let settings: Settings = { activityBar: true, language: "en", launchAtLogin: false, sidebarCollapsed: false, theme: "system" };
+   let settings: Settings = {
+      activityBar: true,
+      language: "en",
+      launchAtLogin: false,
+      primaryColor: "clay",
+      sidebarCollapsed: false,
+      theme: "system",
+   };
    const todoListeners = new Set<(todos: Todo[]) => void>();
    const settingsListeners = new Set<(settings: Settings) => void>();
 

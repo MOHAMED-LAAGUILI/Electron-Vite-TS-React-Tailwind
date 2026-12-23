@@ -13,6 +13,15 @@
     "stop": "Detener el temporizador",
     "timer": "Temporizador"
   },
+  "color": {
+    "blue": "Azul",
+    "clay": "Arcilla",
+    "graphite": "Grafito",
+    "green": "Verde",
+    "plum": "Ciruela",
+    "rose": "Rosa",
+    "title": "Color principal"
+  },
   "common": {
     "cancel": "Cancelar",
     "save": "Guardar"
@@ -106,6 +115,7 @@
   "settings": {
     "activityBar": "Barra de actividad",
     "activityBarHint": "Una barra pequeña, siempre visible, con tu próxima tarea.",
+    "colorHint": "Para los botones, los resaltados y la barra de actividad.",
     "languageHint": "También cambia los menús y la bandeja.",
     "launchAtLogin": "Abrir al iniciar sesión",
     "launchAtLoginHint": "Inicia la aplicación cuando entras en tu equipo.",
