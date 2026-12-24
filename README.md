@@ -2,6 +2,12 @@
 
 A desktop app template with a typed, validated bridge between the UI and the operating system. It includes a dashboard, a todo list, live system information, a screenshot tool, a floating activity bar, a tray menu, and English, Spanish and French translations.
 
+## Download
+
+**[Download for Windows (.exe, 64-bit)](https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind/releases/download/v3.8.0/vite-electron-app-setup-3.8.0.exe)** · [All versions](https://github.com/MOHAMED-LAAGUILI/Electron-Vite-TS-React-Tailwind/releases)
+
+Windows may warn about an unknown publisher, because the installer is not signed. Choose **More info**, then **Run anyway**. After that, the app offers new versions itself.
+
 ## Quick start
 
 You need [Bun](https://bun.sh) 1.4 or newer and Node.js 22.22 or newer.
@@ -50,7 +56,7 @@ Use `patch` for fixes, `minor` for features and `major` for breaking changes. Ad
 
 It stops when a local branch has changes that are not on `main`, because installed apps would miss them. Add `--allow-unmerged` to release without them.
 
-The command runs the checks, raises the version and pushes it. GitHub then builds the Windows installer and publishes it as a release. Follow it with `gh run watch`.
+The command runs the checks, raises the version, also in the download link above, and pushes it. GitHub then builds the Windows installer and publishes it as a release. Follow it with `gh run watch`.
 
 ### What users see
 

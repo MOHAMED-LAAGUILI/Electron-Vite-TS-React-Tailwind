@@ -9,6 +9,8 @@ import fs from "node:fs";
 import { BUMPS, type Bump, bumpVersion, highestVersion } from "./version";
 
 const PACKAGE_FILE = "package.json";
+/** Its download link contains the version. */
+const README_FILE = "README.md";
 
 const read = (command: string, ...args: string[]) => execFileSync(command, args, { encoding: "utf8" }).trim();
 const run = (command: string, ...args: string[]) => execFileSync(command, args, { stdio: "inherit" });
@@ -47,6 +49,8 @@ if (unmerged && !args.includes("--allow-unmerged"))
 run("bun", "run", "check");
 
 fs.writeFileSync(PACKAGE_FILE, source.replace(`"version": "${current}"`, `"version": "${next}"`));
-run("git", "commit", "--message", `Release v${next}`, PACKAGE_FILE);
+const readme = fs.readFileSync(README_FILE, "utf8");
+fs.writeFileSync(README_FILE, readme.replaceAll(/\/v[\d.]+\/(.+-setup-)[\d.]+\.exe/g, `/v${next}/$1${next}.exe`));
+run("git", "commit", "--message", `Release v${next}`, PACKAGE_FILE, README_FILE);
 run("git", "push", "origin", "main");
 console.log(`\nPushed v${next}. GitHub builds and publishes it now; follow along with: gh run watch`);
